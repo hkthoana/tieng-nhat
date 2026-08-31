@@ -3,191 +3,500 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Flashcard Hán Tự N3 (Tự Động Chạy Random)</title>
-    <meta name="theme-color" content="#1e3a8a">
+    <title>🌸 Flashcard Hán Tự N3 (Sakura Pastel Edition)</title>
+    
+    <!-- PWA meta tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Hán Tự N3 🌸">
+    <meta name="theme-color" content="#fdf2f8">
+    <link rel="apple-touch-icon" href="https://api.iconify.design/twemoji:cherry-blossom.svg">
+    <link rel="icon" href="https://api.iconify.design/twemoji:cherry-blossom.svg">
+    
+    <!-- Google Fonts Siêu Đẹp & Dễ Thương Cho Nữ -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=Noto+Serif+JP:wght@600;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Klee+One:wght@600&family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Shippori+Mincho:wght@600;800;900&family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- SheetJS for Excel Reading -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
     <style>
         :root {
-            --primary: #1e3a8a;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text-main: #0f172a;
-            --border: #e2e8f0;
-            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --primary: #f43f5e;
+            --primary-light: #fda4af;
+            --primary-dark: #e11d48;
+            --accent-purple: #8b5cf6;
+            --accent-matcha: #10b981;
+            --bg-gradient: linear-gradient(135deg, #fff1f2 0%, #fdf2f8 40%, #f5f3ff 100%);
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --text-title: #3b0764;
+            --text-kanji: #1e1b4b;
+            --text-hanviet: #701a75;
+            --text-hiragana: #4338ca;
+            --text-meaning: #047857;
+            --border-soft: #fbcfe8;
+            --shadow-card: 0 20px 40px -10px rgba(244, 63, 94, 0.15), 0 10px 20px -5px rgba(139, 92, 246, 0.08);
+            --shadow-glow: 0 0 25px rgba(244, 63, 94, 0.25);
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
         body {
-            font-family: 'Inter', system-ui, sans-serif;
-            background-color: var(--bg);
-            color: var(--text-main);
+            font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-kanji);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: flex-start;
-            padding: 16px 12px;
+            padding: 20px 14px;
         }
-        .app-container { width: 100%; max-width: 680px; display: flex; flex-direction: column; gap: 12px; }
-        .app-header { text-align: center; padding: 2px 0; }
-        .app-title { font-size: 20px; font-weight: 800; color: var(--primary); }
+
+        .app-container {
+            width: 100%;
+            max-width: 650px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Header Dễ Thương */
+        .app-header {
+            text-align: center;
+            padding: 4px 0 2px 0;
+        }
+
+        .app-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-title);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 4px rgba(244, 63, 94, 0.1);
+        }
+
+        .app-subtitle {
+            font-size: 13px;
+            font-weight: 600;
+            color: #9d174d;
+            margin-top: 2px;
+        }
+
+        /* Controls Section Dịu Mắt */
         .controls-card {
             background: var(--card-bg);
-            border-radius: 16px;
-            padding: 12px 16px;
-            border: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 12px 18px;
+            border: 1.5px solid var(--border-soft);
+            box-shadow: 0 8px 20px -6px rgba(244, 63, 94, 0.08);
             display: flex;
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
         }
-        .control-label { font-size: 14px; font-weight: 700; color: #334155; }
+
+        .control-label {
+            font-size: 14px;
+            font-weight: 800;
+            color: #831843;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
         select {
-            border: 1.5px solid #cbd5e1;
-            border-radius: 10px;
-            padding: 8px 12px;
+            border: 1.5px solid #fbcfe8;
+            border-radius: 14px;
+            padding: 8px 14px;
             font-size: 14px;
             font-weight: 700;
-            color: var(--text-main);
+            color: #4a044e;
             background-color: #fff;
             outline: none;
             flex: 1;
             min-width: 170px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s;
         }
+
+        select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.2);
+        }
+
         .file-upload-btn {
-            background: #eff6ff;
-            color: #1d4ed8;
-            border: 1.5px dashed #3b82f6;
-            border-radius: 10px;
-            padding: 8px 14px;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            color: #be185d;
+            border: 1.5px dashed #f472b6;
+            border-radius: 14px;
+            padding: 8px 16px;
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 5px;
+            transition: all 0.2s;
         }
+
+        .file-upload-btn:hover {
+            background: #fbcfe8;
+            transform: translateY(-1px);
+        }
+
         .btn-shuffle {
-            background: #f1f5f9;
-            color: #1e293b;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 10px;
-            padding: 8px 14px;
+            background: #fff;
+            color: #831843;
+            border: 1.5px solid #fbcfe8;
+            border-radius: 14px;
+            padding: 8px 15px;
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
+            transition: all 0.2s;
         }
+
+        .btn-shuffle:hover {
+            background: #fdf2f8;
+            border-color: #f472b6;
+        }
+
+        /* FLASHCARD SAKURA PASTEL EDITION */
         .flashcard {
             background: var(--card-bg);
-            border-radius: 24px;
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-xl);
-            padding: 40px 20px;
+            backdrop-filter: blur(16px);
+            border-radius: 32px;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: var(--shadow-card);
+            padding: 45px 24px 35px 24px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 360px;
+            min-height: 380px;
             text-align: center;
             user-select: none;
             gap: 12px;
             position: relative;
             cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
+
+        .flashcard:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 25px 45px -10px rgba(244, 63, 94, 0.22);
+        }
+
+        /* 1. HÁN TỰ (KANJI) - PHONG CÁCH THƯ PHÁP NHẬT BẢN CỰC ĐẸP */
         .kanji-text {
-            font-family: 'Noto Serif JP', serif;
-            font-size: 88px;
+            font-family: 'Shippori Mincho', 'Klee One', serif;
+            font-size: 96px;
             font-weight: 900;
-            color: #0f172a;
+            color: var(--text-kanji);
             line-height: 1.1;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
+            text-shadow: 0 4px 12px rgba(59, 7, 100, 0.08);
+            transition: transform 0.2s ease;
         }
+
+        /* Khung Chi Tiết */
         .details-wrapper {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 8px;
-            min-height: 110px;
+            gap: 10px;
+            min-height: 120px;
             justify-content: center;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1), transform 0.35s ease;
         }
-        .details-wrapper.hidden { opacity: 0; visibility: hidden; }
-        .details-wrapper.visible { opacity: 1; visibility: visible; }
-        .hanviet-text { font-size: 24px; color: #334155; font-weight: 700; }
-        .hiragana-text { font-family: 'Noto Sans JP', sans-serif; font-size: 26px; color: #2563eb; font-weight: 700; }
-        .meaning-text { font-size: 22px; color: #16a34a; font-weight: 700; }
+
+        .details-wrapper.hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px) scale(0.96);
+        }
+
+        .details-wrapper.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        /* 2. ÂM HÁN-VIỆT */
+        .hanviet-text {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 25px;
+            color: var(--text-hanviet);
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            background: linear-gradient(135deg, #701a75 0%, #a21caf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 3. CÁCH ĐỌC TIẾNG NHẬT (HIRAGANA) - BO TRÒN DỄ THƯƠNG */
+        .hiragana-text {
+            font-family: 'M PLUS Rounded 1c', 'Quicksand', sans-serif;
+            font-size: 28px;
+            color: var(--text-hiragana);
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        /* 4. Ý NGHĨA TIẾNG VIỆT - MATCHA DỊU MẮT */
+        .meaning-text {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 22px;
+            color: var(--text-meaning);
+            font-weight: 700;
+            padding: 4px 16px;
+            background: rgba(16, 185, 129, 0.08);
+            border-radius: 9999px;
+            display: inline-block;
+        }
+
+        /* Badge Trạng Thái Xinh Xắn */
         .state-badge {
             position: absolute;
-            top: 16px;
-            right: 20px;
+            top: 18px;
+            right: 22px;
             font-size: 12px;
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 20px;
-            background: #f1f5f9;
-            color: #64748b;
+            font-weight: 800;
+            padding: 5px 14px;
+            border-radius: 9999px;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+            transition: all 0.25s;
         }
-        .state-badge.thinking { background: #fef3c7; color: #b45309; }
-        .state-badge.revealed { background: #dcfce7; color: #15803d; }
+
+        .state-badge.thinking {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            color: #92400e;
+        }
+
+        .state-badge.revealed {
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            color: #166534;
+        }
+
+        /* Toolbar Điều Khiển */
         .auto-toolbar {
-            background: #ffffff;
-            border-radius: 16px;
-            padding: 14px 16px;
-            border: 1px solid var(--border);
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 16px 20px;
+            border: 1.5px solid var(--border-soft);
+            box-shadow: 0 8px 25px -6px rgba(244, 63, 94, 0.1);
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
         }
+
         .delay-controls-row {
             display: flex;
             align-items: center;
             justify-content: space-around;
             gap: 12px;
-            background: #f8fafc;
-            padding: 10px 14px;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, #fff5f7 0%, #fdf2f8 100%);
+            padding: 12px 16px;
+            border-radius: 16px;
+            border: 1px solid #fce7f3;
         }
-        .delay-setting-item { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #1e293b; }
-        .delay-input { width: 55px; text-align: center; font-size: 14px; font-weight: 700; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 5px; }
-        .buttons-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-        .btn-nav { background: #f1f5f9; color: #1e293b; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
-        .btn-auto-play { flex: 1; background: #16a34a; color: white; border: none; border-radius: 12px; padding: 11px 20px; font-size: 15px; font-weight: 800; cursor: pointer; text-align: center; }
-        .btn-auto-play.playing { background: #dc2626; }
-        .btn-reveal { background: #3b82f6; color: white; border: none; border-radius: 12px; padding: 10px 16px; font-size: 14px; font-weight: 700; cursor: pointer; }
-        .footer-bar { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; color: #64748b; }
-        .progress-container { width: 100%; height: 6px; background-color: #e2e8f0; border-radius: 3px; overflow: hidden; }
-        .progress-bar-fill { height: 100%; background-color: var(--primary); width: 0%; transition: width 0.3s; }
+
+        .delay-setting-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #831843;
+        }
+
+        .delay-input {
+            width: 55px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 800;
+            border: 1.5px solid #fbcfe8;
+            border-radius: 10px;
+            padding: 5px;
+            color: #831843;
+            background: #fff;
+            outline: none;
+        }
+
+        .buttons-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .btn-nav {
+            background: #fff;
+            color: #831843;
+            border: 1.5px solid #fbcfe8;
+            border-radius: 16px;
+            padding: 11px 20px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-nav:hover {
+            background: #fdf2f8;
+            border-color: #f472b6;
+        }
+
+        .btn-auto-play {
+            flex: 1;
+            background: linear-gradient(135deg, #f43f5e 0%, #fb7185 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            padding: 12px 22px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 18px -3px rgba(244, 63, 94, 0.4);
+            transition: all 0.2s;
+        }
+
+        .btn-auto-play:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 22px -3px rgba(244, 63, 94, 0.5);
+        }
+
+        .btn-auto-play.playing {
+            background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+            animation: pulse 1.5s infinite;
+        }
+
+        .btn-reveal {
+            background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            padding: 11px 18px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
+            transition: all 0.2s;
+        }
+
+        .btn-reveal:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(139, 92, 246, 0.4);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.85; }
+        }
+
+        /* Footer Xinh */
+        .footer-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #9d174d;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background-color: rgba(251, 207, 232, 0.6);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f43f5e 0%, #8b5cf6 100%);
+            width: 0%;
+            border-radius: 9999px;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 500px) {
+            .kanji-text { font-size: 78px; }
+            .hanviet-text { font-size: 22px; }
+            .hiragana-text { font-size: 24px; }
+            .meaning-text { font-size: 19px; }
+            .btn-nav { padding: 10px 14px; font-size: 13px; }
+            .btn-auto-play { font-size: 14px; padding: 11px 16px; }
+            .delay-setting-item { font-size: 12px; }
+        }
     </style>
 </head>
 <body>
+
 <div class="app-container">
+    <!-- Header -->
     <div class="app-header">
-        <h1 class="app-title">🇯🇵 Flashcard Hán Tự N3 (Tự Động Chạy Random)</h1>
+        <h1 class="app-title">🌸 Flashcard Hán Tự N3 (Sakura Edition) 🌸</h1>
+        <p class="app-subtitle">Luyện trí nhớ Hán tự tiếng Nhật nhẹ nhàng & tự động</p>
     </div>
+
+    <!-- Controls -->
     <div class="controls-card">
-        <span class="control-label">📚 Bài học:</span>
+        <span class="control-label">🌸 Bài học:</span>
         <select id="datasetSelect" onchange="onDatasetChanged()"></select>
+        
         <label class="file-upload-btn">
             📂 Nạp File Excel
             <input type="file" id="excelFileInput" accept=".xlsx, .xls" style="display: none;" onchange="handleExcelUpload(event)">
         </label>
+        
         <button class="btn-shuffle" onclick="shuffleCurrentSet()">🔀 Xáo trộn lại</button>
     </div>
+
+    <!-- FLASHCARD SAKURA THEME -->
     <div class="flashcard" id="flashcard" onclick="manualRevealOrNext()">
-        <span class="state-badge" id="stateBadge">Đang nhớ...</span>
+        <span class="state-badge" id="stateBadge">✨ Đang nhớ...</span>
+        
+        <!-- 1. HÁN TỰ TO Ở GIỮA -->
         <div class="kanji-text" id="kanjiDisplay">研究</div>
+
+        <!-- 2, 3, 4. ÂM HÁN VIỆT, HIRAGANA, NGHĨA (HIỆN SAU DELAY) -->
         <div class="details-wrapper hidden" id="detailsWrapper">
             <div class="hanviet-text" id="hanvietDisplay">Nghiên Cứu</div>
             <div class="hiragana-text" id="hiraganaDisplay">けんきゅう</div>
             <div class="meaning-text" id="meaningDisplay">Nghiên cứu</div>
         </div>
     </div>
+
+    <!-- Progress Bar -->
     <div class="progress-container">
         <div class="progress-bar-fill" id="progressBarFill"></div>
     </div>
+
+    <!-- 2 CHỖ SET DELAY & AUTO TOOLBAR -->
     <div class="auto-toolbar">
+        <!-- 2 Ô CÀI ĐẶT DELAY -->
         <div class="delay-controls-row">
             <div class="delay-setting-item">
                 <span>⏱ <b>Delay 1 (Hiện Hán Tự):</b></span>
@@ -200,5488 +509,159 @@
                 <span>giây</span>
             </div>
         </div>
+
+        <!-- NÚT ĐIỀU KHIỂN -->
         <div class="buttons-row">
             <button class="btn-nav" onclick="prevWord()">◀ Trước</button>
+            
             <button class="btn-auto-play" id="autoBtn" onclick="toggleAutoPlay()">
                 <span id="autoBtnIcon">▶</span> <span id="autoBtnText">Bật Tự Động Chạy</span>
             </button>
+
             <button class="btn-reveal" onclick="manualRevealOrNext()">👁 Xem Nghĩa</button>
+
             <button class="btn-nav" onclick="nextWord()">Tiếp ▶</button>
         </div>
     </div>
+
+    <!-- Footer -->
     <div class="footer-bar">
-        <span id="progressText">Tiến trình: 1 / 100</span>
-        <span style="color: #1e3a8a; font-weight: 700;">Phím Space (Chạy/Dừng) | Bấm thẻ để Xem Nghĩa</span>
+        <span id="progressText">🌸 Tiến trình: 1 / 100 (Full ngẫu nhiên)</span>
+        <span style="color: #be185d; font-weight: 800;">Phím Space (Chạy/Dừng) | Bấm thẻ để Xem Nghĩa</span>
     </div>
 </div>
 
 <script>
-let VOCAB_SETS = {
-  "Bài 1 (120 từ)": [
-    {
-      "kanji": "男性",
-      "han_viet": "Nam Tính",
-      "hiragana": "だんせい",
-      "meanings": [
-        "đàn ông"
-      ],
-      "raw_meaning": "đàn ông"
-    },
-    {
-      "kanji": "女性",
-      "han_viet": "Nữ Tính",
-      "hiragana": "じょせい",
-      "meanings": [
-        "phụ nữ"
-      ],
-      "raw_meaning": "phụ nữ"
-    },
-    {
-      "kanji": "高齢",
-      "han_viet": "Cao Linh",
-      "hiragana": "こうれい",
-      "meanings": [
-        "cao tuổi"
-      ],
-      "raw_meaning": "cao tuổi"
-    },
-    {
-      "kanji": "年上",
-      "han_viet": "Niên Thượng",
-      "hiragana": "としうえ",
-      "meanings": [
-        "hơn tuổi"
-      ],
-      "raw_meaning": "hơn tuổi"
-    },
-    {
-      "kanji": "目上",
-      "han_viet": "Mục Thượng",
-      "hiragana": "めうえ",
-      "meanings": [
-        "bề trên"
-      ],
-      "raw_meaning": "bề trên"
-    },
-    {
-      "kanji": "先輩",
-      "han_viet": "Tiên Bối",
-      "hiragana": "せんぱい",
-      "meanings": [
-        "tiền bối"
-      ],
-      "raw_meaning": "tiền bối"
-    },
-    {
-      "kanji": "後輩",
-      "han_viet": "Hậu Bối",
-      "hiragana": "こうはい",
-      "meanings": [
-        "hậu bối"
-      ],
-      "raw_meaning": "hậu bối"
-    },
-    {
-      "kanji": "上司",
-      "han_viet": "Thượng Ty",
-      "hiragana": "じょうし",
-      "meanings": [
-        "cấp trên"
-      ],
-      "raw_meaning": "cấp trên"
-    },
-    {
-      "kanji": "相手",
-      "han_viet": "Tương Thủ",
-      "hiragana": "あいて",
-      "meanings": [
-        "người đối diện"
-      ],
-      "raw_meaning": "người đối diện"
-    },
-    {
-      "kanji": "知り合い",
-      "han_viet": "Tri Hợp",
-      "hiragana": "しりあい",
-      "meanings": [
-        "người quen"
-      ],
-      "raw_meaning": "người quen"
-    },
-    {
-      "kanji": "友人",
-      "han_viet": "Hữu Nhân",
-      "hiragana": "ゆうじん",
-      "meanings": [
-        "bạn bè"
-      ],
-      "raw_meaning": "bạn bè"
-    },
-    {
-      "kanji": "仲",
-      "han_viet": "Trọng",
-      "hiragana": "なか",
-      "meanings": [
-        "mối quan hệ"
-      ],
-      "raw_meaning": "mối quan hệ"
-    },
-    {
-      "kanji": "生年月日",
-      "han_viet": "Sinh Niên Nguyệt Nhật",
-      "hiragana": "せいねんがっぴ",
-      "meanings": [
-        "ngày tháng năm sinh"
-      ],
-      "raw_meaning": "ngày tháng năm sinh"
-    },
-    {
-      "kanji": "誕生",
-      "han_viet": "Đản Sinh",
-      "hiragana": "たんじょう",
-      "meanings": [
-        "ra đời"
-      ],
-      "raw_meaning": "ra đời"
-    },
-    {
-      "kanji": "年",
-      "han_viet": "Niên",
-      "hiragana": "とし",
-      "meanings": [
-        "năm"
-      ],
-      "raw_meaning": "năm"
-    },
-    {
-      "kanji": "出身",
-      "han_viet": "Xuất Thân",
-      "hiragana": "しゅっしん",
-      "meanings": [
-        "quê quán"
-      ],
-      "raw_meaning": "quê quán"
-    },
-    {
-      "kanji": "故郷",
-      "han_viet": "Cố Hương",
-      "hiragana": "こきょう",
-      "meanings": [
-        "quê hương"
-      ],
-      "raw_meaning": "quê hương"
-    },
-    {
-      "kanji": "成長",
-      "han_viet": "Thành Trưởng",
-      "hiragana": "せいちょう",
-      "meanings": [
-        "trưởng thành"
-      ],
-      "raw_meaning": "trưởng thành"
-    },
-    {
-      "kanji": "成人",
-      "han_viet": "Thành Nhân",
-      "hiragana": "せいじん",
-      "meanings": [
-        "người trưởng thành"
-      ],
-      "raw_meaning": "người trưởng thành"
-    },
-    {
-      "kanji": "合格",
-      "han_viet": "Hợp Cách",
-      "hiragana": "ごうかく",
-      "meanings": [
-        "đỗ đại học"
-      ],
-      "raw_meaning": "đỗ đại học"
-    },
-    {
-      "kanji": "進学",
-      "han_viet": "Tiến Học",
-      "hiragana": "しんがく",
-      "meanings": [
-        "vào đại học"
-      ],
-      "raw_meaning": "vào đại học"
-    },
-    {
-      "kanji": "退学",
-      "han_viet": "Thoái Học",
-      "hiragana": "たいがく",
-      "meanings": [
-        "bỏ học"
-      ],
-      "raw_meaning": "bỏ học"
-    },
-    {
-      "kanji": "就職",
-      "han_viet": "Tựu Chức",
-      "hiragana": "しゅうしょく",
-      "meanings": [
-        "có việc làm"
-      ],
-      "raw_meaning": "có việc làm"
-    },
-    {
-      "kanji": "退職",
-      "han_viet": "Thoái Chức",
-      "hiragana": "たいしょく",
-      "meanings": [
-        "nghỉ việc"
-      ],
-      "raw_meaning": "nghỉ việc"
-    },
-    {
-      "kanji": "失業",
-      "han_viet": "Thất Nghiệp",
-      "hiragana": "しつぎょう",
-      "meanings": [
-        "thất nghiệp"
-      ],
-      "raw_meaning": "thất nghiệp"
-    },
-    {
-      "kanji": "残業",
-      "han_viet": "Tàn Nghiệp",
-      "hiragana": "ざんぎょう",
-      "meanings": [
-        "làm thêm"
-      ],
-      "raw_meaning": "làm thêm"
-    },
-    {
-      "kanji": "生活",
-      "han_viet": "Sinh Hoạt",
-      "hiragana": "せいかつ",
-      "meanings": [
-        "cuộc sống"
-      ],
-      "raw_meaning": "cuộc sống"
-    },
-    {
-      "kanji": "通勤",
-      "han_viet": "Thông Cần",
-      "hiragana": "つうきん",
-      "meanings": [
-        "đi làm"
-      ],
-      "raw_meaning": "đi làm"
-    },
-    {
-      "kanji": "学歴",
-      "han_viet": "Học Lịch",
-      "hiragana": "がくれき",
-      "meanings": [
-        "bằng cấp"
-      ],
-      "raw_meaning": "bằng cấp"
-    },
-    {
-      "kanji": "給料",
-      "han_viet": "Cấp Liệu",
-      "hiragana": "きゅうりょう",
-      "meanings": [
-        "tiền lương"
-      ],
-      "raw_meaning": "tiền lương"
-    },
-    {
-      "kanji": "面接",
-      "han_viet": "Diện Tiếp",
-      "hiragana": "めんせつ",
-      "meanings": [
-        "phỏng vấn"
-      ],
-      "raw_meaning": "phỏng vấn"
-    },
-    {
-      "kanji": "休憩",
-      "han_viet": "Hưu Khế",
-      "hiragana": "きゅうけい",
-      "meanings": [
-        "nghỉ ngơi"
-      ],
-      "raw_meaning": "nghỉ ngơi"
-    },
-    {
-      "kanji": "観光",
-      "han_viet": "Quan Quang",
-      "hiragana": "かんこう",
-      "meanings": [
-        "tham quan"
-      ],
-      "raw_meaning": "tham quan"
-    },
-    {
-      "kanji": "帰国",
-      "han_viet": "Quy Quốc",
-      "hiragana": "きこく",
-      "meanings": [
-        "về nước"
-      ],
-      "raw_meaning": "về nước"
-    },
-    {
-      "kanji": "帰省",
-      "han_viet": "Quy Tỉnh",
-      "hiragana": "きせい",
-      "meanings": [
-        "về quê"
-      ],
-      "raw_meaning": "về quê"
-    },
-    {
-      "kanji": "帰宅",
-      "han_viet": "Quy Trạch",
-      "hiragana": "きたく",
-      "meanings": [
-        "về nhà"
-      ],
-      "raw_meaning": "về nhà"
-    },
-    {
-      "kanji": "参加",
-      "han_viet": "Tham Gia",
-      "hiragana": "さんか",
-      "meanings": [
-        "tham gia"
-      ],
-      "raw_meaning": "tham gia"
-    },
-    {
-      "kanji": "出席",
-      "han_viet": "Xuất Tịch",
-      "hiragana": "しゅっせき",
-      "meanings": [
-        "có mặt"
-      ],
-      "raw_meaning": "có mặt"
-    },
-    {
-      "kanji": "欠席",
-      "han_viet": "Khiếm Tịch",
-      "hiragana": "けっせき",
-      "meanings": [
-        "vắng mặt"
-      ],
-      "raw_meaning": "vắng mặt"
-    },
-    {
-      "kanji": "遅刻",
-      "han_viet": "Trì Khắc",
-      "hiragana": "ちこく",
-      "meanings": [
-        "đến muộn"
-      ],
-      "raw_meaning": "đến muộn"
-    },
-    {
-      "kanji": "化粧",
-      "han_viet": "Hóa Trang",
-      "hiragana": "けしょう",
-      "meanings": [
-        "trang điểm"
-      ],
-      "raw_meaning": "trang điểm"
-    },
-    {
-      "kanji": "計算",
-      "han_viet": "Kế Toán",
-      "hiragana": "けいさん",
-      "meanings": [
-        "tính toán"
-      ],
-      "raw_meaning": "tính toán"
-    },
-    {
-      "kanji": "計画",
-      "han_viet": "Kế Hoạch",
-      "hiragana": "けいかく",
-      "meanings": [
-        "kế hoạch"
-      ],
-      "raw_meaning": "kế hoạch"
-    },
-    {
-      "kanji": "成功",
-      "han_viet": "Thành Công",
-      "hiragana": "せいこう",
-      "meanings": [
-        "thành công"
-      ],
-      "raw_meaning": "thành công"
-    },
-    {
-      "kanji": "失敗",
-      "han_viet": "Thất Bại",
-      "hiragana": "しっぱい",
-      "meanings": [
-        "thất bại"
-      ],
-      "raw_meaning": "thất bại"
-    },
-    {
-      "kanji": "準備",
-      "han_viet": "Chuẩn Bị",
-      "hiragana": "じゅんび",
-      "meanings": [
-        "chuẩn bị"
-      ],
-      "raw_meaning": "chuẩn bị"
-    },
-    {
-      "kanji": "整理",
-      "han_viet": "Chỉnh Lý",
-      "hiragana": "せいり",
-      "meanings": [
-        "chỉnh sửa"
-      ],
-      "raw_meaning": "chỉnh sửa"
-    },
-    {
-      "kanji": "注文",
-      "han_viet": "Chú Vấn",
-      "hiragana": "ちゅうもん",
-      "meanings": [
-        "đặt hàng"
-      ],
-      "raw_meaning": "đặt hàng"
-    },
-    {
-      "kanji": "貯金",
-      "han_viet": "Trữ Kim",
-      "hiragana": "ちょきん",
-      "meanings": [
-        "tiết kiệm"
-      ],
-      "raw_meaning": "tiết kiệm"
-    },
-    {
-      "kanji": "徹夜",
-      "han_viet": "Triệt Dạ",
-      "hiragana": "てつや",
-      "meanings": [
-        "thức xuyên đêm"
-      ],
-      "raw_meaning": "thức xuyên đêm"
-    },
-    {
-      "kanji": "引っ越し",
-      "han_viet": "Dẫn Việt",
-      "hiragana": "ひっこし",
-      "meanings": [
-        "chuyển nhà"
-      ],
-      "raw_meaning": "chuyển nhà"
-    },
-    {
-      "kanji": "身長",
-      "han_viet": "Thân Trường",
-      "hiragana": "しんちょう",
-      "meanings": [
-        "chiều cao"
-      ],
-      "raw_meaning": "chiều cao"
-    },
-    {
-      "kanji": "体重",
-      "han_viet": "Thể Trọng",
-      "hiragana": "たいじゅう",
-      "meanings": [
-        "cân nặng"
-      ],
-      "raw_meaning": "cân nặng"
-    },
-    {
-      "kanji": "けが",
-      "han_viet": "Thương",
-      "hiragana": "けが",
-      "meanings": [
-        "vết thương"
-      ],
-      "raw_meaning": "vết thương"
-    },
-    {
-      "kanji": "会",
-      "han_viet": "Hội",
-      "hiragana": "かい",
-      "meanings": [
-        "hội",
-        "tiệc"
-      ],
-      "raw_meaning": "hội, tiệc"
-    },
-    {
-      "kanji": "趣味",
-      "han_viet": "Thú Vị",
-      "hiragana": "しゅみ",
-      "meanings": [
-        "sở thích"
-      ],
-      "raw_meaning": "sở thích"
-    },
-    {
-      "kanji": "興味",
-      "han_viet": "Hưng Vị",
-      "hiragana": "きょうみ",
-      "meanings": [
-        "hứng thú"
-      ],
-      "raw_meaning": "hứng thú"
-    },
-    {
-      "kanji": "思い出",
-      "han_viet": "Tư Xuất",
-      "hiragana": "おもいで",
-      "meanings": [
-        "nhớ lại"
-      ],
-      "raw_meaning": "nhớ lại"
-    },
-    {
-      "kanji": "冗談",
-      "han_viet": "Nhũng Đàm",
-      "hiragana": "じょうだん",
-      "meanings": [
-        "đùa cợt"
-      ],
-      "raw_meaning": "đùa cợt"
-    },
-    {
-      "kanji": "目的",
-      "han_viet": "Mục Đích",
-      "hiragana": "もくてき",
-      "meanings": [
-        "mục đích"
-      ],
-      "raw_meaning": "mục đích"
-    },
-    {
-      "kanji": "約束",
-      "han_viet": "Ước Thúc",
-      "hiragana": "やくそく",
-      "meanings": [
-        "lời hứa"
-      ],
-      "raw_meaning": "lời hứa"
-    },
-    {
-      "kanji": "おしゃべり",
-      "han_viet": "Thoại",
-      "hiragana": "おしゃべり",
-      "meanings": [
-        "nói chuyện riêng"
-      ],
-      "raw_meaning": "nói chuyện riêng"
-    },
-    {
-      "kanji": "遠慮",
-      "han_viet": "Viễn Lự",
-      "hiragana": "えんりょ",
-      "meanings": [
-        "ngại ngần"
-      ],
-      "raw_meaning": "ngại ngần"
-    },
-    {
-      "kanji": "我慢",
-      "han_viet": "Ngã Mạn",
-      "hiragana": "がまん",
-      "meanings": [
-        "chịu đựng"
-      ],
-      "raw_meaning": "chịu đựng"
-    },
-    {
-      "kanji": "迷惑",
-      "han_viet": "Mê Hoặc",
-      "hiragana": "めいわく",
-      "meanings": [
-        "làm phiền"
-      ],
-      "raw_meaning": "làm phiền"
-    },
-    {
-      "kanji": "希望",
-      "han_viet": "Hi Vọng",
-      "hiragana": "きぼう",
-      "meanings": [
-        "hi vọng"
-      ],
-      "raw_meaning": "hi vọng"
-    },
-    {
-      "kanji": "夢",
-      "han_viet": "Mộng",
-      "hiragana": "ゆめ",
-      "meanings": [
-        "giấc mơ"
-      ],
-      "raw_meaning": "giấc mơ"
-    },
-    {
-      "kanji": "賛成",
-      "han_viet": "Tán Thành",
-      "hiragana": "さんせい",
-      "meanings": [
-        "đồng ý"
-      ],
-      "raw_meaning": "đồng ý"
-    },
-    {
-      "kanji": "反対",
-      "han_viet": "Phản Đối",
-      "hiragana": "はんたい",
-      "meanings": [
-        "đối lập"
-      ],
-      "raw_meaning": "đối lập"
-    },
-    {
-      "kanji": "想像",
-      "han_viet": "Tưởng Tượng",
-      "hiragana": "そうぞう",
-      "meanings": [
-        "tưởng tượng"
-      ],
-      "raw_meaning": "tưởng tượng"
-    },
-    {
-      "kanji": "努力",
-      "han_viet": "Nỗ Lực",
-      "hiragana": "どりょく",
-      "meanings": [
-        "nỗ lực"
-      ],
-      "raw_meaning": "nỗ lực"
-    },
-    {
-      "kanji": "太陽",
-      "han_viet": "Thái Dương",
-      "hiragana": "たいよう",
-      "meanings": [
-        "mặt trời"
-      ],
-      "raw_meaning": "mặt trời"
-    },
-    {
-      "kanji": "地球",
-      "han_viet": "Địa Cầu",
-      "hiragana": "ちきゅう",
-      "meanings": [
-        "trái đất"
-      ],
-      "raw_meaning": "trái đất"
-    },
-    {
-      "kanji": "温度",
-      "han_viet": "Ôn Độ",
-      "hiragana": "おんど",
-      "meanings": [
-        "nhiệt độ"
-      ],
-      "raw_meaning": "nhiệt độ"
-    },
-    {
-      "kanji": "湿度",
-      "han_viet": "Thấp Độ",
-      "hiragana": "しつど",
-      "meanings": [
-        "độ ẩm"
-      ],
-      "raw_meaning": "độ ẩm"
-    },
-    {
-      "kanji": "湿気",
-      "han_viet": "Thấp Khí",
-      "hiragana": "しっけ",
-      "meanings": [
-        "hơi ẩm"
-      ],
-      "raw_meaning": "hơi ẩm"
-    },
-    {
-      "kanji": "梅雨",
-      "han_viet": "Mai Vũ",
-      "hiragana": "つゆ",
-      "meanings": [
-        "mùa mưa"
-      ],
-      "raw_meaning": "mùa mưa"
-    },
-    {
-      "kanji": "かび",
-      "han_viet": "Mốc",
-      "hiragana": "かび",
-      "meanings": [
-        "nấm mốc"
-      ],
-      "raw_meaning": "nấm mốc"
-    },
-    {
-      "kanji": "暖房",
-      "han_viet": "Noãn Phòng",
-      "hiragana": "だんぼう",
-      "meanings": [
-        "điều hòa ấm"
-      ],
-      "raw_meaning": "điều hòa ấm"
-    },
-    {
-      "kanji": "皮",
-      "han_viet": "Bì",
-      "hiragana": "かわ",
-      "meanings": [
-        "da"
-      ],
-      "raw_meaning": "da"
-    },
-    {
-      "kanji": "缶",
-      "han_viet": "Phẫu",
-      "hiragana": "かん",
-      "meanings": [
-        "đồ hộp"
-      ],
-      "raw_meaning": "đồ hộp"
-    },
-    {
-      "kanji": "画面",
-      "han_viet": "Họa Diện",
-      "hiragana": "がめん",
-      "meanings": [
-        "màn hình"
-      ],
-      "raw_meaning": "màn hình"
-    },
-    {
-      "kanji": "番組",
-      "han_viet": "Phiên Tổ",
-      "hiragana": "ばんぐみ",
-      "meanings": [
-        "chương trình"
-      ],
-      "raw_meaning": "chương trình"
-    },
-    {
-      "kanji": "記事",
-      "han_viet": "Ký Sự",
-      "hiragana": "きじ",
-      "meanings": [
-        "ký sự"
-      ],
-      "raw_meaning": "ký sự"
-    },
-    {
-      "kanji": "近所",
-      "han_viet": "Cận Sở",
-      "hiragana": "きんじょ",
-      "meanings": [
-        "xung quanh"
-      ],
-      "raw_meaning": "xung quanh"
-    },
-    {
-      "kanji": "警察",
-      "han_viet": "Cảnh Sát",
-      "hiragana": "けいさつ",
-      "meanings": [
-        "cảnh sát"
-      ],
-      "raw_meaning": "cảnh sát"
-    },
-    {
-      "kanji": "犯人",
-      "han_viet": "Phạm Nhân",
-      "hiragana": "はんにん",
-      "meanings": [
-        "tội phạm"
-      ],
-      "raw_meaning": "tội phạm"
-    },
-    {
-      "kanji": "小銭",
-      "han_viet": "Tiểu Tiền",
-      "hiragana": "こぜに",
-      "meanings": [
-        "tiền lẻ"
-      ],
-      "raw_meaning": "tiền lẻ"
-    },
-    {
-      "kanji": "ごちそう",
-      "han_viet": "Chiêu",
-      "hiragana": "ごちそう",
-      "meanings": [
-        "chiêu đãi"
-      ],
-      "raw_meaning": "chiêu đãi"
-    },
-    {
-      "kanji": "作者",
-      "han_viet": "Tác Giả",
-      "hiragana": "さくしゃ",
-      "meanings": [
-        "tác giả"
-      ],
-      "raw_meaning": "tác giả"
-    },
-    {
-      "kanji": "作品",
-      "han_viet": "Tác Phẩm",
-      "hiragana": "さくひん",
-      "meanings": [
-        "tác phẩm"
-      ],
-      "raw_meaning": "tác phẩm"
-    },
-    {
-      "kanji": "制服",
-      "han_viet": "Chế Phục",
-      "hiragana": "せいふく",
-      "meanings": [
-        "đồng phục"
-      ],
-      "raw_meaning": "đồng phục"
-    },
-    {
-      "kanji": "洗剤",
-      "han_viet": "Tiển Tễ",
-      "hiragana": "せんざい",
-      "meanings": [
-        "bột giặt"
-      ],
-      "raw_meaning": "bột giặt"
-    },
-    {
-      "kanji": "底",
-      "han_viet": "Để",
-      "hiragana": "そこ",
-      "meanings": [
-        "đáy"
-      ],
-      "raw_meaning": "đáy"
-    },
-    {
-      "kanji": "地下",
-      "han_viet": "Địa Hạ",
-      "hiragana": "ちか",
-      "meanings": [
-        "ngầm"
-      ],
-      "raw_meaning": "ngầm"
-    },
-    {
-      "kanji": "寺",
-      "han_viet": "Tự",
-      "hiragana": "てら",
-      "meanings": [
-        "chùa"
-      ],
-      "raw_meaning": "chùa"
-    },
-    {
-      "kanji": "道路",
-      "han_viet": "Đạo Lộ",
-      "hiragana": "どうろ",
-      "meanings": [
-        "đường"
-      ],
-      "raw_meaning": "đường"
-    },
-    {
-      "kanji": "坂",
-      "han_viet": "Phản",
-      "hiragana": "さか",
-      "meanings": [
-        "dốc"
-      ],
-      "raw_meaning": "dốc"
-    },
-    {
-      "kanji": "煙",
-      "han_viet": "Yên",
-      "hiragana": "けむり",
-      "meanings": [
-        "khói"
-      ],
-      "raw_meaning": "khói"
-    },
-    {
-      "kanji": "灰",
-      "han_viet": "Hôi",
-      "hiragana": "はい",
-      "meanings": [
-        "tàn"
-      ],
-      "raw_meaning": "tàn"
-    },
-    {
-      "kanji": "判",
-      "han_viet": "Phán",
-      "hiragana": "はん",
-      "meanings": [
-        "con dấu"
-      ],
-      "raw_meaning": "con dấu"
-    },
-    {
-      "kanji": "名刺",
-      "han_viet": "Danh Thứ",
-      "hiragana": "めいし",
-      "meanings": [
-        "danh thiếp"
-      ],
-      "raw_meaning": "danh thiếp"
-    },
-    {
-      "kanji": "免許",
-      "han_viet": "Miễn Hứa",
-      "hiragana": "めんきょ",
-      "meanings": [
-        "giấy phép"
-      ],
-      "raw_meaning": "giấy phép"
-    },
-    {
-      "kanji": "多く",
-      "han_viet": "Đa",
-      "hiragana": "おおく",
-      "meanings": [
-        "nhiều"
-      ],
-      "raw_meaning": "nhiều"
-    },
-    {
-      "kanji": "前半",
-      "han_viet": "Tiền Bán",
-      "hiragana": "ぜんはん",
-      "meanings": [
-        "phần đầu"
-      ],
-      "raw_meaning": "phần đầu"
-    },
-    {
-      "kanji": "後半",
-      "han_viet": "Hậu Bán",
-      "hiragana": "こうはん",
-      "meanings": [
-        "phần cuối"
-      ],
-      "raw_meaning": "phần cuối"
-    },
-    {
-      "kanji": "最高",
-      "han_viet": "Tối Cao",
-      "hiragana": "さいこう",
-      "meanings": [
-        "cao nhất"
-      ],
-      "raw_meaning": "cao nhất"
-    },
-    {
-      "kanji": "最低",
-      "han_viet": "Tối Đê",
-      "hiragana": "さいてい",
-      "meanings": [
-        "thấp nhất"
-      ],
-      "raw_meaning": "thấp nhất"
-    },
-    {
-      "kanji": "最初",
-      "han_viet": "Tối Sơ",
-      "hiragana": "さいしょ",
-      "meanings": [
-        "đầu tiên"
-      ],
-      "raw_meaning": "đầu tiên"
-    },
-    {
-      "kanji": "最後",
-      "han_viet": "Tối Hậu",
-      "hiragana": "さいご",
-      "meanings": [
-        "cuối cùng"
-      ],
-      "raw_meaning": "cuối cùng"
-    },
-    {
-      "kanji": "自動",
-      "han_viet": "Tự Động",
-      "hiragana": "じどう",
-      "meanings": [
-        "tự động"
-      ],
-      "raw_meaning": "tự động"
-    },
-    {
-      "kanji": "種類",
-      "han_viet": "Chủng Loại",
-      "hiragana": "しゅるい",
-      "meanings": [
-        "loại"
-      ],
-      "raw_meaning": "loại"
-    },
-    {
-      "kanji": "性格",
-      "han_viet": "Tính Cách",
-      "hiragana": "せいかく",
-      "meanings": [
-        "tính cách"
-      ],
-      "raw_meaning": "tính cách"
-    },
-    {
-      "kanji": "性質",
-      "han_viet": "Tính Chất",
-      "hiragana": "せいしつ",
-      "meanings": [
-        "tính chất"
-      ],
-      "raw_meaning": "tính chất"
-    },
-    {
-      "kanji": "順番",
-      "han_viet": "Thuận Phiên",
-      "hiragana": "じゅんばん",
-      "meanings": [
-        "thứ tự"
-      ],
-      "raw_meaning": "thứ tự"
-    },
-    {
-      "kanji": "番",
-      "han_viet": "Phiên",
-      "hiragana": "ばん",
-      "meanings": [
-        "lượt"
-      ],
-      "raw_meaning": "lượt"
-    },
-    {
-      "kanji": "方法",
-      "han_viet": "Phương Pháp",
-      "hiragana": "ほうほう",
-      "meanings": [
-        "phương pháp"
-      ],
-      "raw_meaning": "phương pháp"
-    },
-    {
-      "kanji": "製品",
-      "han_viet": "Chế Phẩm",
-      "hiragana": "せいひん",
-      "meanings": [
-        "sản phẩm"
-      ],
-      "raw_meaning": "sản phẩm"
-    },
-    {
-      "kanji": "値上がり",
-      "han_viet": "Trị Thượng",
-      "hiragana": "ねあがり",
-      "meanings": [
-        "tăng giá"
-      ],
-      "raw_meaning": "tăng giá"
-    },
-    {
-      "kanji": "生",
-      "han_viet": "Sinh",
-      "hiragana": "なま",
-      "meanings": [
-        "tươi"
-      ],
-      "raw_meaning": "tươi"
-    }
-  ],
-  "Bài 2 (100 từ)": [
-    {
-      "kanji": "渇く",
-      "han_viet": "Khát",
-      "hiragana": "かわく",
-      "meanings": [
-        "khát"
-      ],
-      "raw_meaning": "khát"
-    },
-    {
-      "kanji": "嗅ぐ",
-      "han_viet": "Khứu",
-      "hiragana": "かぐ",
-      "meanings": [
-        "ngửi"
-      ],
-      "raw_meaning": "ngửi"
-    },
-    {
-      "kanji": "叩く",
-      "han_viet": "Đảo",
-      "hiragana": "たたく",
-      "meanings": [
-        "đánh",
-        "vỗ"
-      ],
-      "raw_meaning": "đánh, vỗ"
-    },
-    {
-      "kanji": "殴る",
-      "han_viet": "Ẩu",
-      "hiragana": "なぐる",
-      "meanings": [
-        "đấm"
-      ],
-      "raw_meaning": "đấm"
-    },
-    {
-      "kanji": "ける",
-      "han_viet": "Kích",
-      "hiragana": "ける",
-      "meanings": [
-        "đá"
-      ],
-      "raw_meaning": "đá"
-    },
-    {
-      "kanji": "抱く",
-      "han_viet": "Bão",
-      "hiragana": "だく",
-      "meanings": [
-        "ôm"
-      ],
-      "raw_meaning": "ôm"
-    },
-    {
-      "kanji": "倒れる",
-      "han_viet": "Đảo",
-      "hiragana": "たおれる",
-      "meanings": [
-        "đổ"
-      ],
-      "raw_meaning": "đổ"
-    },
-    {
-      "kanji": "倒す",
-      "han_viet": "Đảo",
-      "hiragana": "たおす",
-      "meanings": [
-        "làm đổ"
-      ],
-      "raw_meaning": "làm đổ"
-    },
-    {
-      "kanji": "起きる",
-      "han_viet": "Khởi",
-      "hiragana": "おきる",
-      "meanings": [
-        "thức dậy"
-      ],
-      "raw_meaning": "thức dậy"
-    },
-    {
-      "kanji": "起こす",
-      "han_viet": "Khởi",
-      "hiragana": "おこす",
-      "meanings": [
-        "đánh thức"
-      ],
-      "raw_meaning": "đánh thức"
-    },
-    {
-      "kanji": "尋ねる",
-      "han_viet": "Tầm",
-      "hiragana": "たずねる",
-      "meanings": [
-        "hỏi"
-      ],
-      "raw_meaning": "hỏi"
-    },
-    {
-      "kanji": "呼ぶ",
-      "han_viet": "Hô",
-      "hiragana": "よぶ",
-      "meanings": [
-        "gọi"
-      ],
-      "raw_meaning": "gọi"
-    },
-    {
-      "kanji": "叫ぶ",
-      "han_viet": "Khiêu",
-      "hiragana": "さけぶ",
-      "meanings": [
-        "gào to"
-      ],
-      "raw_meaning": "gào to"
-    },
-    {
-      "kanji": "黙る",
-      "han_viet": "Mặc",
-      "hiragana": "だまる",
-      "meanings": [
-        "im lặng"
-      ],
-      "raw_meaning": "im lặng"
-    },
-    {
-      "kanji": "飼う",
-      "han_viet": "Tự",
-      "hiragana": "かう",
-      "meanings": [
-        "nuôi"
-      ],
-      "raw_meaning": "nuôi"
-    },
-    {
-      "kanji": "数える",
-      "han_viet": "Số",
-      "hiragana": "かぞえる",
-      "meanings": [
-        "đếm"
-      ],
-      "raw_meaning": "đếm"
-    },
-    {
-      "kanji": "乾く",
-      "han_viet": "Kiền",
-      "hiragana": "かわく",
-      "meanings": [
-        "khô"
-      ],
-      "raw_meaning": "khô"
-    },
-    {
-      "kanji": "乾かす",
-      "han_viet": "Kiền",
-      "hiragana": "かわかす",
-      "meanings": [
-        "làm khô"
-      ],
-      "raw_meaning": "làm khô"
-    },
-    {
-      "kanji": "畳む",
-      "han_viet": "Điệp",
-      "hiragana": "たたむ",
-      "meanings": [
-        "gấp"
-      ],
-      "raw_meaning": "gấp"
-    },
-    {
-      "kanji": "誘う",
-      "han_viet": "Dụ",
-      "hiragana": "さそう",
-      "meanings": [
-        "mời",
-        "rủ"
-      ],
-      "raw_meaning": "mời, rủ"
-    },
-    {
-      "kanji": "おごる",
-      "han_viet": "Chiêu",
-      "hiragana": "おごる",
-      "meanings": [
-        "chiêu đãi"
-      ],
-      "raw_meaning": "chiêu đãi"
-    },
-    {
-      "kanji": "預かる",
-      "han_viet": "Dự",
-      "hiragana": "あずかる",
-      "meanings": [
-        "chăm sóc"
-      ],
-      "raw_meaning": "chăm sóc"
-    },
-    {
-      "kanji": "預ける",
-      "han_viet": "Dự",
-      "hiragana": "あずける",
-      "meanings": [
-        "gửi"
-      ],
-      "raw_meaning": "gửi"
-    },
-    {
-      "kanji": "決まる",
-      "han_viet": "Quyết",
-      "hiragana": "きまる",
-      "meanings": [
-        "được quyết định"
-      ],
-      "raw_meaning": "được quyết định"
-    },
-    {
-      "kanji": "決める",
-      "han_viet": "Quyết",
-      "hiragana": "きめる",
-      "meanings": [
-        "quyết định"
-      ],
-      "raw_meaning": "quyết định"
-    },
-    {
-      "kanji": "写る",
-      "han_viet": "Tả",
-      "hiragana": "うつる",
-      "meanings": [
-        "chụp được"
-      ],
-      "raw_meaning": "chụp được"
-    },
-    {
-      "kanji": "写す",
-      "han_viet": "Tả",
-      "hiragana": "うつす",
-      "meanings": [
-        "chụp"
-      ],
-      "raw_meaning": "chụp"
-    },
-    {
-      "kanji": "思い出す",
-      "han_viet": "Tư Xuất",
-      "hiragana": "おもいだす",
-      "meanings": [
-        "nhớ lại"
-      ],
-      "raw_meaning": "nhớ lại"
-    },
-    {
-      "kanji": "教わる",
-      "han_viet": "Giáo",
-      "hiragana": "おそわる",
-      "meanings": [
-        "được dạy"
-      ],
-      "raw_meaning": "được dạy"
-    },
-    {
-      "kanji": "申し込む",
-      "han_viet": "Thân Nhập",
-      "hiragana": "もうしこむ",
-      "meanings": [
-        "đăng ký"
-      ],
-      "raw_meaning": "đăng ký"
-    },
-    {
-      "kanji": "断る",
-      "han_viet": "Đoạn",
-      "hiragana": "ことわる",
-      "meanings": [
-        "từ chối"
-      ],
-      "raw_meaning": "từ chối"
-    },
-    {
-      "kanji": "見つかる",
-      "han_viet": "Kiến",
-      "hiragana": "みつかる",
-      "meanings": [
-        "được tìm thấy"
-      ],
-      "raw_meaning": "được tìm thấy"
-    },
-    {
-      "kanji": "見つける",
-      "han_viet": "Kiến",
-      "hiragana": "みつける",
-      "meanings": [
-        "tìm thấy"
-      ],
-      "raw_meaning": "tìm thấy"
-    },
-    {
-      "kanji": "捕まる",
-      "han_viet": "Bổ",
-      "hiragana": "つかまる",
-      "meanings": [
-        "bị bắt"
-      ],
-      "raw_meaning": "bị bắt"
-    },
-    {
-      "kanji": "捕まえる",
-      "han_viet": "Bổ",
-      "hiragana": "つかまえる",
-      "meanings": [
-        "bắt"
-      ],
-      "raw_meaning": "bắt"
-    },
-    {
-      "kanji": "乗る",
-      "han_viet": "Thừa",
-      "hiragana": "のる",
-      "meanings": [
-        "leo lên"
-      ],
-      "raw_meaning": "leo lên"
-    },
-    {
-      "kanji": "乗せる",
-      "han_viet": "Thừa",
-      "hiragana": "のせる",
-      "meanings": [
-        "cho lên"
-      ],
-      "raw_meaning": "cho lên"
-    },
-    {
-      "kanji": "降りる",
-      "han_viet": "Giáng",
-      "hiragana": "おりる",
-      "meanings": [
-        "xuống"
-      ],
-      "raw_meaning": "xuống"
-    },
-    {
-      "kanji": "降ろす",
-      "han_viet": "Giáng",
-      "hiragana": "おろす",
-      "meanings": [
-        "cho xuống"
-      ],
-      "raw_meaning": "cho xuống"
-    },
-    {
-      "kanji": "直る",
-      "han_viet": "Trực",
-      "hiragana": "なおる",
-      "meanings": [
-        "được sửa"
-      ],
-      "raw_meaning": "được sửa"
-    },
-    {
-      "kanji": "直す",
-      "han_viet": "Trực",
-      "hiragana": "なおす",
-      "meanings": [
-        "sửa"
-      ],
-      "raw_meaning": "sửa"
-    },
-    {
-      "kanji": "治る",
-      "han_viet": "Trị",
-      "hiragana": "なおる",
-      "meanings": [
-        "hồi phục"
-      ],
-      "raw_meaning": "hồi phục"
-    },
-    {
-      "kanji": "治す",
-      "han_viet": "Trị",
-      "hiragana": "なおす",
-      "meanings": [
-        "cứu chữa"
-      ],
-      "raw_meaning": "cứu chữa"
-    },
-    {
-      "kanji": "亡くなる",
-      "han_viet": "Vong",
-      "hiragana": "なくなる",
-      "meanings": [
-        "chết"
-      ],
-      "raw_meaning": "chết"
-    },
-    {
-      "kanji": "亡くす",
-      "han_viet": "Vong",
-      "hiragana": "なくす",
-      "meanings": [
-        "mất"
-      ],
-      "raw_meaning": "mất"
-    },
-    {
-      "kanji": "生まれる",
-      "han_viet": "Sinh",
-      "hiragana": "うまれる",
-      "meanings": [
-        "được sinh ra"
-      ],
-      "raw_meaning": "được sinh ra"
-    },
-    {
-      "kanji": "生む",
-      "han_viet": "Sinh",
-      "hiragana": "うむ",
-      "meanings": [
-        "sinh"
-      ],
-      "raw_meaning": "sinh"
-    },
-    {
-      "kanji": "出会う",
-      "han_viet": "Xuất Hội",
-      "hiragana": "であう",
-      "meanings": [
-        "gặp (ngẫu nhiên)"
-      ],
-      "raw_meaning": "gặp (ngẫu nhiên)"
-    },
-    {
-      "kanji": "訪ねる",
-      "han_viet": "Phóng",
-      "hiragana": "たずねる",
-      "meanings": [
-        "thăm"
-      ],
-      "raw_meaning": "thăm"
-    },
-    {
-      "kanji": "付き合う",
-      "han_viet": "Phó Hợp",
-      "hiragana": "つきあう",
-      "meanings": [
-        "hẹn hò",
-        "giao tiếp"
-      ],
-      "raw_meaning": "hẹn hò, giao tiếp"
-    },
-    {
-      "kanji": "効く",
-      "han_viet": "Hiệu",
-      "hiragana": "きく",
-      "meanings": [
-        "có hiệu quả"
-      ],
-      "raw_meaning": "có hiệu quả"
-    },
-    {
-      "kanji": "はやる",
-      "han_viet": "Thịnh",
-      "hiragana": "はやる",
-      "meanings": [
-        "phổ biến"
-      ],
-      "raw_meaning": "phổ biến"
-    },
-    {
-      "kanji": "経つ",
-      "han_viet": "Kinh",
-      "hiragana": "たつ",
-      "meanings": [
-        "qua"
-      ],
-      "raw_meaning": "qua"
-    },
-    {
-      "kanji": "間に合う",
-      "han_viet": "Gian Hợp",
-      "hiragana": "まにあう",
-      "meanings": [
-        "làm cho kịp giờ"
-      ],
-      "raw_meaning": "làm cho kịp giờ"
-    },
-    {
-      "kanji": "間に合わせる",
-      "han_viet": "Gian Hợp",
-      "hiragana": "まにあわせる",
-      "meanings": [
-        "kịp giờ"
-      ],
-      "raw_meaning": "kịp giờ"
-    },
-    {
-      "kanji": "通う",
-      "han_viet": "Thông",
-      "hiragana": "かよう",
-      "meanings": [
-        "đi làm",
-        "học"
-      ],
-      "raw_meaning": "đi làm, học"
-    },
-    {
-      "kanji": "込む",
-      "han_viet": "Nhập",
-      "hiragana": "こむ",
-      "meanings": [
-        "đông"
-      ],
-      "raw_meaning": "đông"
-    },
-    {
-      "kanji": "すれ違う",
-      "han_viet": "Vi",
-      "hiragana": "すれちがう",
-      "meanings": [
-        "vượt",
-        "lướt"
-      ],
-      "raw_meaning": "vượt, lướt"
-    },
-    {
-      "kanji": "掛かる",
-      "han_viet": "Quải",
-      "hiragana": "かかる",
-      "meanings": [
-        "được bao phủ"
-      ],
-      "raw_meaning": "được bao phủ"
-    },
-    {
-      "kanji": "掛ける",
-      "han_viet": "Quải",
-      "hiragana": "かける",
-      "meanings": [
-        "bao phủ"
-      ],
-      "raw_meaning": "bao phủ"
-    },
-    {
-      "kanji": "動く",
-      "han_viet": "Động",
-      "hiragana": "うごく",
-      "meanings": [
-        "hoạt động"
-      ],
-      "raw_meaning": "hoạt động"
-    },
-    {
-      "kanji": "動かす",
-      "han_viet": "Động",
-      "hiragana": "うごかす",
-      "meanings": [
-        "di chuyển"
-      ],
-      "raw_meaning": "di chuyển"
-    },
-    {
-      "kanji": "離れる",
-      "han_viet": "Li",
-      "hiragana": "はなれる",
-      "meanings": [
-        "tránh xa"
-      ],
-      "raw_meaning": "tránh xa"
-    },
-    {
-      "kanji": "離す",
-      "han_viet": "Li",
-      "hiragana": "はなす",
-      "meanings": [
-        "tách ra"
-      ],
-      "raw_meaning": "tách ra"
-    },
-    {
-      "kanji": "ぶつかる",
-      "han_viet": "Đâm",
-      "hiragana": "ぶつかる",
-      "meanings": [
-        "bị đâm"
-      ],
-      "raw_meaning": "bị đâm"
-    },
-    {
-      "kanji": "ぶつける",
-      "han_viet": "Đâm",
-      "hiragana": "ぶつける",
-      "meanings": [
-        "đâm"
-      ],
-      "raw_meaning": "đâm"
-    },
-    {
-      "kanji": "こぼれる",
-      "han_viet": "Tràn",
-      "hiragana": "こぼれる",
-      "meanings": [
-        "bị tràn"
-      ],
-      "raw_meaning": "bị tràn"
-    },
-    {
-      "kanji": "こぼす",
-      "han_viet": "Tràn",
-      "hiragana": "こぼす",
-      "meanings": [
-        "tràn"
-      ],
-      "raw_meaning": "tràn"
-    },
-    {
-      "kanji": "ふく",
-      "han_viet": "Phủ",
-      "hiragana": "ふく",
-      "meanings": [
-        "lau"
-      ],
-      "raw_meaning": "lau"
-    },
-    {
-      "kanji": "片付く",
-      "han_viet": "Phiến Phó",
-      "hiragana": "かたづく",
-      "meanings": [
-        "được dọn dẹp"
-      ],
-      "raw_meaning": "được dọn dẹp"
-    },
-    {
-      "kanji": "片付ける",
-      "han_viet": "Phiến Phó",
-      "hiragana": "かたづける",
-      "meanings": [
-        "dọn dẹp"
-      ],
-      "raw_meaning": "dọn dẹp"
-    },
-    {
-      "kanji": "包む",
-      "han_viet": "Bao",
-      "hiragana": "つつむ",
-      "meanings": [
-        "bọc"
-      ],
-      "raw_meaning": "bọc"
-    },
-    {
-      "kanji": "張る",
-      "han_viet": "Trương",
-      "hiragana": "はる",
-      "meanings": [
-        "dán"
-      ],
-      "raw_meaning": "dán"
-    },
-    {
-      "kanji": "無くなる",
-      "han_viet": "Vô",
-      "hiragana": "なくなる",
-      "meanings": [
-        "bị mất"
-      ],
-      "raw_meaning": "bị mất"
-    },
-    {
-      "kanji": "無くす",
-      "han_viet": "Vô",
-      "hiragana": "なくす",
-      "meanings": [
-        "mất"
-      ],
-      "raw_meaning": "mất"
-    },
-    {
-      "kanji": "足りる",
-      "han_viet": "Túc",
-      "hiragana": "たりる",
-      "meanings": [
-        "đủ"
-      ],
-      "raw_meaning": "đủ"
-    },
-    {
-      "kanji": "残る",
-      "han_viet": "Tàn",
-      "hiragana": "のこる",
-      "meanings": [
-        "bị thừa"
-      ],
-      "raw_meaning": "bị thừa"
-    },
-    {
-      "kanji": "残す",
-      "han_viet": "Tàn",
-      "hiragana": "のこす",
-      "meanings": [
-        "thừa"
-      ],
-      "raw_meaning": "thừa"
-    },
-    {
-      "kanji": "腐る",
-      "han_viet": "Hủ",
-      "hiragana": "くさる",
-      "meanings": [
-        "thối"
-      ],
-      "raw_meaning": "thối"
-    },
-    {
-      "kanji": "むける",
-      "han_viet": "Bóc",
-      "hiragana": "むける",
-      "meanings": [
-        "bị lột"
-      ],
-      "raw_meaning": "bị lột"
-    },
-    {
-      "kanji": "むく",
-      "han_viet": "Bóc",
-      "hiragana": "むく",
-      "meanings": [
-        "lột"
-      ],
-      "raw_meaning": "lột"
-    },
-    {
-      "kanji": "滑る",
-      "han_viet": "Hoạt",
-      "hiragana": "すべる",
-      "meanings": [
-        "trượt"
-      ],
-      "raw_meaning": "trượt"
-    },
-    {
-      "kanji": "積もる",
-      "han_viet": "Tích",
-      "hiragana": "つもる",
-      "meanings": [
-        "được tích tụ"
-      ],
-      "raw_meaning": "được tích tụ"
-    },
-    {
-      "kanji": "積む",
-      "han_viet": "Tích",
-      "hiragana": "つむ",
-      "meanings": [
-        "tích tụ",
-        "chất lại"
-      ],
-      "raw_meaning": "tích tụ, chất lại"
-    },
-    {
-      "kanji": "空く",
-      "han_viet": "Không",
-      "hiragana": "あく",
-      "meanings": [
-        "trống",
-        "lỗ hổng"
-      ],
-      "raw_meaning": "TRỐNG, LỖ HỔNG"
-    },
-    {
-      "kanji": "空ける",
-      "han_viet": "Không",
-      "hiragana": "あける",
-      "meanings": [
-        "để trống"
-      ],
-      "raw_meaning": "ĐỂ TRỐNG"
-    },
-    {
-      "kanji": "下がる",
-      "han_viet": "Hạ",
-      "hiragana": "さがる",
-      "meanings": [
-        "bị giảm"
-      ],
-      "raw_meaning": "bị giảm"
-    },
-    {
-      "kanji": "下げる",
-      "han_viet": "Hạ",
-      "hiragana": "さげる",
-      "meanings": [
-        "giảm"
-      ],
-      "raw_meaning": "giảm"
-    },
-    {
-      "kanji": "冷える",
-      "han_viet": "Lãnh",
-      "hiragana": "ひえる",
-      "meanings": [
-        "bị lạnh"
-      ],
-      "raw_meaning": "bị lạnh"
-    },
-    {
-      "kanji": "冷やす",
-      "han_viet": "Lãnh",
-      "hiragana": "ひやす",
-      "meanings": [
-        "làm lạnh"
-      ],
-      "raw_meaning": "làm lạnh"
-    },
-    {
-      "kanji": "冷める",
-      "han_viet": "Lãnh",
-      "hiragana": "さめる",
-      "meanings": [
-        "bị nguội"
-      ],
-      "raw_meaning": "bị nguội"
-    },
-    {
-      "kanji": "冷ます",
-      "han_viet": "Lãnh",
-      "hiragana": "さます",
-      "meanings": [
-        "làm nguội"
-      ],
-      "raw_meaning": "làm nguội"
-    },
-    {
-      "kanji": "燃える",
-      "han_viet": "Nhiên",
-      "hiragana": "もえる",
-      "meanings": [
-        "cháy"
-      ],
-      "raw_meaning": "cháy"
-    },
-    {
-      "kanji": "燃やす",
-      "han_viet": "Nhiên",
-      "hiragana": "もやす",
-      "meanings": [
-        "đốt"
-      ],
-      "raw_meaning": "đốt"
-    },
-    {
-      "kanji": "沸く",
-      "han_viet": "Phí",
-      "hiragana": "わく",
-      "meanings": [
-        "sôi"
-      ],
-      "raw_meaning": "sôi"
-    },
-    {
-      "kanji": "沸かす",
-      "han_viet": "Phí",
-      "hiragana": "わかす",
-      "meanings": [
-        "đun sôi"
-      ],
-      "raw_meaning": "đun sôi"
-    },
-    {
-      "kanji": "鳴る",
-      "han_viet": "Minh",
-      "hiragana": "なる",
-      "meanings": [
-        "kêu"
-      ],
-      "raw_meaning": "kêu"
-    },
-    {
-      "kanji": "鳴らす",
-      "han_viet": "Minh",
-      "hiragana": "ならす",
-      "meanings": [
-        "làm kêu"
-      ],
-      "raw_meaning": "làm kêu"
-    },
-    {
-      "kanji": "役立つ",
-      "han_viet": "Dịch Lập",
-      "hiragana": "やくだつ",
-      "meanings": [
-        "hữu ích"
-      ],
-      "raw_meaning": "hữu ích"
-    },
-    {
-      "kanji": "役立てる",
-      "han_viet": "Dịch Lập",
-      "hiragana": "やくだてる",
-      "meanings": [
-        "ứng dụng"
-      ],
-      "raw_meaning": "ỨNG DỤNG"
-    }
-  ],
-  "Bài 3 (78 từ)": [
-    {
-      "kanji": "飾り",
-      "han_viet": "Sức",
-      "hiragana": "かざり",
-      "meanings": [
-        "trang trí"
-      ],
-      "raw_meaning": "trang trí"
-    },
-    {
-      "kanji": "遊び",
-      "han_viet": "Du",
-      "hiragana": "あそび",
-      "meanings": [
-        "chơi"
-      ],
-      "raw_meaning": "chơi"
-    },
-    {
-      "kanji": "集まり",
-      "han_viet": "Tập",
-      "hiragana": "あつまり",
-      "meanings": [
-        "tập hợp"
-      ],
-      "raw_meaning": "tập hợp"
-    },
-    {
-      "kanji": "教え",
-      "han_viet": "Giáo",
-      "hiragana": "おしえ",
-      "meanings": [
-        "dạy"
-      ],
-      "raw_meaning": "dạy"
-    },
-    {
-      "kanji": "踊り",
-      "han_viet": "Dũng",
-      "hiragana": "おどり",
-      "meanings": [
-        "nhảy"
-      ],
-      "raw_meaning": "nhảy"
-    },
-    {
-      "kanji": "思い",
-      "han_viet": "Tư",
-      "hiragana": "おもい",
-      "meanings": [
-        "suy nghĩ",
-        "cảm giác"
-      ],
-      "raw_meaning": "suy nghĩ, cảm giác"
-    },
-    {
-      "kanji": "考え",
-      "han_viet": "Khảo",
-      "hiragana": "かんがえ",
-      "meanings": [
-        "nghĩ",
-        "ý tưởng"
-      ],
-      "raw_meaning": "nghĩ, ý tưởng"
-    },
-    {
-      "kanji": "片づけ",
-      "han_viet": "Phiến",
-      "hiragana": "かたづけ",
-      "meanings": [
-        "ngăn nắp"
-      ],
-      "raw_meaning": "ngăn nắp"
-    },
-    {
-      "kanji": "手伝い",
-      "han_viet": "Thủ Truyền",
-      "hiragana": "てつだい",
-      "meanings": [
-        "giúp đỡ"
-      ],
-      "raw_meaning": "giúp đỡ"
-    },
-    {
-      "kanji": "働き",
-      "han_viet": "Động",
-      "hiragana": "はたらき",
-      "meanings": [
-        "hoạt động"
-      ],
-      "raw_meaning": "hoạt động"
-    },
-    {
-      "kanji": "決まり",
-      "han_viet": "Quyết",
-      "hiragana": "きまり",
-      "meanings": [
-        "luật lệ"
-      ],
-      "raw_meaning": "luật lệ"
-    },
-    {
-      "kanji": "騒ぎ",
-      "han_viet": "Tao",
-      "hiragana": "さわぎ",
-      "meanings": [
-        "ồn ào",
-        "om xòm"
-      ],
-      "raw_meaning": "ồn ào, om xòm"
-    },
-    {
-      "kanji": "知らせ",
-      "han_viet": "Tri",
-      "hiragana": "しらせ",
-      "meanings": [
-        "tin tức",
-        "thông báo"
-      ],
-      "raw_meaning": "tin tức, thông báo"
-    },
-    {
-      "kanji": "頼み",
-      "han_viet": "Lại",
-      "hiragana": "たのみ",
-      "meanings": [
-        "yêu cầu"
-      ],
-      "raw_meaning": "yêu cầu"
-    },
-    {
-      "kanji": "疲れ",
-      "han_viet": "Bì",
-      "hiragana": "つかれ",
-      "meanings": [
-        "vất vả",
-        "mệt mỏi"
-      ],
-      "raw_meaning": "vất vả, mệt mỏi"
-    },
-    {
-      "kanji": "違い",
-      "han_viet": "Vi",
-      "hiragana": "ちがい",
-      "meanings": [
-        "khác biệt"
-      ],
-      "raw_meaning": "khác biệt"
-    },
-    {
-      "kanji": "始め",
-      "han_viet": "Thủy",
-      "hiragana": "はじめ",
-      "meanings": [
-        "khởi đầu"
-      ],
-      "raw_meaning": "khởi đầu"
-    },
-    {
-      "kanji": "続き",
-      "han_viet": "Tục",
-      "hiragana": "つづき",
-      "meanings": [
-        "tiếp tục"
-      ],
-      "raw_meaning": "tiếp tục"
-    },
-    {
-      "kanji": "暮れ",
-      "han_viet": "Mộ",
-      "hiragana": "くれ",
-      "meanings": [
-        "cuối năm"
-      ],
-      "raw_meaning": "cuối năm"
-    },
-    {
-      "kanji": "行き",
-      "han_viet": "Hành",
-      "hiragana": "いき",
-      "meanings": [
-        "đi"
-      ],
-      "raw_meaning": "đi"
-    },
-    {
-      "kanji": "帰り",
-      "han_viet": "Quy",
-      "hiragana": "かえり",
-      "meanings": [
-        "trở về"
-      ],
-      "raw_meaning": "trở về"
-    },
-    {
-      "kanji": "急ぎ",
-      "han_viet": "Cấp",
-      "hiragana": "いそぎ",
-      "meanings": [
-        "khẩn cấp",
-        "vội"
-      ],
-      "raw_meaning": "khẩn cấp, vội"
-    },
-    {
-      "kanji": "遅れ",
-      "han_viet": "Trì",
-      "hiragana": "おくれ",
-      "meanings": [
-        "gián đoạn"
-      ],
-      "raw_meaning": "gián đoạn"
-    },
-    {
-      "kanji": "貸し",
-      "han_viet": "Thải",
-      "hiragana": "かし",
-      "meanings": [
-        "cho mượn"
-      ],
-      "raw_meaning": "cho mượn"
-    },
-    {
-      "kanji": "借り",
-      "han_viet": "Tá",
-      "hiragana": "かり",
-      "meanings": [
-        "mượn"
-      ],
-      "raw_meaning": "mượn"
-    },
-    {
-      "kanji": "勝ち",
-      "han_viet": "Thắng",
-      "hiragana": "かち",
-      "meanings": [
-        "thắng"
-      ],
-      "raw_meaning": "thắng"
-    },
-    {
-      "kanji": "負け",
-      "han_viet": "Phụ",
-      "hiragana": "まけ",
-      "meanings": [
-        "thua"
-      ],
-      "raw_meaning": "thua"
-    },
-    {
-      "kanji": "迎え",
-      "han_viet": "Nghênh",
-      "hiragana": "むかえ",
-      "meanings": [
-        "đón"
-      ],
-      "raw_meaning": "đón"
-    },
-    {
-      "kanji": "始まり",
-      "han_viet": "Thủy",
-      "hiragana": "はじまり",
-      "meanings": [
-        "bắt đầu"
-      ],
-      "raw_meaning": "bắt đầu"
-    },
-    {
-      "kanji": "終わり",
-      "han_viet": "Chung",
-      "hiragana": "おわり",
-      "meanings": [
-        "kết thúc"
-      ],
-      "raw_meaning": "kết thúc"
-    },
-    {
-      "kanji": "戻り",
-      "han_viet": "Lệ",
-      "hiragana": "もどり",
-      "meanings": [
-        "trở về",
-        "trả lại"
-      ],
-      "raw_meaning": "trở về, trả lại"
-    },
-    {
-      "kanji": "別れ",
-      "han_viet": "Biệt",
-      "hiragana": "わかれ",
-      "meanings": [
-        "chia ly"
-      ],
-      "raw_meaning": "chia ly"
-    },
-    {
-      "kanji": "喜び",
-      "han_viet": "Hỉ",
-      "hiragana": "よろこび",
-      "meanings": [
-        "hớn hở"
-      ],
-      "raw_meaning": "hớn hở"
-    },
-    {
-      "kanji": "楽しみ",
-      "han_viet": "Lạc",
-      "hiragana": "たのしみ",
-      "meanings": [
-        "sung sướng"
-      ],
-      "raw_meaning": "sung sướng"
-    },
-    {
-      "kanji": "笑い",
-      "han_viet": "Tiếu",
-      "hiragana": "わらい",
-      "meanings": [
-        "cười"
-      ],
-      "raw_meaning": "cười"
-    },
-    {
-      "kanji": "驚き",
-      "han_viet": "Kinh",
-      "hiragana": "おどろき",
-      "meanings": [
-        "ngạc nhiên"
-      ],
-      "raw_meaning": "ngạc nhiên"
-    },
-    {
-      "kanji": "怒り",
-      "han_viet": "Nộ",
-      "hiragana": "いかり",
-      "meanings": [
-        "giận dữ"
-      ],
-      "raw_meaning": "giận dữ"
-    },
-    {
-      "kanji": "悲しみ",
-      "han_viet": "Bi",
-      "hiragana": "かなしみ",
-      "meanings": [
-        "buồn bã"
-      ],
-      "raw_meaning": "buồn bã"
-    },
-    {
-      "kanji": "幸せな",
-      "han_viet": "Hạnh",
-      "hiragana": "しあわせな",
-      "meanings": [
-        "hạnh phúc"
-      ],
-      "raw_meaning": "hạnh phúc"
-    },
-    {
-      "kanji": "得意な",
-      "han_viet": "Đắc Ý",
-      "hiragana": "とくいな",
-      "meanings": [
-        "mạnh",
-        "giỏi"
-      ],
-      "raw_meaning": "mạnh, giỏi"
-    },
-    {
-      "kanji": "苦手な",
-      "han_viet": "Khổ Thủ",
-      "hiragana": "にがてな",
-      "meanings": [
-        "yếu",
-        "kém"
-      ],
-      "raw_meaning": "yếu, kém"
-    },
-    {
-      "kanji": "熱心な",
-      "han_viet": "Nhiệt Tâm",
-      "hiragana": "ねっしんな",
-      "meanings": [
-        "chăm chỉ"
-      ],
-      "raw_meaning": "chăm chỉ"
-    },
-    {
-      "kanji": "夢中な",
-      "han_viet": "Mộng Trung",
-      "hiragana": "むちゅうな",
-      "meanings": [
-        "chú tâm"
-      ],
-      "raw_meaning": "chú tâm"
-    },
-    {
-      "kanji": "退屈な",
-      "han_viet": "Thoái Quật",
-      "hiragana": "たいくつな",
-      "meanings": [
-        "chán"
-      ],
-      "raw_meaning": "chán"
-    },
-    {
-      "kanji": "健康な",
-      "han_viet": "Kiện Khang",
-      "hiragana": "けんこうな",
-      "meanings": [
-        "khỏe khoắn"
-      ],
-      "raw_meaning": "khỏe khoắn"
-    },
-    {
-      "kanji": "苦しい",
-      "han_viet": "Khổ",
-      "hiragana": "くるしい",
-      "meanings": [
-        "cực khổ"
-      ],
-      "raw_meaning": "cực khổ"
-    },
-    {
-      "kanji": "平気な",
-      "han_viet": "Bình Khí",
-      "hiragana": "へいきな",
-      "meanings": [
-        "bình thản"
-      ],
-      "raw_meaning": "bình thản"
-    },
-    {
-      "kanji": "悔しい",
-      "han_viet": "Hối",
-      "hiragana": "くやしい",
-      "meanings": [
-        "cay cú"
-      ],
-      "raw_meaning": "cay cú"
-    },
-    {
-      "kanji": "うらやましい",
-      "han_viet": "Ghen",
-      "hiragana": "うらやましい",
-      "meanings": [
-        "ghen tỵ"
-      ],
-      "raw_meaning": "ghen tỵ"
-    },
-    {
-      "kanji": "かゆい",
-      "han_viet": "Dương",
-      "hiragana": "かゆい",
-      "meanings": [
-        "ngứa"
-      ],
-      "raw_meaning": "ngứa"
-    },
-    {
-      "kanji": "おとなしい",
-      "han_viet": "Thường",
-      "hiragana": "おとなしい",
-      "meanings": [
-        "trầm lặng"
-      ],
-      "raw_meaning": "trầm lặng"
-    },
-    {
-      "kanji": "我慢強い",
-      "han_viet": "Ngã Mạn Cường",
-      "hiragana": "がまんづよい",
-      "meanings": [
-        "chịu đựng giỏi"
-      ],
-      "raw_meaning": "chịu đựng giỏi"
-    },
-    {
-      "kanji": "正直な",
-      "han_viet": "Chính Trực",
-      "hiragana": "しょうじきな",
-      "meanings": [
-        "trung thực"
-      ],
-      "raw_meaning": "trung thực"
-    },
-    {
-      "kanji": "けちな",
-      "han_viet": "Ti",
-      "hiragana": "けちな",
-      "meanings": [
-        "kẹt xỉ"
-      ],
-      "raw_meaning": "kẹt xỉ"
-    },
-    {
-      "kanji": "我儘な",
-      "han_viet": "Ngã Tận",
-      "hiragana": "わがままな",
-      "meanings": [
-        "ích kỷ"
-      ],
-      "raw_meaning": "ích kỷ"
-    },
-    {
-      "kanji": "積極的な",
-      "han_viet": "Tích Cực",
-      "hiragana": "せっきょくてきな",
-      "meanings": [
-        "tích cực"
-      ],
-      "raw_meaning": "tích cực"
-    },
-    {
-      "kanji": "消極的な",
-      "han_viet": "Tiêu Cực",
-      "hiragana": "しょうきょくてきな",
-      "meanings": [
-        "tiêu cực"
-      ],
-      "raw_meaning": "tiêu cực"
-    },
-    {
-      "kanji": "満足な",
-      "han_viet": "Mãn Túc",
-      "hiragana": "まんぞくな",
-      "meanings": [
-        "thỏa mãn"
-      ],
-      "raw_meaning": "thỏa mãn"
-    },
-    {
-      "kanji": "不満な",
-      "han_viet": "Bất Mãn",
-      "hiragana": "ふまんな",
-      "meanings": [
-        "bất mãn"
-      ],
-      "raw_meaning": "bất mãn"
-    },
-    {
-      "kanji": "不安な",
-      "han_viet": "Bất An",
-      "hiragana": "ふあんな",
-      "meanings": [
-        "bất an"
-      ],
-      "raw_meaning": "bất an"
-    },
-    {
-      "kanji": "大変な",
-      "han_viet": "Đại Biến",
-      "hiragana": "たいへんな",
-      "meanings": [
-        "tồi tệ"
-      ],
-      "raw_meaning": "tồi tệ"
-    },
-    {
-      "kanji": "無理な",
-      "han_viet": "Vô Lý",
-      "hiragana": "むりな",
-      "meanings": [
-        "vô lý"
-      ],
-      "raw_meaning": "vô lý"
-    },
-    {
-      "kanji": "不注意な",
-      "han_viet": "Bất Chú Ý",
-      "hiragana": "ふちゅういな",
-      "meanings": [
-        "không chú ý"
-      ],
-      "raw_meaning": "không chú ý"
-    },
-    {
-      "kanji": "楽な",
-      "han_viet": "Lạc",
-      "hiragana": "らくな",
-      "meanings": [
-        "thoải mái"
-      ],
-      "raw_meaning": "thoải mái"
-    },
-    {
-      "kanji": "面倒な",
-      "han_viet": "Diện Đảo",
-      "hiragana": "めんどうな",
-      "meanings": [
-        "phiền phức"
-      ],
-      "raw_meaning": "phiền phức"
-    },
-    {
-      "kanji": "失礼な",
-      "han_viet": "Thất Lễ",
-      "hiragana": "しつれいな",
-      "meanings": [
-        "thất lễ"
-      ],
-      "raw_meaning": "thất lễ"
-    },
-    {
-      "kanji": "当然な",
-      "han_viet": "Đương Nhiên",
-      "hiragana": "とうぜんな",
-      "meanings": [
-        "đương nhiên"
-      ],
-      "raw_meaning": "đương nhiên"
-    },
-    {
-      "kanji": "意外な",
-      "han_viet": "Ý Ngoại",
-      "hiragana": "いがいな",
-      "meanings": [
-        "không ngờ đến"
-      ],
-      "raw_meaning": "không ngờ đến"
-    },
-    {
-      "kanji": "結構な",
-      "han_viet": "Kết Cấu",
-      "hiragana": "けっこうな",
-      "meanings": [
-        "tốt",
-        "đủ"
-      ],
-      "raw_meaning": "tốt, đủ"
-    },
-    {
-      "kanji": "派手な",
-      "han_viet": "Phái Thủ",
-      "hiragana": "はでな",
-      "meanings": [
-        "lòe loẹt"
-      ],
-      "raw_meaning": "lòe loẹt"
-    },
-    {
-      "kanji": "地味な",
-      "han_viet": "Địa Vị",
-      "hiragana": "じみな",
-      "meanings": [
-        "giản dị"
-      ],
-      "raw_meaning": "giản dị"
-    },
-    {
-      "kanji": "おしゃれな",
-      "han_viet": "Thời Trang",
-      "hiragana": "おしゃれな",
-      "meanings": [
-        "thời trang",
-        "mốt"
-      ],
-      "raw_meaning": "thời trang, mốt"
-    },
-    {
-      "kanji": "変な",
-      "han_viet": "Biến",
-      "hiragana": "へんな",
-      "meanings": [
-        "lạ"
-      ],
-      "raw_meaning": "lạ"
-    },
-    {
-      "kanji": "不思議な",
-      "han_viet": "Bất Tư Nghị",
-      "hiragana": "ふしぎな",
-      "meanings": [
-        "thần bí"
-      ],
-      "raw_meaning": "thần bí"
-    },
-    {
-      "kanji": "ましな",
-      "han_viet": "Tốt",
-      "hiragana": "ましな",
-      "meanings": [
-        "tốt lên"
-      ],
-      "raw_meaning": "tốt lên"
-    },
-    {
-      "kanji": "むだな",
-      "han_viet": "Vô",
-      "hiragana": "むだな",
-      "meanings": [
-        "lãng phí"
-      ],
-      "raw_meaning": "lãng phí"
-    },
-    {
-      "kanji": "自由な",
-      "han_viet": "Tự Do",
-      "hiragana": "じゆうな",
-      "meanings": [
-        "tự do"
-      ],
-      "raw_meaning": "tự do"
-    },
-    {
-      "kanji": "不自由な",
-      "han_viet": "Bất Tự Do",
-      "hiragana": "ふじゆうな",
-      "meanings": [
-        "tàn tật",
-        "không tự do"
-      ],
-      "raw_meaning": "tàn tật, không tự do"
-    }
-  ],
-  "Tất cả từ vựng (298 từ)": [
-    {
-      "kanji": "男性",
-      "han_viet": "Nam Tính",
-      "hiragana": "だんせい",
-      "meanings": [
-        "đàn ông"
-      ],
-      "raw_meaning": "đàn ông"
-    },
-    {
-      "kanji": "女性",
-      "han_viet": "Nữ Tính",
-      "hiragana": "じょせい",
-      "meanings": [
-        "phụ nữ"
-      ],
-      "raw_meaning": "phụ nữ"
-    },
-    {
-      "kanji": "高齢",
-      "han_viet": "Cao Linh",
-      "hiragana": "こうれい",
-      "meanings": [
-        "cao tuổi"
-      ],
-      "raw_meaning": "cao tuổi"
-    },
-    {
-      "kanji": "年上",
-      "han_viet": "Niên Thượng",
-      "hiragana": "としうえ",
-      "meanings": [
-        "hơn tuổi"
-      ],
-      "raw_meaning": "hơn tuổi"
-    },
-    {
-      "kanji": "目上",
-      "han_viet": "Mục Thượng",
-      "hiragana": "めうえ",
-      "meanings": [
-        "bề trên"
-      ],
-      "raw_meaning": "bề trên"
-    },
-    {
-      "kanji": "先輩",
-      "han_viet": "Tiên Bối",
-      "hiragana": "せんぱい",
-      "meanings": [
-        "tiền bối"
-      ],
-      "raw_meaning": "tiền bối"
-    },
-    {
-      "kanji": "後輩",
-      "han_viet": "Hậu Bối",
-      "hiragana": "こうはい",
-      "meanings": [
-        "hậu bối"
-      ],
-      "raw_meaning": "hậu bối"
-    },
-    {
-      "kanji": "上司",
-      "han_viet": "Thượng Ty",
-      "hiragana": "じょうし",
-      "meanings": [
-        "cấp trên"
-      ],
-      "raw_meaning": "cấp trên"
-    },
-    {
-      "kanji": "相手",
-      "han_viet": "Tương Thủ",
-      "hiragana": "あいて",
-      "meanings": [
-        "người đối diện"
-      ],
-      "raw_meaning": "người đối diện"
-    },
-    {
-      "kanji": "知り合い",
-      "han_viet": "Tri Hợp",
-      "hiragana": "しりあい",
-      "meanings": [
-        "người quen"
-      ],
-      "raw_meaning": "người quen"
-    },
-    {
-      "kanji": "友人",
-      "han_viet": "Hữu Nhân",
-      "hiragana": "ゆうじん",
-      "meanings": [
-        "bạn bè"
-      ],
-      "raw_meaning": "bạn bè"
-    },
-    {
-      "kanji": "仲",
-      "han_viet": "Trọng",
-      "hiragana": "なか",
-      "meanings": [
-        "mối quan hệ"
-      ],
-      "raw_meaning": "mối quan hệ"
-    },
-    {
-      "kanji": "生年月日",
-      "han_viet": "Sinh Niên Nguyệt Nhật",
-      "hiragana": "せいねんがっぴ",
-      "meanings": [
-        "ngày tháng năm sinh"
-      ],
-      "raw_meaning": "ngày tháng năm sinh"
-    },
-    {
-      "kanji": "誕生",
-      "han_viet": "Đản Sinh",
-      "hiragana": "たんじょう",
-      "meanings": [
-        "ra đời"
-      ],
-      "raw_meaning": "ra đời"
-    },
-    {
-      "kanji": "年",
-      "han_viet": "Niên",
-      "hiragana": "とし",
-      "meanings": [
-        "năm"
-      ],
-      "raw_meaning": "năm"
-    },
-    {
-      "kanji": "出身",
-      "han_viet": "Xuất Thân",
-      "hiragana": "しゅっしん",
-      "meanings": [
-        "quê quán"
-      ],
-      "raw_meaning": "quê quán"
-    },
-    {
-      "kanji": "故郷",
-      "han_viet": "Cố Hương",
-      "hiragana": "こきょう",
-      "meanings": [
-        "quê hương"
-      ],
-      "raw_meaning": "quê hương"
-    },
-    {
-      "kanji": "成長",
-      "han_viet": "Thành Trưởng",
-      "hiragana": "せいちょう",
-      "meanings": [
-        "trưởng thành"
-      ],
-      "raw_meaning": "trưởng thành"
-    },
-    {
-      "kanji": "成人",
-      "han_viet": "Thành Nhân",
-      "hiragana": "せいじん",
-      "meanings": [
-        "người trưởng thành"
-      ],
-      "raw_meaning": "người trưởng thành"
-    },
-    {
-      "kanji": "合格",
-      "han_viet": "Hợp Cách",
-      "hiragana": "ごうかく",
-      "meanings": [
-        "đỗ đại học"
-      ],
-      "raw_meaning": "đỗ đại học"
-    },
-    {
-      "kanji": "進学",
-      "han_viet": "Tiến Học",
-      "hiragana": "しんがく",
-      "meanings": [
-        "vào đại học"
-      ],
-      "raw_meaning": "vào đại học"
-    },
-    {
-      "kanji": "退学",
-      "han_viet": "Thoái Học",
-      "hiragana": "たいがく",
-      "meanings": [
-        "bỏ học"
-      ],
-      "raw_meaning": "bỏ học"
-    },
-    {
-      "kanji": "就職",
-      "han_viet": "Tựu Chức",
-      "hiragana": "しゅうしょく",
-      "meanings": [
-        "có việc làm"
-      ],
-      "raw_meaning": "có việc làm"
-    },
-    {
-      "kanji": "退職",
-      "han_viet": "Thoái Chức",
-      "hiragana": "たいしょく",
-      "meanings": [
-        "nghỉ việc"
-      ],
-      "raw_meaning": "nghỉ việc"
-    },
-    {
-      "kanji": "失業",
-      "han_viet": "Thất Nghiệp",
-      "hiragana": "しつぎょう",
-      "meanings": [
-        "thất nghiệp"
-      ],
-      "raw_meaning": "thất nghiệp"
-    },
-    {
-      "kanji": "残業",
-      "han_viet": "Tàn Nghiệp",
-      "hiragana": "ざんぎょう",
-      "meanings": [
-        "làm thêm"
-      ],
-      "raw_meaning": "làm thêm"
-    },
-    {
-      "kanji": "生活",
-      "han_viet": "Sinh Hoạt",
-      "hiragana": "せいかつ",
-      "meanings": [
-        "cuộc sống"
-      ],
-      "raw_meaning": "cuộc sống"
-    },
-    {
-      "kanji": "通勤",
-      "han_viet": "Thông Cần",
-      "hiragana": "つうきん",
-      "meanings": [
-        "đi làm"
-      ],
-      "raw_meaning": "đi làm"
-    },
-    {
-      "kanji": "学歴",
-      "han_viet": "Học Lịch",
-      "hiragana": "がくれき",
-      "meanings": [
-        "bằng cấp"
-      ],
-      "raw_meaning": "bằng cấp"
-    },
-    {
-      "kanji": "給料",
-      "han_viet": "Cấp Liệu",
-      "hiragana": "きゅうりょう",
-      "meanings": [
-        "tiền lương"
-      ],
-      "raw_meaning": "tiền lương"
-    },
-    {
-      "kanji": "面接",
-      "han_viet": "Diện Tiếp",
-      "hiragana": "めんせつ",
-      "meanings": [
-        "phỏng vấn"
-      ],
-      "raw_meaning": "phỏng vấn"
-    },
-    {
-      "kanji": "休憩",
-      "han_viet": "Hưu Khế",
-      "hiragana": "きゅうけい",
-      "meanings": [
-        "nghỉ ngơi"
-      ],
-      "raw_meaning": "nghỉ ngơi"
-    },
-    {
-      "kanji": "観光",
-      "han_viet": "Quan Quang",
-      "hiragana": "かんこう",
-      "meanings": [
-        "tham quan"
-      ],
-      "raw_meaning": "tham quan"
-    },
-    {
-      "kanji": "帰国",
-      "han_viet": "Quy Quốc",
-      "hiragana": "きこく",
-      "meanings": [
-        "về nước"
-      ],
-      "raw_meaning": "về nước"
-    },
-    {
-      "kanji": "帰省",
-      "han_viet": "Quy Tỉnh",
-      "hiragana": "きせい",
-      "meanings": [
-        "về quê"
-      ],
-      "raw_meaning": "về quê"
-    },
-    {
-      "kanji": "帰宅",
-      "han_viet": "Quy Trạch",
-      "hiragana": "きたく",
-      "meanings": [
-        "về nhà"
-      ],
-      "raw_meaning": "về nhà"
-    },
-    {
-      "kanji": "参加",
-      "han_viet": "Tham Gia",
-      "hiragana": "さんか",
-      "meanings": [
-        "tham gia"
-      ],
-      "raw_meaning": "tham gia"
-    },
-    {
-      "kanji": "出席",
-      "han_viet": "Xuất Tịch",
-      "hiragana": "しゅっせき",
-      "meanings": [
-        "có mặt"
-      ],
-      "raw_meaning": "có mặt"
-    },
-    {
-      "kanji": "欠席",
-      "han_viet": "Khiếm Tịch",
-      "hiragana": "けっせき",
-      "meanings": [
-        "vắng mặt"
-      ],
-      "raw_meaning": "vắng mặt"
-    },
-    {
-      "kanji": "遅刻",
-      "han_viet": "Trì Khắc",
-      "hiragana": "ちこく",
-      "meanings": [
-        "đến muộn"
-      ],
-      "raw_meaning": "đến muộn"
-    },
-    {
-      "kanji": "化粧",
-      "han_viet": "Hóa Trang",
-      "hiragana": "けしょう",
-      "meanings": [
-        "trang điểm"
-      ],
-      "raw_meaning": "trang điểm"
-    },
-    {
-      "kanji": "計算",
-      "han_viet": "Kế Toán",
-      "hiragana": "けいさん",
-      "meanings": [
-        "tính toán"
-      ],
-      "raw_meaning": "tính toán"
-    },
-    {
-      "kanji": "計画",
-      "han_viet": "Kế Hoạch",
-      "hiragana": "けいかく",
-      "meanings": [
-        "kế hoạch"
-      ],
-      "raw_meaning": "kế hoạch"
-    },
-    {
-      "kanji": "成功",
-      "han_viet": "Thành Công",
-      "hiragana": "せいこう",
-      "meanings": [
-        "thành công"
-      ],
-      "raw_meaning": "thành công"
-    },
-    {
-      "kanji": "失敗",
-      "han_viet": "Thất Bại",
-      "hiragana": "しっぱい",
-      "meanings": [
-        "thất bại"
-      ],
-      "raw_meaning": "thất bại"
-    },
-    {
-      "kanji": "準備",
-      "han_viet": "Chuẩn Bị",
-      "hiragana": "じゅんび",
-      "meanings": [
-        "chuẩn bị"
-      ],
-      "raw_meaning": "chuẩn bị"
-    },
-    {
-      "kanji": "整理",
-      "han_viet": "Chỉnh Lý",
-      "hiragana": "せいり",
-      "meanings": [
-        "chỉnh sửa"
-      ],
-      "raw_meaning": "chỉnh sửa"
-    },
-    {
-      "kanji": "注文",
-      "han_viet": "Chú Vấn",
-      "hiragana": "ちゅうもん",
-      "meanings": [
-        "đặt hàng"
-      ],
-      "raw_meaning": "đặt hàng"
-    },
-    {
-      "kanji": "貯金",
-      "han_viet": "Trữ Kim",
-      "hiragana": "ちょきん",
-      "meanings": [
-        "tiết kiệm"
-      ],
-      "raw_meaning": "tiết kiệm"
-    },
-    {
-      "kanji": "徹夜",
-      "han_viet": "Triệt Dạ",
-      "hiragana": "てつや",
-      "meanings": [
-        "thức xuyên đêm"
-      ],
-      "raw_meaning": "thức xuyên đêm"
-    },
-    {
-      "kanji": "引っ越し",
-      "han_viet": "Dẫn Việt",
-      "hiragana": "ひっこし",
-      "meanings": [
-        "chuyển nhà"
-      ],
-      "raw_meaning": "chuyển nhà"
-    },
-    {
-      "kanji": "身長",
-      "han_viet": "Thân Trường",
-      "hiragana": "しんちょう",
-      "meanings": [
-        "chiều cao"
-      ],
-      "raw_meaning": "chiều cao"
-    },
-    {
-      "kanji": "体重",
-      "han_viet": "Thể Trọng",
-      "hiragana": "たいじゅう",
-      "meanings": [
-        "cân nặng"
-      ],
-      "raw_meaning": "cân nặng"
-    },
-    {
-      "kanji": "けが",
-      "han_viet": "Thương",
-      "hiragana": "けが",
-      "meanings": [
-        "vết thương"
-      ],
-      "raw_meaning": "vết thương"
-    },
-    {
-      "kanji": "会",
-      "han_viet": "Hội",
-      "hiragana": "かい",
-      "meanings": [
-        "hội",
-        "tiệc"
-      ],
-      "raw_meaning": "hội, tiệc"
-    },
-    {
-      "kanji": "趣味",
-      "han_viet": "Thú Vị",
-      "hiragana": "しゅみ",
-      "meanings": [
-        "sở thích"
-      ],
-      "raw_meaning": "sở thích"
-    },
-    {
-      "kanji": "興味",
-      "han_viet": "Hưng Vị",
-      "hiragana": "きょうみ",
-      "meanings": [
-        "hứng thú"
-      ],
-      "raw_meaning": "hứng thú"
-    },
-    {
-      "kanji": "思い出",
-      "han_viet": "Tư Xuất",
-      "hiragana": "おもいで",
-      "meanings": [
-        "nhớ lại"
-      ],
-      "raw_meaning": "nhớ lại"
-    },
-    {
-      "kanji": "冗談",
-      "han_viet": "Nhũng Đàm",
-      "hiragana": "じょうだん",
-      "meanings": [
-        "đùa cợt"
-      ],
-      "raw_meaning": "đùa cợt"
-    },
-    {
-      "kanji": "目的",
-      "han_viet": "Mục Đích",
-      "hiragana": "もくてき",
-      "meanings": [
-        "mục đích"
-      ],
-      "raw_meaning": "mục đích"
-    },
-    {
-      "kanji": "約束",
-      "han_viet": "Ước Thúc",
-      "hiragana": "やくそく",
-      "meanings": [
-        "lời hứa"
-      ],
-      "raw_meaning": "lời hứa"
-    },
-    {
-      "kanji": "おしゃべり",
-      "han_viet": "Thoại",
-      "hiragana": "おしゃべり",
-      "meanings": [
-        "nói chuyện riêng"
-      ],
-      "raw_meaning": "nói chuyện riêng"
-    },
-    {
-      "kanji": "遠慮",
-      "han_viet": "Viễn Lự",
-      "hiragana": "えんりょ",
-      "meanings": [
-        "ngại ngần"
-      ],
-      "raw_meaning": "ngại ngần"
-    },
-    {
-      "kanji": "我慢",
-      "han_viet": "Ngã Mạn",
-      "hiragana": "がまん",
-      "meanings": [
-        "chịu đựng"
-      ],
-      "raw_meaning": "chịu đựng"
-    },
-    {
-      "kanji": "迷惑",
-      "han_viet": "Mê Hoặc",
-      "hiragana": "めいわく",
-      "meanings": [
-        "làm phiền"
-      ],
-      "raw_meaning": "làm phiền"
-    },
-    {
-      "kanji": "希望",
-      "han_viet": "Hi Vọng",
-      "hiragana": "きぼう",
-      "meanings": [
-        "hi vọng"
-      ],
-      "raw_meaning": "hi vọng"
-    },
-    {
-      "kanji": "夢",
-      "han_viet": "Mộng",
-      "hiragana": "ゆめ",
-      "meanings": [
-        "giấc mơ"
-      ],
-      "raw_meaning": "giấc mơ"
-    },
-    {
-      "kanji": "賛成",
-      "han_viet": "Tán Thành",
-      "hiragana": "さんせい",
-      "meanings": [
-        "đồng ý"
-      ],
-      "raw_meaning": "đồng ý"
-    },
-    {
-      "kanji": "反対",
-      "han_viet": "Phản Đối",
-      "hiragana": "はんたい",
-      "meanings": [
-        "đối lập"
-      ],
-      "raw_meaning": "đối lập"
-    },
-    {
-      "kanji": "想像",
-      "han_viet": "Tưởng Tượng",
-      "hiragana": "そうぞう",
-      "meanings": [
-        "tưởng tượng"
-      ],
-      "raw_meaning": "tưởng tượng"
-    },
-    {
-      "kanji": "努力",
-      "han_viet": "Nỗ Lực",
-      "hiragana": "どりょく",
-      "meanings": [
-        "nỗ lực"
-      ],
-      "raw_meaning": "nỗ lực"
-    },
-    {
-      "kanji": "太陽",
-      "han_viet": "Thái Dương",
-      "hiragana": "たいよう",
-      "meanings": [
-        "mặt trời"
-      ],
-      "raw_meaning": "mặt trời"
-    },
-    {
-      "kanji": "地球",
-      "han_viet": "Địa Cầu",
-      "hiragana": "ちきゅう",
-      "meanings": [
-        "trái đất"
-      ],
-      "raw_meaning": "trái đất"
-    },
-    {
-      "kanji": "温度",
-      "han_viet": "Ôn Độ",
-      "hiragana": "おんど",
-      "meanings": [
-        "nhiệt độ"
-      ],
-      "raw_meaning": "nhiệt độ"
-    },
-    {
-      "kanji": "湿度",
-      "han_viet": "Thấp Độ",
-      "hiragana": "しつど",
-      "meanings": [
-        "độ ẩm"
-      ],
-      "raw_meaning": "độ ẩm"
-    },
-    {
-      "kanji": "湿気",
-      "han_viet": "Thấp Khí",
-      "hiragana": "しっけ",
-      "meanings": [
-        "hơi ẩm"
-      ],
-      "raw_meaning": "hơi ẩm"
-    },
-    {
-      "kanji": "梅雨",
-      "han_viet": "Mai Vũ",
-      "hiragana": "つゆ",
-      "meanings": [
-        "mùa mưa"
-      ],
-      "raw_meaning": "mùa mưa"
-    },
-    {
-      "kanji": "かび",
-      "han_viet": "Mốc",
-      "hiragana": "かび",
-      "meanings": [
-        "nấm mốc"
-      ],
-      "raw_meaning": "nấm mốc"
-    },
-    {
-      "kanji": "暖房",
-      "han_viet": "Noãn Phòng",
-      "hiragana": "だんぼう",
-      "meanings": [
-        "điều hòa ấm"
-      ],
-      "raw_meaning": "điều hòa ấm"
-    },
-    {
-      "kanji": "皮",
-      "han_viet": "Bì",
-      "hiragana": "かわ",
-      "meanings": [
-        "da"
-      ],
-      "raw_meaning": "da"
-    },
-    {
-      "kanji": "缶",
-      "han_viet": "Phẫu",
-      "hiragana": "かん",
-      "meanings": [
-        "đồ hộp"
-      ],
-      "raw_meaning": "đồ hộp"
-    },
-    {
-      "kanji": "画面",
-      "han_viet": "Họa Diện",
-      "hiragana": "がめん",
-      "meanings": [
-        "màn hình"
-      ],
-      "raw_meaning": "màn hình"
-    },
-    {
-      "kanji": "番組",
-      "han_viet": "Phiên Tổ",
-      "hiragana": "ばんぐみ",
-      "meanings": [
-        "chương trình"
-      ],
-      "raw_meaning": "chương trình"
-    },
-    {
-      "kanji": "記事",
-      "han_viet": "Ký Sự",
-      "hiragana": "きじ",
-      "meanings": [
-        "ký sự"
-      ],
-      "raw_meaning": "ký sự"
-    },
-    {
-      "kanji": "近所",
-      "han_viet": "Cận Sở",
-      "hiragana": "きんじょ",
-      "meanings": [
-        "xung quanh"
-      ],
-      "raw_meaning": "xung quanh"
-    },
-    {
-      "kanji": "警察",
-      "han_viet": "Cảnh Sát",
-      "hiragana": "けいさつ",
-      "meanings": [
-        "cảnh sát"
-      ],
-      "raw_meaning": "cảnh sát"
-    },
-    {
-      "kanji": "犯人",
-      "han_viet": "Phạm Nhân",
-      "hiragana": "はんにん",
-      "meanings": [
-        "tội phạm"
-      ],
-      "raw_meaning": "tội phạm"
-    },
-    {
-      "kanji": "小銭",
-      "han_viet": "Tiểu Tiền",
-      "hiragana": "こぜに",
-      "meanings": [
-        "tiền lẻ"
-      ],
-      "raw_meaning": "tiền lẻ"
-    },
-    {
-      "kanji": "ごちそう",
-      "han_viet": "Chiêu",
-      "hiragana": "ごちそう",
-      "meanings": [
-        "chiêu đãi"
-      ],
-      "raw_meaning": "chiêu đãi"
-    },
-    {
-      "kanji": "作者",
-      "han_viet": "Tác Giả",
-      "hiragana": "さくしゃ",
-      "meanings": [
-        "tác giả"
-      ],
-      "raw_meaning": "tác giả"
-    },
-    {
-      "kanji": "作品",
-      "han_viet": "Tác Phẩm",
-      "hiragana": "さくひん",
-      "meanings": [
-        "tác phẩm"
-      ],
-      "raw_meaning": "tác phẩm"
-    },
-    {
-      "kanji": "制服",
-      "han_viet": "Chế Phục",
-      "hiragana": "せいふく",
-      "meanings": [
-        "đồng phục"
-      ],
-      "raw_meaning": "đồng phục"
-    },
-    {
-      "kanji": "洗剤",
-      "han_viet": "Tiển Tễ",
-      "hiragana": "せんざい",
-      "meanings": [
-        "bột giặt"
-      ],
-      "raw_meaning": "bột giặt"
-    },
-    {
-      "kanji": "底",
-      "han_viet": "Để",
-      "hiragana": "そこ",
-      "meanings": [
-        "đáy"
-      ],
-      "raw_meaning": "đáy"
-    },
-    {
-      "kanji": "地下",
-      "han_viet": "Địa Hạ",
-      "hiragana": "ちか",
-      "meanings": [
-        "ngầm"
-      ],
-      "raw_meaning": "ngầm"
-    },
-    {
-      "kanji": "寺",
-      "han_viet": "Tự",
-      "hiragana": "てら",
-      "meanings": [
-        "chùa"
-      ],
-      "raw_meaning": "chùa"
-    },
-    {
-      "kanji": "道路",
-      "han_viet": "Đạo Lộ",
-      "hiragana": "どうろ",
-      "meanings": [
-        "đường"
-      ],
-      "raw_meaning": "đường"
-    },
-    {
-      "kanji": "坂",
-      "han_viet": "Phản",
-      "hiragana": "さか",
-      "meanings": [
-        "dốc"
-      ],
-      "raw_meaning": "dốc"
-    },
-    {
-      "kanji": "煙",
-      "han_viet": "Yên",
-      "hiragana": "けむり",
-      "meanings": [
-        "khói"
-      ],
-      "raw_meaning": "khói"
-    },
-    {
-      "kanji": "灰",
-      "han_viet": "Hôi",
-      "hiragana": "はい",
-      "meanings": [
-        "tàn"
-      ],
-      "raw_meaning": "tàn"
-    },
-    {
-      "kanji": "判",
-      "han_viet": "Phán",
-      "hiragana": "はん",
-      "meanings": [
-        "con dấu"
-      ],
-      "raw_meaning": "con dấu"
-    },
-    {
-      "kanji": "名刺",
-      "han_viet": "Danh Thứ",
-      "hiragana": "めいし",
-      "meanings": [
-        "danh thiếp"
-      ],
-      "raw_meaning": "danh thiếp"
-    },
-    {
-      "kanji": "免許",
-      "han_viet": "Miễn Hứa",
-      "hiragana": "めんきょ",
-      "meanings": [
-        "giấy phép"
-      ],
-      "raw_meaning": "giấy phép"
-    },
-    {
-      "kanji": "多く",
-      "han_viet": "Đa",
-      "hiragana": "おおく",
-      "meanings": [
-        "nhiều"
-      ],
-      "raw_meaning": "nhiều"
-    },
-    {
-      "kanji": "前半",
-      "han_viet": "Tiền Bán",
-      "hiragana": "ぜんはん",
-      "meanings": [
-        "phần đầu"
-      ],
-      "raw_meaning": "phần đầu"
-    },
-    {
-      "kanji": "後半",
-      "han_viet": "Hậu Bán",
-      "hiragana": "こうはん",
-      "meanings": [
-        "phần cuối"
-      ],
-      "raw_meaning": "phần cuối"
-    },
-    {
-      "kanji": "最高",
-      "han_viet": "Tối Cao",
-      "hiragana": "さいこう",
-      "meanings": [
-        "cao nhất"
-      ],
-      "raw_meaning": "cao nhất"
-    },
-    {
-      "kanji": "最低",
-      "han_viet": "Tối Đê",
-      "hiragana": "さいてい",
-      "meanings": [
-        "thấp nhất"
-      ],
-      "raw_meaning": "thấp nhất"
-    },
-    {
-      "kanji": "最初",
-      "han_viet": "Tối Sơ",
-      "hiragana": "さいしょ",
-      "meanings": [
-        "đầu tiên"
-      ],
-      "raw_meaning": "đầu tiên"
-    },
-    {
-      "kanji": "最後",
-      "han_viet": "Tối Hậu",
-      "hiragana": "さいご",
-      "meanings": [
-        "cuối cùng"
-      ],
-      "raw_meaning": "cuối cùng"
-    },
-    {
-      "kanji": "自動",
-      "han_viet": "Tự Động",
-      "hiragana": "じどう",
-      "meanings": [
-        "tự động"
-      ],
-      "raw_meaning": "tự động"
-    },
-    {
-      "kanji": "種類",
-      "han_viet": "Chủng Loại",
-      "hiragana": "しゅるい",
-      "meanings": [
-        "loại"
-      ],
-      "raw_meaning": "loại"
-    },
-    {
-      "kanji": "性格",
-      "han_viet": "Tính Cách",
-      "hiragana": "せいかく",
-      "meanings": [
-        "tính cách"
-      ],
-      "raw_meaning": "tính cách"
-    },
-    {
-      "kanji": "性質",
-      "han_viet": "Tính Chất",
-      "hiragana": "せいしつ",
-      "meanings": [
-        "tính chất"
-      ],
-      "raw_meaning": "tính chất"
-    },
-    {
-      "kanji": "順番",
-      "han_viet": "Thuận Phiên",
-      "hiragana": "じゅんばん",
-      "meanings": [
-        "thứ tự"
-      ],
-      "raw_meaning": "thứ tự"
-    },
-    {
-      "kanji": "番",
-      "han_viet": "Phiên",
-      "hiragana": "ばん",
-      "meanings": [
-        "lượt"
-      ],
-      "raw_meaning": "lượt"
-    },
-    {
-      "kanji": "方法",
-      "han_viet": "Phương Pháp",
-      "hiragana": "ほうほう",
-      "meanings": [
-        "phương pháp"
-      ],
-      "raw_meaning": "phương pháp"
-    },
-    {
-      "kanji": "製品",
-      "han_viet": "Chế Phẩm",
-      "hiragana": "せいひん",
-      "meanings": [
-        "sản phẩm"
-      ],
-      "raw_meaning": "sản phẩm"
-    },
-    {
-      "kanji": "値上がり",
-      "han_viet": "Trị Thượng",
-      "hiragana": "ねあがり",
-      "meanings": [
-        "tăng giá"
-      ],
-      "raw_meaning": "tăng giá"
-    },
-    {
-      "kanji": "生",
-      "han_viet": "Sinh",
-      "hiragana": "なま",
-      "meanings": [
-        "tươi"
-      ],
-      "raw_meaning": "tươi"
-    },
-    {
-      "kanji": "渇く",
-      "han_viet": "Khát",
-      "hiragana": "かわく",
-      "meanings": [
-        "khát"
-      ],
-      "raw_meaning": "khát"
-    },
-    {
-      "kanji": "嗅ぐ",
-      "han_viet": "Khứu",
-      "hiragana": "かぐ",
-      "meanings": [
-        "ngửi"
-      ],
-      "raw_meaning": "ngửi"
-    },
-    {
-      "kanji": "叩く",
-      "han_viet": "Đảo",
-      "hiragana": "たたく",
-      "meanings": [
-        "đánh",
-        "vỗ"
-      ],
-      "raw_meaning": "đánh, vỗ"
-    },
-    {
-      "kanji": "殴る",
-      "han_viet": "Ẩu",
-      "hiragana": "なぐる",
-      "meanings": [
-        "đấm"
-      ],
-      "raw_meaning": "đấm"
-    },
-    {
-      "kanji": "ける",
-      "han_viet": "Kích",
-      "hiragana": "ける",
-      "meanings": [
-        "đá"
-      ],
-      "raw_meaning": "đá"
-    },
-    {
-      "kanji": "抱く",
-      "han_viet": "Bão",
-      "hiragana": "だく",
-      "meanings": [
-        "ôm"
-      ],
-      "raw_meaning": "ôm"
-    },
-    {
-      "kanji": "倒れる",
-      "han_viet": "Đảo",
-      "hiragana": "たおれる",
-      "meanings": [
-        "đổ"
-      ],
-      "raw_meaning": "đổ"
-    },
-    {
-      "kanji": "倒す",
-      "han_viet": "Đảo",
-      "hiragana": "たおす",
-      "meanings": [
-        "làm đổ"
-      ],
-      "raw_meaning": "làm đổ"
-    },
-    {
-      "kanji": "起きる",
-      "han_viet": "Khởi",
-      "hiragana": "おきる",
-      "meanings": [
-        "thức dậy"
-      ],
-      "raw_meaning": "thức dậy"
-    },
-    {
-      "kanji": "起こす",
-      "han_viet": "Khởi",
-      "hiragana": "おこす",
-      "meanings": [
-        "đánh thức"
-      ],
-      "raw_meaning": "đánh thức"
-    },
-    {
-      "kanji": "尋ねる",
-      "han_viet": "Tầm",
-      "hiragana": "たずねる",
-      "meanings": [
-        "hỏi"
-      ],
-      "raw_meaning": "hỏi"
-    },
-    {
-      "kanji": "呼ぶ",
-      "han_viet": "Hô",
-      "hiragana": "よぶ",
-      "meanings": [
-        "gọi"
-      ],
-      "raw_meaning": "gọi"
-    },
-    {
-      "kanji": "叫ぶ",
-      "han_viet": "Khiêu",
-      "hiragana": "さけぶ",
-      "meanings": [
-        "gào to"
-      ],
-      "raw_meaning": "gào to"
-    },
-    {
-      "kanji": "黙る",
-      "han_viet": "Mặc",
-      "hiragana": "だまる",
-      "meanings": [
-        "im lặng"
-      ],
-      "raw_meaning": "im lặng"
-    },
-    {
-      "kanji": "飼う",
-      "han_viet": "Tự",
-      "hiragana": "かう",
-      "meanings": [
-        "nuôi"
-      ],
-      "raw_meaning": "nuôi"
-    },
-    {
-      "kanji": "数える",
-      "han_viet": "Số",
-      "hiragana": "かぞえる",
-      "meanings": [
-        "đếm"
-      ],
-      "raw_meaning": "đếm"
-    },
-    {
-      "kanji": "乾く",
-      "han_viet": "Kiền",
-      "hiragana": "かわく",
-      "meanings": [
-        "khô"
-      ],
-      "raw_meaning": "khô"
-    },
-    {
-      "kanji": "乾かす",
-      "han_viet": "Kiền",
-      "hiragana": "かわかす",
-      "meanings": [
-        "làm khô"
-      ],
-      "raw_meaning": "làm khô"
-    },
-    {
-      "kanji": "畳む",
-      "han_viet": "Điệp",
-      "hiragana": "たたむ",
-      "meanings": [
-        "gấp"
-      ],
-      "raw_meaning": "gấp"
-    },
-    {
-      "kanji": "誘う",
-      "han_viet": "Dụ",
-      "hiragana": "さそう",
-      "meanings": [
-        "mời",
-        "rủ"
-      ],
-      "raw_meaning": "mời, rủ"
-    },
-    {
-      "kanji": "おごる",
-      "han_viet": "Chiêu",
-      "hiragana": "おごる",
-      "meanings": [
-        "chiêu đãi"
-      ],
-      "raw_meaning": "chiêu đãi"
-    },
-    {
-      "kanji": "預かる",
-      "han_viet": "Dự",
-      "hiragana": "あずかる",
-      "meanings": [
-        "chăm sóc"
-      ],
-      "raw_meaning": "chăm sóc"
-    },
-    {
-      "kanji": "預ける",
-      "han_viet": "Dự",
-      "hiragana": "あずける",
-      "meanings": [
-        "gửi"
-      ],
-      "raw_meaning": "gửi"
-    },
-    {
-      "kanji": "決まる",
-      "han_viet": "Quyết",
-      "hiragana": "きまる",
-      "meanings": [
-        "được quyết định"
-      ],
-      "raw_meaning": "được quyết định"
-    },
-    {
-      "kanji": "決める",
-      "han_viet": "Quyết",
-      "hiragana": "きめる",
-      "meanings": [
-        "quyết định"
-      ],
-      "raw_meaning": "quyết định"
-    },
-    {
-      "kanji": "写る",
-      "han_viet": "Tả",
-      "hiragana": "うつる",
-      "meanings": [
-        "chụp được"
-      ],
-      "raw_meaning": "chụp được"
-    },
-    {
-      "kanji": "写す",
-      "han_viet": "Tả",
-      "hiragana": "うつす",
-      "meanings": [
-        "chụp"
-      ],
-      "raw_meaning": "chụp"
-    },
-    {
-      "kanji": "思い出す",
-      "han_viet": "Tư Xuất",
-      "hiragana": "おもいだす",
-      "meanings": [
-        "nhớ lại"
-      ],
-      "raw_meaning": "nhớ lại"
-    },
-    {
-      "kanji": "教わる",
-      "han_viet": "Giáo",
-      "hiragana": "おそわる",
-      "meanings": [
-        "được dạy"
-      ],
-      "raw_meaning": "được dạy"
-    },
-    {
-      "kanji": "申し込む",
-      "han_viet": "Thân Nhập",
-      "hiragana": "もうしこむ",
-      "meanings": [
-        "đăng ký"
-      ],
-      "raw_meaning": "đăng ký"
-    },
-    {
-      "kanji": "断る",
-      "han_viet": "Đoạn",
-      "hiragana": "ことわる",
-      "meanings": [
-        "từ chối"
-      ],
-      "raw_meaning": "từ chối"
-    },
-    {
-      "kanji": "見つかる",
-      "han_viet": "Kiến",
-      "hiragana": "みつかる",
-      "meanings": [
-        "được tìm thấy"
-      ],
-      "raw_meaning": "được tìm thấy"
-    },
-    {
-      "kanji": "見つける",
-      "han_viet": "Kiến",
-      "hiragana": "みつける",
-      "meanings": [
-        "tìm thấy"
-      ],
-      "raw_meaning": "tìm thấy"
-    },
-    {
-      "kanji": "捕まる",
-      "han_viet": "Bổ",
-      "hiragana": "つかまる",
-      "meanings": [
-        "bị bắt"
-      ],
-      "raw_meaning": "bị bắt"
-    },
-    {
-      "kanji": "捕まえる",
-      "han_viet": "Bổ",
-      "hiragana": "つかまえる",
-      "meanings": [
-        "bắt"
-      ],
-      "raw_meaning": "bắt"
-    },
-    {
-      "kanji": "乗る",
-      "han_viet": "Thừa",
-      "hiragana": "のる",
-      "meanings": [
-        "leo lên"
-      ],
-      "raw_meaning": "leo lên"
-    },
-    {
-      "kanji": "乗せる",
-      "han_viet": "Thừa",
-      "hiragana": "のせる",
-      "meanings": [
-        "cho lên"
-      ],
-      "raw_meaning": "cho lên"
-    },
-    {
-      "kanji": "降りる",
-      "han_viet": "Giáng",
-      "hiragana": "おりる",
-      "meanings": [
-        "xuống"
-      ],
-      "raw_meaning": "xuống"
-    },
-    {
-      "kanji": "降ろす",
-      "han_viet": "Giáng",
-      "hiragana": "おろす",
-      "meanings": [
-        "cho xuống"
-      ],
-      "raw_meaning": "cho xuống"
-    },
-    {
-      "kanji": "直る",
-      "han_viet": "Trực",
-      "hiragana": "なおる",
-      "meanings": [
-        "được sửa"
-      ],
-      "raw_meaning": "được sửa"
-    },
-    {
-      "kanji": "直す",
-      "han_viet": "Trực",
-      "hiragana": "なおす",
-      "meanings": [
-        "sửa"
-      ],
-      "raw_meaning": "sửa"
-    },
-    {
-      "kanji": "治る",
-      "han_viet": "Trị",
-      "hiragana": "なおる",
-      "meanings": [
-        "hồi phục"
-      ],
-      "raw_meaning": "hồi phục"
-    },
-    {
-      "kanji": "治す",
-      "han_viet": "Trị",
-      "hiragana": "なおす",
-      "meanings": [
-        "cứu chữa"
-      ],
-      "raw_meaning": "cứu chữa"
-    },
-    {
-      "kanji": "亡くなる",
-      "han_viet": "Vong",
-      "hiragana": "なくなる",
-      "meanings": [
-        "chết"
-      ],
-      "raw_meaning": "chết"
-    },
-    {
-      "kanji": "亡くす",
-      "han_viet": "Vong",
-      "hiragana": "なくす",
-      "meanings": [
-        "mất"
-      ],
-      "raw_meaning": "mất"
-    },
-    {
-      "kanji": "生まれる",
-      "han_viet": "Sinh",
-      "hiragana": "うまれる",
-      "meanings": [
-        "được sinh ra"
-      ],
-      "raw_meaning": "được sinh ra"
-    },
-    {
-      "kanji": "生む",
-      "han_viet": "Sinh",
-      "hiragana": "うむ",
-      "meanings": [
-        "sinh"
-      ],
-      "raw_meaning": "sinh"
-    },
-    {
-      "kanji": "出会う",
-      "han_viet": "Xuất Hội",
-      "hiragana": "であう",
-      "meanings": [
-        "gặp (ngẫu nhiên)"
-      ],
-      "raw_meaning": "gặp (ngẫu nhiên)"
-    },
-    {
-      "kanji": "訪ねる",
-      "han_viet": "Phóng",
-      "hiragana": "たずねる",
-      "meanings": [
-        "thăm"
-      ],
-      "raw_meaning": "thăm"
-    },
-    {
-      "kanji": "付き合う",
-      "han_viet": "Phó Hợp",
-      "hiragana": "つきあう",
-      "meanings": [
-        "hẹn hò",
-        "giao tiếp"
-      ],
-      "raw_meaning": "hẹn hò, giao tiếp"
-    },
-    {
-      "kanji": "効く",
-      "han_viet": "Hiệu",
-      "hiragana": "きく",
-      "meanings": [
-        "có hiệu quả"
-      ],
-      "raw_meaning": "có hiệu quả"
-    },
-    {
-      "kanji": "はやる",
-      "han_viet": "Thịnh",
-      "hiragana": "はやる",
-      "meanings": [
-        "phổ biến"
-      ],
-      "raw_meaning": "phổ biến"
-    },
-    {
-      "kanji": "経つ",
-      "han_viet": "Kinh",
-      "hiragana": "たつ",
-      "meanings": [
-        "qua"
-      ],
-      "raw_meaning": "qua"
-    },
-    {
-      "kanji": "間に合う",
-      "han_viet": "Gian Hợp",
-      "hiragana": "まにあう",
-      "meanings": [
-        "làm cho kịp giờ"
-      ],
-      "raw_meaning": "làm cho kịp giờ"
-    },
-    {
-      "kanji": "間に合わせる",
-      "han_viet": "Gian Hợp",
-      "hiragana": "まにあわせる",
-      "meanings": [
-        "kịp giờ"
-      ],
-      "raw_meaning": "kịp giờ"
-    },
-    {
-      "kanji": "通う",
-      "han_viet": "Thông",
-      "hiragana": "かよう",
-      "meanings": [
-        "đi làm",
-        "học"
-      ],
-      "raw_meaning": "đi làm, học"
-    },
-    {
-      "kanji": "込む",
-      "han_viet": "Nhập",
-      "hiragana": "こむ",
-      "meanings": [
-        "đông"
-      ],
-      "raw_meaning": "đông"
-    },
-    {
-      "kanji": "すれ違う",
-      "han_viet": "Vi",
-      "hiragana": "すれちがう",
-      "meanings": [
-        "vượt",
-        "lướt"
-      ],
-      "raw_meaning": "vượt, lướt"
-    },
-    {
-      "kanji": "掛かる",
-      "han_viet": "Quải",
-      "hiragana": "かかる",
-      "meanings": [
-        "được bao phủ"
-      ],
-      "raw_meaning": "được bao phủ"
-    },
-    {
-      "kanji": "掛ける",
-      "han_viet": "Quải",
-      "hiragana": "かける",
-      "meanings": [
-        "bao phủ"
-      ],
-      "raw_meaning": "bao phủ"
-    },
-    {
-      "kanji": "動く",
-      "han_viet": "Động",
-      "hiragana": "うごく",
-      "meanings": [
-        "hoạt động"
-      ],
-      "raw_meaning": "hoạt động"
-    },
-    {
-      "kanji": "動かす",
-      "han_viet": "Động",
-      "hiragana": "うごかす",
-      "meanings": [
-        "di chuyển"
-      ],
-      "raw_meaning": "di chuyển"
-    },
-    {
-      "kanji": "離れる",
-      "han_viet": "Li",
-      "hiragana": "はなれる",
-      "meanings": [
-        "tránh xa"
-      ],
-      "raw_meaning": "tránh xa"
-    },
-    {
-      "kanji": "離す",
-      "han_viet": "Li",
-      "hiragana": "はなす",
-      "meanings": [
-        "tách ra"
-      ],
-      "raw_meaning": "tách ra"
-    },
-    {
-      "kanji": "ぶつかる",
-      "han_viet": "Đâm",
-      "hiragana": "ぶつかる",
-      "meanings": [
-        "bị đâm"
-      ],
-      "raw_meaning": "bị đâm"
-    },
-    {
-      "kanji": "ぶつける",
-      "han_viet": "Đâm",
-      "hiragana": "ぶつける",
-      "meanings": [
-        "đâm"
-      ],
-      "raw_meaning": "đâm"
-    },
-    {
-      "kanji": "こぼれる",
-      "han_viet": "Tràn",
-      "hiragana": "こぼれる",
-      "meanings": [
-        "bị tràn"
-      ],
-      "raw_meaning": "bị tràn"
-    },
-    {
-      "kanji": "こぼす",
-      "han_viet": "Tràn",
-      "hiragana": "こぼす",
-      "meanings": [
-        "tràn"
-      ],
-      "raw_meaning": "tràn"
-    },
-    {
-      "kanji": "ふく",
-      "han_viet": "Phủ",
-      "hiragana": "ふく",
-      "meanings": [
-        "lau"
-      ],
-      "raw_meaning": "lau"
-    },
-    {
-      "kanji": "片付く",
-      "han_viet": "Phiến Phó",
-      "hiragana": "かたづく",
-      "meanings": [
-        "được dọn dẹp"
-      ],
-      "raw_meaning": "được dọn dẹp"
-    },
-    {
-      "kanji": "片付ける",
-      "han_viet": "Phiến Phó",
-      "hiragana": "かたづける",
-      "meanings": [
-        "dọn dẹp"
-      ],
-      "raw_meaning": "dọn dẹp"
-    },
-    {
-      "kanji": "包む",
-      "han_viet": "Bao",
-      "hiragana": "つつむ",
-      "meanings": [
-        "bọc"
-      ],
-      "raw_meaning": "bọc"
-    },
-    {
-      "kanji": "張る",
-      "han_viet": "Trương",
-      "hiragana": "はる",
-      "meanings": [
-        "dán"
-      ],
-      "raw_meaning": "dán"
-    },
-    {
-      "kanji": "無くなる",
-      "han_viet": "Vô",
-      "hiragana": "なくなる",
-      "meanings": [
-        "bị mất"
-      ],
-      "raw_meaning": "bị mất"
-    },
-    {
-      "kanji": "無くす",
-      "han_viet": "Vô",
-      "hiragana": "なくす",
-      "meanings": [
-        "mất"
-      ],
-      "raw_meaning": "mất"
-    },
-    {
-      "kanji": "足りる",
-      "han_viet": "Túc",
-      "hiragana": "たりる",
-      "meanings": [
-        "đủ"
-      ],
-      "raw_meaning": "đủ"
-    },
-    {
-      "kanji": "残る",
-      "han_viet": "Tàn",
-      "hiragana": "のこる",
-      "meanings": [
-        "bị thừa"
-      ],
-      "raw_meaning": "bị thừa"
-    },
-    {
-      "kanji": "残す",
-      "han_viet": "Tàn",
-      "hiragana": "のこす",
-      "meanings": [
-        "thừa"
-      ],
-      "raw_meaning": "thừa"
-    },
-    {
-      "kanji": "腐る",
-      "han_viet": "Hủ",
-      "hiragana": "くさる",
-      "meanings": [
-        "thối"
-      ],
-      "raw_meaning": "thối"
-    },
-    {
-      "kanji": "むける",
-      "han_viet": "Bóc",
-      "hiragana": "むける",
-      "meanings": [
-        "bị lột"
-      ],
-      "raw_meaning": "bị lột"
-    },
-    {
-      "kanji": "むく",
-      "han_viet": "Bóc",
-      "hiragana": "むく",
-      "meanings": [
-        "lột"
-      ],
-      "raw_meaning": "lột"
-    },
-    {
-      "kanji": "滑る",
-      "han_viet": "Hoạt",
-      "hiragana": "すべる",
-      "meanings": [
-        "trượt"
-      ],
-      "raw_meaning": "trượt"
-    },
-    {
-      "kanji": "積もる",
-      "han_viet": "Tích",
-      "hiragana": "つもる",
-      "meanings": [
-        "được tích tụ"
-      ],
-      "raw_meaning": "được tích tụ"
-    },
-    {
-      "kanji": "積む",
-      "han_viet": "Tích",
-      "hiragana": "つむ",
-      "meanings": [
-        "tích tụ",
-        "chất lại"
-      ],
-      "raw_meaning": "tích tụ, chất lại"
-    },
-    {
-      "kanji": "空く",
-      "han_viet": "Không",
-      "hiragana": "あく",
-      "meanings": [
-        "trống",
-        "lỗ hổng"
-      ],
-      "raw_meaning": "TRỐNG, LỖ HỔNG"
-    },
-    {
-      "kanji": "空ける",
-      "han_viet": "Không",
-      "hiragana": "あける",
-      "meanings": [
-        "để trống"
-      ],
-      "raw_meaning": "ĐỂ TRỐNG"
-    },
-    {
-      "kanji": "下がる",
-      "han_viet": "Hạ",
-      "hiragana": "さがる",
-      "meanings": [
-        "bị giảm"
-      ],
-      "raw_meaning": "bị giảm"
-    },
-    {
-      "kanji": "下げる",
-      "han_viet": "Hạ",
-      "hiragana": "さげる",
-      "meanings": [
-        "giảm"
-      ],
-      "raw_meaning": "giảm"
-    },
-    {
-      "kanji": "冷える",
-      "han_viet": "Lãnh",
-      "hiragana": "ひえる",
-      "meanings": [
-        "bị lạnh"
-      ],
-      "raw_meaning": "bị lạnh"
-    },
-    {
-      "kanji": "冷やす",
-      "han_viet": "Lãnh",
-      "hiragana": "ひやす",
-      "meanings": [
-        "làm lạnh"
-      ],
-      "raw_meaning": "làm lạnh"
-    },
-    {
-      "kanji": "冷める",
-      "han_viet": "Lãnh",
-      "hiragana": "さめる",
-      "meanings": [
-        "bị nguội"
-      ],
-      "raw_meaning": "bị nguội"
-    },
-    {
-      "kanji": "冷ます",
-      "han_viet": "Lãnh",
-      "hiragana": "さます",
-      "meanings": [
-        "làm nguội"
-      ],
-      "raw_meaning": "làm nguội"
-    },
-    {
-      "kanji": "燃える",
-      "han_viet": "Nhiên",
-      "hiragana": "もえる",
-      "meanings": [
-        "cháy"
-      ],
-      "raw_meaning": "cháy"
-    },
-    {
-      "kanji": "燃やす",
-      "han_viet": "Nhiên",
-      "hiragana": "もやす",
-      "meanings": [
-        "đốt"
-      ],
-      "raw_meaning": "đốt"
-    },
-    {
-      "kanji": "沸く",
-      "han_viet": "Phí",
-      "hiragana": "わく",
-      "meanings": [
-        "sôi"
-      ],
-      "raw_meaning": "sôi"
-    },
-    {
-      "kanji": "沸かす",
-      "han_viet": "Phí",
-      "hiragana": "わかす",
-      "meanings": [
-        "đun sôi"
-      ],
-      "raw_meaning": "đun sôi"
-    },
-    {
-      "kanji": "鳴る",
-      "han_viet": "Minh",
-      "hiragana": "なる",
-      "meanings": [
-        "kêu"
-      ],
-      "raw_meaning": "kêu"
-    },
-    {
-      "kanji": "鳴らす",
-      "han_viet": "Minh",
-      "hiragana": "ならす",
-      "meanings": [
-        "làm kêu"
-      ],
-      "raw_meaning": "làm kêu"
-    },
-    {
-      "kanji": "役立つ",
-      "han_viet": "Dịch Lập",
-      "hiragana": "やくだつ",
-      "meanings": [
-        "hữu ích"
-      ],
-      "raw_meaning": "hữu ích"
-    },
-    {
-      "kanji": "役立てる",
-      "han_viet": "Dịch Lập",
-      "hiragana": "やくだてる",
-      "meanings": [
-        "ứng dụng"
-      ],
-      "raw_meaning": "ỨNG DỤNG"
-    },
-    {
-      "kanji": "飾り",
-      "han_viet": "Sức",
-      "hiragana": "かざり",
-      "meanings": [
-        "trang trí"
-      ],
-      "raw_meaning": "trang trí"
-    },
-    {
-      "kanji": "遊び",
-      "han_viet": "Du",
-      "hiragana": "あそび",
-      "meanings": [
-        "chơi"
-      ],
-      "raw_meaning": "chơi"
-    },
-    {
-      "kanji": "集まり",
-      "han_viet": "Tập",
-      "hiragana": "あつまり",
-      "meanings": [
-        "tập hợp"
-      ],
-      "raw_meaning": "tập hợp"
-    },
-    {
-      "kanji": "教え",
-      "han_viet": "Giáo",
-      "hiragana": "おしえ",
-      "meanings": [
-        "dạy"
-      ],
-      "raw_meaning": "dạy"
-    },
-    {
-      "kanji": "踊り",
-      "han_viet": "Dũng",
-      "hiragana": "おどり",
-      "meanings": [
-        "nhảy"
-      ],
-      "raw_meaning": "nhảy"
-    },
-    {
-      "kanji": "思い",
-      "han_viet": "Tư",
-      "hiragana": "おもい",
-      "meanings": [
-        "suy nghĩ",
-        "cảm giác"
-      ],
-      "raw_meaning": "suy nghĩ, cảm giác"
-    },
-    {
-      "kanji": "考え",
-      "han_viet": "Khảo",
-      "hiragana": "かんがえ",
-      "meanings": [
-        "nghĩ",
-        "ý tưởng"
-      ],
-      "raw_meaning": "nghĩ, ý tưởng"
-    },
-    {
-      "kanji": "片づけ",
-      "han_viet": "Phiến",
-      "hiragana": "かたづけ",
-      "meanings": [
-        "ngăn nắp"
-      ],
-      "raw_meaning": "ngăn nắp"
-    },
-    {
-      "kanji": "手伝い",
-      "han_viet": "Thủ Truyền",
-      "hiragana": "てつだい",
-      "meanings": [
-        "giúp đỡ"
-      ],
-      "raw_meaning": "giúp đỡ"
-    },
-    {
-      "kanji": "働き",
-      "han_viet": "Động",
-      "hiragana": "はたらき",
-      "meanings": [
-        "hoạt động"
-      ],
-      "raw_meaning": "hoạt động"
-    },
-    {
-      "kanji": "決まり",
-      "han_viet": "Quyết",
-      "hiragana": "きまり",
-      "meanings": [
-        "luật lệ"
-      ],
-      "raw_meaning": "luật lệ"
-    },
-    {
-      "kanji": "騒ぎ",
-      "han_viet": "Tao",
-      "hiragana": "さわぎ",
-      "meanings": [
-        "ồn ào",
-        "om xòm"
-      ],
-      "raw_meaning": "ồn ào, om xòm"
-    },
-    {
-      "kanji": "知らせ",
-      "han_viet": "Tri",
-      "hiragana": "しらせ",
-      "meanings": [
-        "tin tức",
-        "thông báo"
-      ],
-      "raw_meaning": "tin tức, thông báo"
-    },
-    {
-      "kanji": "頼み",
-      "han_viet": "Lại",
-      "hiragana": "たのみ",
-      "meanings": [
-        "yêu cầu"
-      ],
-      "raw_meaning": "yêu cầu"
-    },
-    {
-      "kanji": "疲れ",
-      "han_viet": "Bì",
-      "hiragana": "つかれ",
-      "meanings": [
-        "vất vả",
-        "mệt mỏi"
-      ],
-      "raw_meaning": "vất vả, mệt mỏi"
-    },
-    {
-      "kanji": "違い",
-      "han_viet": "Vi",
-      "hiragana": "ちがい",
-      "meanings": [
-        "khác biệt"
-      ],
-      "raw_meaning": "khác biệt"
-    },
-    {
-      "kanji": "始め",
-      "han_viet": "Thủy",
-      "hiragana": "はじめ",
-      "meanings": [
-        "khởi đầu"
-      ],
-      "raw_meaning": "khởi đầu"
-    },
-    {
-      "kanji": "続き",
-      "han_viet": "Tục",
-      "hiragana": "つづき",
-      "meanings": [
-        "tiếp tục"
-      ],
-      "raw_meaning": "tiếp tục"
-    },
-    {
-      "kanji": "暮れ",
-      "han_viet": "Mộ",
-      "hiragana": "くれ",
-      "meanings": [
-        "cuối năm"
-      ],
-      "raw_meaning": "cuối năm"
-    },
-    {
-      "kanji": "行き",
-      "han_viet": "Hành",
-      "hiragana": "いき",
-      "meanings": [
-        "đi"
-      ],
-      "raw_meaning": "đi"
-    },
-    {
-      "kanji": "帰り",
-      "han_viet": "Quy",
-      "hiragana": "かえり",
-      "meanings": [
-        "trở về"
-      ],
-      "raw_meaning": "trở về"
-    },
-    {
-      "kanji": "急ぎ",
-      "han_viet": "Cấp",
-      "hiragana": "いそぎ",
-      "meanings": [
-        "khẩn cấp",
-        "vội"
-      ],
-      "raw_meaning": "khẩn cấp, vội"
-    },
-    {
-      "kanji": "遅れ",
-      "han_viet": "Trì",
-      "hiragana": "おくれ",
-      "meanings": [
-        "gián đoạn"
-      ],
-      "raw_meaning": "gián đoạn"
-    },
-    {
-      "kanji": "貸し",
-      "han_viet": "Thải",
-      "hiragana": "かし",
-      "meanings": [
-        "cho mượn"
-      ],
-      "raw_meaning": "cho mượn"
-    },
-    {
-      "kanji": "借り",
-      "han_viet": "Tá",
-      "hiragana": "かり",
-      "meanings": [
-        "mượn"
-      ],
-      "raw_meaning": "mượn"
-    },
-    {
-      "kanji": "勝ち",
-      "han_viet": "Thắng",
-      "hiragana": "かち",
-      "meanings": [
-        "thắng"
-      ],
-      "raw_meaning": "thắng"
-    },
-    {
-      "kanji": "負け",
-      "han_viet": "Phụ",
-      "hiragana": "まけ",
-      "meanings": [
-        "thua"
-      ],
-      "raw_meaning": "thua"
-    },
-    {
-      "kanji": "迎え",
-      "han_viet": "Nghênh",
-      "hiragana": "むかえ",
-      "meanings": [
-        "đón"
-      ],
-      "raw_meaning": "đón"
-    },
-    {
-      "kanji": "始まり",
-      "han_viet": "Thủy",
-      "hiragana": "はじまり",
-      "meanings": [
-        "bắt đầu"
-      ],
-      "raw_meaning": "bắt đầu"
-    },
-    {
-      "kanji": "終わり",
-      "han_viet": "Chung",
-      "hiragana": "おわり",
-      "meanings": [
-        "kết thúc"
-      ],
-      "raw_meaning": "kết thúc"
-    },
-    {
-      "kanji": "戻り",
-      "han_viet": "Lệ",
-      "hiragana": "もどり",
-      "meanings": [
-        "trở về",
-        "trả lại"
-      ],
-      "raw_meaning": "trở về, trả lại"
-    },
-    {
-      "kanji": "別れ",
-      "han_viet": "Biệt",
-      "hiragana": "わかれ",
-      "meanings": [
-        "chia ly"
-      ],
-      "raw_meaning": "chia ly"
-    },
-    {
-      "kanji": "喜び",
-      "han_viet": "Hỉ",
-      "hiragana": "よろこび",
-      "meanings": [
-        "hớn hở"
-      ],
-      "raw_meaning": "hớn hở"
-    },
-    {
-      "kanji": "楽しみ",
-      "han_viet": "Lạc",
-      "hiragana": "たのしみ",
-      "meanings": [
-        "sung sướng"
-      ],
-      "raw_meaning": "sung sướng"
-    },
-    {
-      "kanji": "笑い",
-      "han_viet": "Tiếu",
-      "hiragana": "わらい",
-      "meanings": [
-        "cười"
-      ],
-      "raw_meaning": "cười"
-    },
-    {
-      "kanji": "驚き",
-      "han_viet": "Kinh",
-      "hiragana": "おどろき",
-      "meanings": [
-        "ngạc nhiên"
-      ],
-      "raw_meaning": "ngạc nhiên"
-    },
-    {
-      "kanji": "怒り",
-      "han_viet": "Nộ",
-      "hiragana": "いかり",
-      "meanings": [
-        "giận dữ"
-      ],
-      "raw_meaning": "giận dữ"
-    },
-    {
-      "kanji": "悲しみ",
-      "han_viet": "Bi",
-      "hiragana": "かなしみ",
-      "meanings": [
-        "buồn bã"
-      ],
-      "raw_meaning": "buồn bã"
-    },
-    {
-      "kanji": "幸せな",
-      "han_viet": "Hạnh",
-      "hiragana": "しあわせな",
-      "meanings": [
-        "hạnh phúc"
-      ],
-      "raw_meaning": "hạnh phúc"
-    },
-    {
-      "kanji": "得意な",
-      "han_viet": "Đắc Ý",
-      "hiragana": "とくいな",
-      "meanings": [
-        "mạnh",
-        "giỏi"
-      ],
-      "raw_meaning": "mạnh, giỏi"
-    },
-    {
-      "kanji": "苦手な",
-      "han_viet": "Khổ Thủ",
-      "hiragana": "にがてな",
-      "meanings": [
-        "yếu",
-        "kém"
-      ],
-      "raw_meaning": "yếu, kém"
-    },
-    {
-      "kanji": "熱心な",
-      "han_viet": "Nhiệt Tâm",
-      "hiragana": "ねっしんな",
-      "meanings": [
-        "chăm chỉ"
-      ],
-      "raw_meaning": "chăm chỉ"
-    },
-    {
-      "kanji": "夢中な",
-      "han_viet": "Mộng Trung",
-      "hiragana": "むちゅうな",
-      "meanings": [
-        "chú tâm"
-      ],
-      "raw_meaning": "chú tâm"
-    },
-    {
-      "kanji": "退屈な",
-      "han_viet": "Thoái Quật",
-      "hiragana": "たいくつな",
-      "meanings": [
-        "chán"
-      ],
-      "raw_meaning": "chán"
-    },
-    {
-      "kanji": "健康な",
-      "han_viet": "Kiện Khang",
-      "hiragana": "けんこうな",
-      "meanings": [
-        "khỏe khoắn"
-      ],
-      "raw_meaning": "khỏe khoắn"
-    },
-    {
-      "kanji": "苦しい",
-      "han_viet": "Khổ",
-      "hiragana": "くるしい",
-      "meanings": [
-        "cực khổ"
-      ],
-      "raw_meaning": "cực khổ"
-    },
-    {
-      "kanji": "平気な",
-      "han_viet": "Bình Khí",
-      "hiragana": "へいきな",
-      "meanings": [
-        "bình thản"
-      ],
-      "raw_meaning": "bình thản"
-    },
-    {
-      "kanji": "悔しい",
-      "han_viet": "Hối",
-      "hiragana": "くやしい",
-      "meanings": [
-        "cay cú"
-      ],
-      "raw_meaning": "cay cú"
-    },
-    {
-      "kanji": "うらやましい",
-      "han_viet": "Ghen",
-      "hiragana": "うらやましい",
-      "meanings": [
-        "ghen tỵ"
-      ],
-      "raw_meaning": "ghen tỵ"
-    },
-    {
-      "kanji": "かゆい",
-      "han_viet": "Dương",
-      "hiragana": "かゆい",
-      "meanings": [
-        "ngứa"
-      ],
-      "raw_meaning": "ngứa"
-    },
-    {
-      "kanji": "おとなしい",
-      "han_viet": "Thường",
-      "hiragana": "おとなしい",
-      "meanings": [
-        "trầm lặng"
-      ],
-      "raw_meaning": "trầm lặng"
-    },
-    {
-      "kanji": "我慢強い",
-      "han_viet": "Ngã Mạn Cường",
-      "hiragana": "がまんづよい",
-      "meanings": [
-        "chịu đựng giỏi"
-      ],
-      "raw_meaning": "chịu đựng giỏi"
-    },
-    {
-      "kanji": "正直な",
-      "han_viet": "Chính Trực",
-      "hiragana": "しょうじきな",
-      "meanings": [
-        "trung thực"
-      ],
-      "raw_meaning": "trung thực"
-    },
-    {
-      "kanji": "けちな",
-      "han_viet": "Ti",
-      "hiragana": "けちな",
-      "meanings": [
-        "kẹt xỉ"
-      ],
-      "raw_meaning": "kẹt xỉ"
-    },
-    {
-      "kanji": "我儘な",
-      "han_viet": "Ngã Tận",
-      "hiragana": "わがままな",
-      "meanings": [
-        "ích kỷ"
-      ],
-      "raw_meaning": "ích kỷ"
-    },
-    {
-      "kanji": "積極的な",
-      "han_viet": "Tích Cực",
-      "hiragana": "せっきょくてきな",
-      "meanings": [
-        "tích cực"
-      ],
-      "raw_meaning": "tích cực"
-    },
-    {
-      "kanji": "消極的な",
-      "han_viet": "Tiêu Cực",
-      "hiragana": "しょうきょくてきな",
-      "meanings": [
-        "tiêu cực"
-      ],
-      "raw_meaning": "tiêu cực"
-    },
-    {
-      "kanji": "満足な",
-      "han_viet": "Mãn Túc",
-      "hiragana": "まんぞくな",
-      "meanings": [
-        "thỏa mãn"
-      ],
-      "raw_meaning": "thỏa mãn"
-    },
-    {
-      "kanji": "不満な",
-      "han_viet": "Bất Mãn",
-      "hiragana": "ふまんな",
-      "meanings": [
-        "bất mãn"
-      ],
-      "raw_meaning": "bất mãn"
-    },
-    {
-      "kanji": "不安な",
-      "han_viet": "Bất An",
-      "hiragana": "ふあんな",
-      "meanings": [
-        "bất an"
-      ],
-      "raw_meaning": "bất an"
-    },
-    {
-      "kanji": "大変な",
-      "han_viet": "Đại Biến",
-      "hiragana": "たいへんな",
-      "meanings": [
-        "tồi tệ"
-      ],
-      "raw_meaning": "tồi tệ"
-    },
-    {
-      "kanji": "無理な",
-      "han_viet": "Vô Lý",
-      "hiragana": "むりな",
-      "meanings": [
-        "vô lý"
-      ],
-      "raw_meaning": "vô lý"
-    },
-    {
-      "kanji": "不注意な",
-      "han_viet": "Bất Chú Ý",
-      "hiragana": "ふちゅういな",
-      "meanings": [
-        "không chú ý"
-      ],
-      "raw_meaning": "không chú ý"
-    },
-    {
-      "kanji": "楽な",
-      "han_viet": "Lạc",
-      "hiragana": "らくな",
-      "meanings": [
-        "thoải mái"
-      ],
-      "raw_meaning": "thoải mái"
-    },
-    {
-      "kanji": "面倒な",
-      "han_viet": "Diện Đảo",
-      "hiragana": "めんどうな",
-      "meanings": [
-        "phiền phức"
-      ],
-      "raw_meaning": "phiền phức"
-    },
-    {
-      "kanji": "失礼な",
-      "han_viet": "Thất Lễ",
-      "hiragana": "しつれいな",
-      "meanings": [
-        "thất lễ"
-      ],
-      "raw_meaning": "thất lễ"
-    },
-    {
-      "kanji": "当然な",
-      "han_viet": "Đương Nhiên",
-      "hiragana": "とうぜんな",
-      "meanings": [
-        "đương nhiên"
-      ],
-      "raw_meaning": "đương nhiên"
-    },
-    {
-      "kanji": "意外な",
-      "han_viet": "Ý Ngoại",
-      "hiragana": "いがいな",
-      "meanings": [
-        "không ngờ đến"
-      ],
-      "raw_meaning": "không ngờ đến"
-    },
-    {
-      "kanji": "結構な",
-      "han_viet": "Kết Cấu",
-      "hiragana": "けっこうな",
-      "meanings": [
-        "tốt",
-        "đủ"
-      ],
-      "raw_meaning": "tốt, đủ"
-    },
-    {
-      "kanji": "派手な",
-      "han_viet": "Phái Thủ",
-      "hiragana": "はでな",
-      "meanings": [
-        "lòe loẹt"
-      ],
-      "raw_meaning": "lòe loẹt"
-    },
-    {
-      "kanji": "地味な",
-      "han_viet": "Địa Vị",
-      "hiragana": "じみな",
-      "meanings": [
-        "giản dị"
-      ],
-      "raw_meaning": "giản dị"
-    },
-    {
-      "kanji": "おしゃれな",
-      "han_viet": "Thời Trang",
-      "hiragana": "おしゃれな",
-      "meanings": [
-        "thời trang",
-        "mốt"
-      ],
-      "raw_meaning": "thời trang, mốt"
-    },
-    {
-      "kanji": "変な",
-      "han_viet": "Biến",
-      "hiragana": "へんな",
-      "meanings": [
-        "lạ"
-      ],
-      "raw_meaning": "lạ"
-    },
-    {
-      "kanji": "不思議な",
-      "han_viet": "Bất Tư Nghị",
-      "hiragana": "ふしぎな",
-      "meanings": [
-        "thần bí"
-      ],
-      "raw_meaning": "thần bí"
-    },
-    {
-      "kanji": "ましな",
-      "han_viet": "Tốt",
-      "hiragana": "ましな",
-      "meanings": [
-        "tốt lên"
-      ],
-      "raw_meaning": "tốt lên"
-    },
-    {
-      "kanji": "むだな",
-      "han_viet": "Vô",
-      "hiragana": "むだな",
-      "meanings": [
-        "lãng phí"
-      ],
-      "raw_meaning": "lãng phí"
-    },
-    {
-      "kanji": "自由な",
-      "han_viet": "Tự Do",
-      "hiragana": "じゆうな",
-      "meanings": [
-        "tự do"
-      ],
-      "raw_meaning": "tự do"
-    },
-    {
-      "kanji": "不自由な",
-      "han_viet": "Bất Tự Do",
-      "hiragana": "ふじゆうな",
-      "meanings": [
-        "tàn tật",
-        "không tự do"
-      ],
-      "raw_meaning": "tàn tật, không tự do"
-    }
-  ]
-};
-let currentDatasetName = Object.keys(VOCAB_SETS)[0];
-let activeDataset = VOCAB_SETS[currentDatasetName] || [];
+// DỮ LIỆU TỪ VỰNG HÁN TỰ N3
+let VOCAB_SETS = {};
+
+let currentDatasetName = "";
+let activeDataset = [];
 let vocabList = [];
 let currentIdx = 0;
+
 let isAutoPlaying = false;
 let isRevealed = false;
 let phaseTimer = null;
 
+function parseWorkbook(workbook) {
+    let parsedItems = [];
+    let seen = new Set();
+
+    workbook.SheetNames.forEach(sheetName => {
+        const sheet = workbook.Sheets[sheetName];
+        const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+
+        let startRow = 0;
+        if (rows.length > 0) {
+            let rowStr = (rows[0] || []).join(' ').toLowerCase();
+            if (rowStr.includes('stt') || rowStr.includes('từ') || rowStr.includes('kanji') || rowStr.includes('hán tự') || rowStr.includes('nghĩa')) {
+                startRow = 1;
+            }
+        }
+
+        for (let i = startRow; i < rows.length; i++) {
+            let r = rows[i];
+            if (!r || r.length === 0) continue;
+            let cols = r.filter(c => c !== undefined && c !== null && String(c).trim() !== "");
+            if (cols.length === 0) continue;
+            
+            if (typeof cols[0] === 'number' || (String(cols[0]).match(/^\d+$/) && cols.length >= 2)) {
+                cols = cols.slice(1);
+            }
+            if (cols.length === 0) continue;
+
+            let kanji = String(cols[0]).trim();
+            let han_viet = cols.length >= 3 ? String(cols[1]).trim() : "";
+            let hiragana = cols.length >= 4 ? String(cols[2]).trim() : (cols.length >= 3 ? "" : kanji);
+            let meaningRaw = cols.length >= 4 ? String(cols[3]).trim() : String(cols[cols.length - 1]).trim();
+
+            if (!kanji || kanji.length === 0) continue;
+
+            let key = kanji + "_" + hiragana + "_" + meaningRaw;
+            if (seen.has(key)) continue;
+            seen.add(key);
+
+            let meanings = meaningRaw.split(/[,;/\n，、]/).map(s => s.trim().toLowerCase()).filter(s => s);
+            if (meanings.length === 0) meanings = [meaningRaw.trim().toLowerCase()];
+
+            parsedItems.push({
+                kanji: kanji,
+                han_viet: han_viet,
+                hiragana: hiragana || kanji,
+                meanings: meanings,
+                raw_meaning: meaningRaw
+            });
+        }
+    });
+
+    return parsedItems;
+}
+
 function handleExcelUpload(event) {
     const file = event.target.files[0];
     if (!file) return;
+
     const reader = new FileReader();
     reader.onload = function(e) {
         try {
             const data = new Uint8Array(e.target.result);
             const workbook = XLSX.read(data, { type: 'array' });
-            let items = [];
-            let seen = new Set();
-            workbook.SheetNames.forEach(sheetName => {
-                const sheet = workbook.Sheets[sheetName];
-                const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
-                let startRow = (rows.length > 0 && typeof rows[0][0] === 'string' && (rows[0][0].toLowerCase().includes('stt') || rows[0][0].toLowerCase().includes('từ') || rows[0][0].toLowerCase().includes('kanji'))) ? 1 : 0;
-                for (let i = startRow; i < rows.length; i++) {
-                    let r = rows[i];
-                    if (!r || r.length === 0) continue;
-                    let cols = r.filter(c => c !== undefined && c !== null && String(c).trim() !== "");
-                    if (cols.length === 0) continue;
-                    if (typeof cols[0] === 'number' || (String(cols[0]).match(/^\d+$/) && cols.length >= 2)) cols = cols.slice(1);
-                    if (cols.length === 0) continue;
-                    let kanji = String(cols[0]).trim();
-                    let han_viet = cols.length >= 3 ? String(cols[1]).trim() : "";
-                    let hiragana = cols.length >= 4 ? String(cols[2]).trim() : (cols.length >= 3 ? "" : kanji);
-                    let meaningRaw = cols.length >= 4 ? String(cols[3]).trim() : String(cols[cols.length - 1]).trim();
-                    if (!kanji) continue;
-                    let key = kanji + "_" + hiragana + "_" + meaningRaw;
-                    if (seen.has(key)) continue;
-                    seen.add(key);
-                    let meanings = meaningRaw.split(/[,;/\n，、]/).map(s => s.trim().toLowerCase()).filter(s => s);
-                    if (meanings.length === 0) meanings = [meaningRaw.trim().toLowerCase()];
-                    items.push({ kanji, han_viet, hiragana: hiragana || kanji, meanings, raw_meaning: meaningRaw });
-                }
-            });
+            const items = parseWorkbook(workbook);
+
             if (items.length > 0) {
                 let setName = file.name.replace(/\.[^/.]+$/, "") + ` (${items.length} từ)`;
                 VOCAB_SETS[setName] = items;
                 currentDatasetName = setName;
                 initUI();
-                alert(`🎉 Đã nạp thành công FULL ${items.length} từ!`);
+                alert(`🌸 Đã nạp thành công FULL ${items.length} từ Hán Tự từ file ${file.name}!`);
+            } else {
+                alert("Không tìm thấy dòng từ vựng nào trong file Excel.");
             }
-        } catch(err) { alert("Lỗi: " + err.message); }
+        } catch (err) {
+            alert("Lỗi đọc file Excel: " + err.message);
+        }
     };
     reader.readAsArrayBuffer(file);
+}
+
+async function autoFetchExcelFiles() {
+    const defaultFiles = ["bài 1.xlsx", "bài 2.xlsx", "bài 3.xlsx"];
+    let loadedAny = false;
+
+    for (let fname of defaultFiles) {
+        try {
+            let res = await fetch(fname);
+            if (res.ok) {
+                let buf = await res.arrayBuffer();
+                let workbook = XLSX.read(new Uint8Array(buf), { type: 'array' });
+                let items = parseWorkbook(workbook);
+                if (items.length > 0) {
+                    let setName = fname.replace(/\.[^/.]+$/, "").toUpperCase() + ` (${items.length} từ)`;
+                    VOCAB_SETS[setName] = items;
+                    loadedAny = true;
+                }
+            }
+        } catch (e) {}
+    }
+
+    if (!loadedAny && Object.keys(VOCAB_SETS).length === 0) {
+        VOCAB_SETS["Mẫu N3 Mimikara"] = [
+            { "kanji": "研究", "han_viet": "Nghiên Cứu", "hiragana": "けんきゅう", "meanings": ["nghiên cứu"], "raw_meaning": "Nghiên cứu" },
+            { "kanji": "人間", "han_viet": "Nhân Gian", "hiragana": "にんげん", "meanings": ["con người", "nhân loại"], "raw_meaning": "Con người, nhân loại" },
+            { "kanji": "祖先", "han_viet": "Tổ Tiên", "hiragana": "そせん", "meanings": ["tổ tiên"], "raw_meaning": "Tổ tiên" },
+            { "kanji": "親戚", "han_viet": "Thân Thích", "hiragana": "しんせき", "meanings": ["họ hàng", "bà con"], "raw_meaning": "Họ hàng, bà con" },
+            { "kanji": "夫婦", "han_viet": "Phu Phụ", "hiragana": "ふうふ", "meanings": ["vợ chồng"], "raw_meaning": "Vợ chồng" },
+            { "kanji": "長男", "han_viet": "Trưởng Nam", "hiragana": "ちょうなん", "meanings": ["con trai trưởng"], "raw_meaning": "Con trai trưởng" },
+            { "kanji": "主人", "han_viet": "Chủ Nhân", "hiragana": "しゅじん", "meanings": ["chồng", "chủ tiệm"], "raw_meaning": "Chồng, chủ nhân" },
+            { "kanji": "双子", "han_viet": "Song Tử", "hiragana": "ふたご", "meanings": ["sinh đôi"], "raw_meaning": "Sinh đôi" },
+            { "kanji": "迷子", "han_viet": "Mê Tử", "hiragana": "まいご", "meanings": ["trẻ lạc"], "raw_meaning": "Trẻ lạc" },
+            { "kanji": "他人数", "han_viet": "Tha Nhân Số", "hiragana": "たにんずう", "meanings": ["người ngoài"], "raw_meaning": "Người ngoài" }
+        ];
+    }
+
+    currentDatasetName = Object.keys(VOCAB_SETS)[0];
+    initUI();
 }
 
 function initUI() {
@@ -5690,10 +670,15 @@ function initUI() {
     for (let name in VOCAB_SETS) {
         let opt = document.createElement("option");
         opt.value = name;
-        opt.innerText = name;
+        opt.innerText = "🌸 " + name;
         select.appendChild(opt);
     }
-    select.value = currentDatasetName;
+    if (currentDatasetName && VOCAB_SETS[currentDatasetName]) {
+        select.value = currentDatasetName;
+    } else {
+        currentDatasetName = Object.keys(VOCAB_SETS)[0];
+        select.value = currentDatasetName;
+    }
     restartSet();
 }
 
@@ -5729,20 +714,39 @@ function shuffle(array) {
 
 function loadWord() {
     clearTimeout(phaseTimer);
-    if (vocabList.length === 0) return;
+    if (vocabList.length === 0) {
+        document.getElementById("kanjiDisplay").innerText = "Chưa có từ";
+        document.getElementById("hanvietDisplay").innerText = "Hãy bấm '📂 Nạp File Excel' để học";
+        document.getElementById("hiraganaDisplay").innerText = "";
+        document.getElementById("meaningDisplay").innerText = "";
+        document.getElementById("detailsWrapper").className = "details-wrapper visible";
+        return;
+    }
+
     if (currentIdx >= vocabList.length) currentIdx = 0;
     if (currentIdx < 0) currentIdx = vocabList.length - 1;
+
     const word = vocabList[currentIdx];
     isRevealed = false;
+
+    // Gán nội dung
     document.getElementById("kanjiDisplay").innerText = word.kanji;
     document.getElementById("hanvietDisplay").innerText = word.han_viet || "";
     document.getElementById("hiraganaDisplay").innerText = word.hiragana || "";
     document.getElementById("meaningDisplay").innerText = word.raw_meaning || word.meanings.join(", ");
-    document.getElementById("detailsWrapper").className = "details-wrapper hidden";
-    document.getElementById("stateBadge").className = "state-badge thinking";
-    document.getElementById("stateBadge").innerText = "⏳ Đang nhớ...";
-    document.getElementById("progressText").innerText = `Tiến trình: ${currentIdx + 1} / ${vocabList.length} (Full bài ngẫu nhiên)`;
-    document.getElementById("progressBarFill").style.width = (((currentIdx + 1) / vocabList.length) * 100) + "%";
+
+    // BƯỚC 1: ẨN PHẦN NGHĨA, CHỈ HIỆN HÁN TỰ
+    const details = document.getElementById("detailsWrapper");
+    details.className = "details-wrapper hidden";
+
+    const badge = document.getElementById("stateBadge");
+    badge.className = "state-badge thinking";
+    badge.innerText = "✨ Đang nhớ...";
+
+    document.getElementById("progressText").innerText = `🌸 Tiến trình: ${currentIdx + 1} / ${vocabList.length} (Ngẫu nhiên)`;
+    let percent = ((currentIdx + 1) / vocabList.length) * 100;
+    document.getElementById("progressBarFill").style.width = percent + "%";
+
     if (isAutoPlaying) {
         let delay1 = (parseFloat(document.getElementById("delay1Input").value) || 2) * 1000;
         phaseTimer = setTimeout(revealDetailsAndScheduleNext, delay1);
@@ -5751,9 +755,13 @@ function loadWord() {
 
 function revealDetailsAndScheduleNext() {
     isRevealed = true;
-    document.getElementById("detailsWrapper").className = "details-wrapper visible";
-    document.getElementById("stateBadge").className = "state-badge revealed";
-    document.getElementById("stateBadge").innerText = "✅ Đã hiện nghĩa";
+    const details = document.getElementById("detailsWrapper");
+    details.className = "details-wrapper visible";
+
+    const badge = document.getElementById("stateBadge");
+    badge.className = "state-badge revealed";
+    badge.innerText = "🌸 Đã hiện nghĩa";
+
     if (isAutoPlaying) {
         let delay2 = (parseFloat(document.getElementById("delay2Input").value) || 3) * 1000;
         phaseTimer = setTimeout(nextWord, delay2);
@@ -5784,15 +792,20 @@ function prevWord() {
 }
 
 function toggleAutoPlay() {
-    if (isAutoPlaying) stopAutoPlay();
-    else startAutoPlay();
+    if (isAutoPlaying) {
+        stopAutoPlay();
+    } else {
+        startAutoPlay();
+    }
 }
 
 function startAutoPlay() {
     isAutoPlaying = true;
-    document.getElementById("autoBtn").classList.add("playing");
+    const btn = document.getElementById("autoBtn");
+    btn.classList.add("playing");
     document.getElementById("autoBtnIcon").innerText = "⏸";
     document.getElementById("autoBtnText").innerText = "Tạm Dừng Chạy";
+    
     if (!isRevealed) {
         let delay1 = (parseFloat(document.getElementById("delay1Input").value) || 2) * 1000;
         phaseTimer = setTimeout(revealDetailsAndScheduleNext, delay1);
@@ -5805,9 +818,12 @@ function startAutoPlay() {
 function stopAutoPlay() {
     isAutoPlaying = false;
     clearTimeout(phaseTimer);
-    document.getElementById("autoBtn").classList.remove("playing");
-    document.getElementById("autoBtnIcon").innerText = "▶";
-    document.getElementById("autoBtnText").innerText = "Bật Tự Động Chạy";
+    const btn = document.getElementById("autoBtn");
+    if (btn) {
+        btn.classList.remove("playing");
+        document.getElementById("autoBtnIcon").innerText = "▶";
+        document.getElementById("autoBtnText").innerText = "Bật Tự Động Chạy";
+    }
 }
 
 function onDelayChanged() {
@@ -5828,7 +844,7 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
-window.onload = initUI;
+window.onload = autoFetchExcelFiles;
 </script>
 </body>
 </html>
