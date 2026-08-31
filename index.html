@@ -3,35 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Flashcard Tiếng Nhật Minna no Nihongo (Bài 1 - 2 - 3)</title>
+    <title>Flashcard Tiếng Nhật N3 - Luyện Nhớ Hán Tự (Kanji)</title>
     
-    <!-- PWA meta tags for iPhone/iPad/Mac -->
+    <!-- PWA meta tags -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Tiếng Nhật">
-    <meta name="theme-color" content="#dc2626">
+    <meta name="apple-mobile-web-app-title" content="Hán Tự N3">
+    <meta name="theme-color" content="#1e3a8a">
     <link rel="apple-touch-icon" href="https://api.iconify.design/twemoji:torii-gate.svg">
     <link rel="icon" href="https://api.iconify.design/twemoji:torii-gate.svg">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=Noto+Serif+JP:wght@600;900&display=swap" rel="stylesheet">
     
+    <!-- SheetJS for Excel Reading -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
     <style>
         :root {
-            --primary: #dc2626;
-            --primary-hover: #b91c1c;
+            --primary: #1e3a8a;
+            --primary-hover: #1e40af;
+            --accent: #dc2626;
             --bg: #f8fafc;
             --card-bg: #ffffff;
             --text-main: #0f172a;
-            --text-sub: #64748b;
+            --text-sub: #475569;
             --border: #e2e8f0;
             --success: #16a34a;
             --error: #ef4444;
             --warning: #d97706;
-            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
             --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
         }
 
@@ -58,19 +60,19 @@
             max-width: 650px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
         }
 
         /* Header */
         .app-header {
             text-align: center;
-            padding: 6px 0;
+            padding: 4px 0;
         }
 
         .app-title {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 800;
-            color: #1e293b;
+            color: var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -81,12 +83,11 @@
         .controls-card {
             background: var(--card-bg);
             border-radius: 16px;
-            padding: 14px;
+            padding: 12px 14px;
             border: 1px solid var(--border);
-            box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
 
         .control-row {
@@ -106,23 +107,17 @@
         select, input[type="number"] {
             border: 1.5px solid #cbd5e1;
             border-radius: 8px;
-            padding: 7px 10px;
+            padding: 6px 10px;
             font-size: 13px;
             font-weight: 600;
             color: var(--text-main);
             background-color: #fff;
             outline: none;
-            transition: all 0.2s;
-        }
-
-        select:focus, input[type="number"]:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
         }
 
         .select-dataset {
             flex: 1;
-            min-width: 200px;
+            min-width: 180px;
             font-size: 14px;
         }
 
@@ -131,56 +126,84 @@
             color: #334155;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
-            padding: 7px 14px;
+            padding: 6px 12px;
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s;
         }
 
-        .btn-apply:hover {
-            background: #e2e8f0;
+        .file-upload-btn {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1.5px dashed #3b82f6;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
-        /* Flashcard Core */
+        /* Flashcard Core - N3 KANJI DESIGN */
         .flashcard {
             background: var(--card-bg);
             border-radius: 24px;
             border: 1px solid var(--border);
             box-shadow: var(--shadow-xl);
-            padding: 32px 20px;
+            padding: 30px 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 240px;
+            min-height: 270px;
             text-align: center;
             user-select: none;
-            transition: transform 0.2s, box-shadow 0.2s;
+            gap: 6px;
         }
 
-        .word-text {
-            font-family: 'Noto Sans JP', sans-serif;
-            font-size: 56px;
+        /* 1. HÁN TỰ (KANJI) - TO NHẤT Ở GIỮA */
+        .kanji-text {
+            font-family: 'Noto Serif JP', 'Noto Sans JP', serif;
+            font-size: 72px;
             font-weight: 900;
             color: #0f172a;
-            line-height: 1.2;
-            margin-bottom: 6px;
-            word-break: break-word;
+            line-height: 1.15;
+            margin-bottom: 2px;
+            letter-spacing: 2px;
         }
 
-        .word-text.quiz-mode {
+        .kanji-text.quiz-mode {
             font-size: 28px;
             color: #1e3a8a;
-            line-height: 1.35;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: normal;
         }
 
-        .sub-text {
-            font-size: 20px;
-            color: #64748b;
-            font-weight: 600;
-            margin-bottom: 14px;
+        /* 2. ÂM HÁN-VIỆT */
+        .hanviet-text {
+            font-size: 22px;
+            color: #334155;
+            font-weight: 700;
             letter-spacing: 0.5px;
+        }
+
+        /* 3. CÁCH ĐỌC TIẾNG NHẬT (HIRAGANA) */
+        .hiragana-text {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 24px;
+            color: #2563eb;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* 4. NGHĨA TIẾNG VIỆT */
+        .meaning-text {
+            font-size: 20px;
+            color: #16a34a;
+            font-weight: 700;
+            min-height: 26px;
         }
 
         /* Audio & Voice Bar */
@@ -188,9 +211,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
-            margin-top: 4px;
+            margin-top: 8px;
         }
 
         .btn-audio {
@@ -198,30 +221,23 @@
             color: #0f172a;
             border: 1.5px solid #cbd5e1;
             border-radius: 12px;
-            padding: 8px 18px;
-            font-size: 14px;
+            padding: 7px 16px;
+            font-size: 13px;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            transition: all 0.2s;
-        }
-
-        .btn-audio:hover {
-            background: #e2e8f0;
-            border-color: #94a3b8;
+            gap: 4px;
         }
 
         .voice-select {
             border: 1.5px solid #cbd5e1;
             border-radius: 12px;
-            padding: 7px 12px;
-            font-size: 13px;
+            padding: 6px 10px;
+            font-size: 12px;
             font-weight: 600;
             background: #ffffff;
             color: #0f172a;
-            cursor: pointer;
         }
 
         /* Hint & Feedback Box */
@@ -231,20 +247,17 @@
             color: #92400e;
             border: 1.5px solid #fcd34d;
             border-radius: 14px;
-            padding: 14px 18px;
+            padding: 12px 16px;
             font-size: 14px;
             font-weight: 600;
-            line-height: 1.5;
             text-align: center;
-            animation: fadeIn 0.3s ease;
         }
 
         .status-box {
-            min-height: 28px;
+            min-height: 26px;
             text-align: center;
             font-size: 15px;
             font-weight: 700;
-            transition: all 0.2s;
         }
 
         .status-correct { color: var(--success); }
@@ -266,12 +279,11 @@
             font-weight: 700;
             color: #0f172a;
             outline: none;
-            transition: all 0.2s;
         }
 
         .input-meaning:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.15);
+            box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.15);
         }
 
         .btn-check {
@@ -279,16 +291,11 @@
             color: white;
             border: none;
             border-radius: 14px;
-            padding: 14px 24px;
-            font-size: 16px;
+            padding: 14px 22px;
+            font-size: 15px;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s;
             white-space: nowrap;
-        }
-
-        .btn-check:hover {
-            background: var(--primary-hover);
         }
 
         .btn-retry {
@@ -296,13 +303,10 @@
             color: white;
             border: none;
             border-radius: 14px;
-            padding: 14px 20px;
+            padding: 14px 18px;
             font-size: 15px;
             font-weight: 700;
             cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
         }
 
         /* Quiz Grid Mode */
@@ -317,18 +321,11 @@
             color: #1e293b;
             border: 2px solid #e2e8f0;
             border-radius: 14px;
-            padding: 18px 12px;
+            padding: 16px 10px;
             font-size: 18px;
             font-weight: 800;
-            font-family: 'Noto Sans JP', sans-serif;
+            font-family: 'Noto Serif JP', sans-serif;
             cursor: pointer;
-            transition: all 0.15s;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .quiz-btn:hover {
-            background: #f8fafc;
-            border-color: #cbd5e1;
         }
 
         .quiz-btn.correct {
@@ -349,12 +346,11 @@
             justify-content: space-between;
             align-items: center;
             padding: 4px 6px;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             color: var(--text-sub);
         }
 
-        /* Animations */
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             20%, 60% { transform: translateX(-8px); }
@@ -365,17 +361,13 @@
             animation: shake 0.4s ease-in-out;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         @media (max-width: 500px) {
-            .word-text { font-size: 46px; }
-            .word-text.quiz-mode { font-size: 22px; }
-            .sub-text { font-size: 17px; }
-            .quiz-btn { font-size: 15px; padding: 14px 6px; }
-            .btn-check { padding: 14px 18px; }
+            .kanji-text { font-size: 56px; }
+            .hanviet-text { font-size: 19px; }
+            .hiragana-text { font-size: 20px; }
+            .meaning-text { font-size: 17px; }
+            .quiz-btn { font-size: 16px; padding: 12px 6px; }
+            .btn-check { padding: 14px 16px; }
         }
     </style>
 </head>
@@ -383,31 +375,38 @@
 
 <div class="app-container">
     <div class="app-header">
-        <h1 class="app-title">🇯🇵 Luyện Trí Nhớ Tiếng Nhật (Minna no Nihongo)</h1>
+        <h1 class="app-title">🇯🇵 Luyện Nhớ Hán Tự N3 (Kanji Mimikara)</h1>
     </div>
 
     <div class="controls-card">
         <div class="control-row">
             <span class="control-label">📚 Bài học:</span>
             <select id="datasetSelect" class="select-dataset" onchange="onDatasetChanged()"></select>
+            <label class="file-upload-btn">
+                📂 Nạp File Excel
+                <input type="file" id="excelFileInput" accept=".xlsx, .xls" style="display: none;" onchange="handleExcelUpload(event)">
+            </label>
         </div>
         <div class="control-row">
             <span class="control-label">Chế độ:</span>
             <select id="modeSelect" onchange="onModeChanged()">
                 <option value="typing">Gõ Nghĩa (Mặc định)</option>
-                <option value="quiz">Trắc nghiệm Tiếng Nhật (Đảo ngược)</option>
+                <option value="quiz">Trắc nghiệm Hán Tự (Đảo ngược)</option>
             </select>
             <span class="control-label" style="margin-left:auto;">Từ:</span>
-            <input type="number" id="startRange" min="1" value="1" style="width: 60px;">
+            <input type="number" id="startRange" min="1" value="1" style="width: 55px;">
             <span class="control-label">đến</span>
-            <input type="number" id="endRange" min="1" value="100" style="width: 65px;">
+            <input type="number" id="endRange" min="1" value="100" style="width: 60px;">
             <button class="btn-apply" onclick="applyRange()">Áp dụng</button>
         </div>
     </div>
 
+    <!-- FLASHCARD: HÁN TỰ Ở GIỮA, ÂM HÁN VIỆT & TIẾNG NHẬT Ở DƯỚI -->
     <div class="flashcard" id="flashcard">
-        <div class="word-text" id="wordDisplay">わたし</div>
-        <div class="sub-text" id="subDisplay">私 [TƯ]</div>
+        <div class="kanji-text" id="kanjiDisplay">研究</div>
+        <div class="hanviet-text" id="hanvietDisplay">Nghiên Cứu</div>
+        <div class="hiragana-text" id="hiraganaDisplay">けんきゅう</div>
+        <div class="meaning-text" id="meaningDisplay"></div>
         
         <div class="audio-bar" id="audioBar" onclick="event.stopPropagation()">
             <select class="voice-select" id="voiceSelect">
@@ -424,7 +423,7 @@
     <div class="status-box" id="statusBox"></div>
 
     <div class="input-bar" id="inputBar">
-        <input type="text" id="meaningInput" class="input-meaning" placeholder="Nhập nghĩa tiếng Việt..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <input type="text" id="meaningInput" class="input-meaning" placeholder="Nhập nghĩa tiếng Việt..." autocomplete="off">
         <button class="btn-check" id="checkBtn" onclick="checkAnswer()">Kiểm tra</button>
         <button class="btn-retry" onclick="restartSet()">🔄 Ôn lại</button>
     </div>
@@ -443,143 +442,51 @@
 </div>
 
 <script>
-const VOCAB_B1 = [
-  { "word": "わたし", "kanji": "私", "han_viet": "TƯ", "meanings": ["tôi"] },
-  { "word": "あなた", "kanji": "貴方", "han_viet": "", "meanings": ["bạn", "anh", "chị", "ông", "bà"] },
-  { "word": "あのひと", "kanji": "あの人", "han_viet": "NHÂN", "meanings": ["người kia", "người đó"] },
-  { "word": "あのかた", "kanji": "あの方", "han_viet": "PHƯƠNG", "meanings": ["vị kia", "người kia (lịch sự)"] },
-  { "word": "～さん", "kanji": "", "han_viet": "", "meanings": ["anh", "chị", "ông", "bà (hậu tố)"] },
-  { "word": "～ちゃん", "kanji": "", "han_viet": "", "meanings": ["bé", "em bé (bé gái)"] },
-  { "word": "～くん", "kanji": "～君", "han_viet": "QUÂN", "meanings": ["cậu", "bé (bé trai)"] },
-  { "word": "～じん", "kanji": "～人", "han_viet": "NHÂN", "meanings": ["người", "người nước nào đó"] },
-  { "word": "せんせい", "kanji": "先生", "han_viet": "TIÊN SINH", "meanings": ["thầy giáo", "cô giáo", "giáo viên"] },
-  { "word": "きょうし", "kanji": "教師", "han_viet": "GIÁO SƯ", "meanings": ["giáo viên", "nghề giáo viên"] },
-  { "word": "がくせい", "kanji": "学生", "han_viet": "HỌC SINH", "meanings": ["học sinh", "sinh viên"] },
-  { "word": "かいしゃいん", "kanji": "会社員", "han_viet": "HỘI XÃ VIÊN", "meanings": ["nhân viên công ty"] },
-  { "word": "しゃいん", "kanji": "社員", "han_viet": "XÃ VIÊN", "meanings": ["nhân viên", "nhân viên của công ty nào đó"] },
-  { "word": "ぎんこういん", "kanji": "銀行員", "han_viet": "NGÂN HÀNG VIÊN", "meanings": ["nhân viên ngân hàng"] },
-  { "word": "いしゃ", "kanji": "医者", "han_viet": "Y GIẢ", "meanings": ["bác sĩ"] },
-  { "word": "けんきゅうしゃ", "kanji": "研究者", "han_viet": "NGHIÊN CỨU GIẢ", "meanings": ["nhà nghiên cứu"] },
-  { "word": "エンジニア", "kanji": "", "han_viet": "", "meanings": ["kỹ sư"] },
-  { "word": "だいがく", "kanji": "大学", "han_viet": "ĐẠI HỌC", "meanings": ["trường đại học", "đại học"] },
-  { "word": "びょういん", "kanji": "病院", "han_viet": "BỆNH VIỆN", "meanings": ["bệnh viện"] },
-  { "word": "でんき", "kanji": "電気", "han_viet": "ĐIỆN KHÍ", "meanings": ["điện", "đèn điện"] },
-  { "word": "だれ", "kanji": "誰", "han_viet": "", "meanings": ["ai"] },
-  { "word": "どなた", "kanji": "何方", "han_viet": "", "meanings": ["vị nào", "ai (lịch sự)"] },
-  { "word": "～さい", "kanji": "～歳", "han_viet": "TUẾ", "meanings": ["tuổi"] },
-  { "word": "なんさい", "kanji": "何歳", "han_viet": "HÀ TUẾ", "meanings": ["mấy tuổi", "bao nhiêu tuổi"] },
-  { "word": "おいくつ", "kanji": "", "han_viet": "", "meanings": ["bao nhiêu tuổi (lịch sự)"] },
-  { "word": "はい", "kanji": "", "han_viet": "", "meanings": ["vâng", "dạ", "đúng"] },
-  { "word": "いいえ", "kanji": "", "han_viet": "", "meanings": ["không", "không phải"] },
-  { "word": "しつれいですが", "kanji": "失礼ですが", "han_viet": "THẤT LỄ", "meanings": ["xin lỗi", "thất lễ nhưng"] },
-  { "word": "おなまえは？", "kanji": "お名前は？", "han_viet": "DANH TIỀN", "meanings": ["tên bạn là gì", "tên bạn là gì?"] },
-  { "word": "はじめまして", "kanji": "初めまして", "han_viet": "SƠ", "meanings": ["rất vui được gặp bạn", "chào bạn lần đầu"] },
-  { "word": "どうぞよろしく", "kanji": "", "han_viet": "", "meanings": ["rất mong được giúp đỡ"] },
-  { "word": "こちらこそ", "kanji": "", "han_viet": "", "meanings": ["chính tôi mới là người cần giúp đỡ", "chính tôi"] },
-  { "word": "ベトナム", "kanji": "", "han_viet": "", "meanings": ["việt nam"] },
-  { "word": "にほん", "kanji": "日本", "han_viet": "NHẬT BẢN", "meanings": ["nhật bản", "nước nhật"] },
-  { "word": "アメリカ", "kanji": "", "han_viet": "", "meanings": ["mỹ", "nước mỹ", "hoa kỳ"] },
-  { "word": "イギリス", "kanji": "", "han_viet": "", "meanings": ["anh", "nước anh"] },
-  { "word": "ちゅうごく", "kanji": "中国", "han_viet": "TRUNG QUỐC", "meanings": ["trung quốc"] },
-  { "word": "かんこく", "kanji": "韓国", "han_viet": "HÀN QUỐC", "meanings": ["hàn quốc", "nước hàn"] },
-  { "word": "タイ", "kanji": "", "han_viet": "", "meanings": ["thái lan"] },
-  { "word": "ドイツ", "kanji": "", "han_viet": "", "meanings": ["đức", "nước đức"] },
-  { "word": "フランス", "kanji": "", "han_viet": "", "meanings": ["pháp", "nước pháp"] }
-];
-
-const VOCAB_B2 = [
-  { "word": "これ", "kanji": "", "han_viet": "", "meanings": ["cái này", "đây"] },
-  { "word": "それ", "kanji": "", "han_viet": "", "meanings": ["cái đó", "đó"] },
-  { "word": "あれ", "kanji": "", "han_viet": "", "meanings": ["cái kia", "kia"] },
-  { "word": "この～", "kanji": "", "han_viet": "", "meanings": ["~ này", "này"] },
-  { "word": "その～", "kanji": "", "han_viet": "", "meanings": ["~ đó", "đó"] },
-  { "word": "あの～", "kanji": "", "han_viet": "", "meanings": ["~ kia", "kia"] },
-  { "word": "ほん", "kanji": "本", "han_viet": "BẢN", "meanings": ["sách", "cuốn sách"] },
-  { "word": "じしょ", "kanji": "辞書", "han_viet": "TỪ THƯ", "meanings": ["từ điển"] },
-  { "word": "ざっし", "kanji": "雑誌", "han_viet": "TẠP CHÍ", "meanings": ["tạp chí"] },
-  { "word": "しんぶん", "kanji": "新聞", "han_viet": "TÂN VĂN", "meanings": ["báo", "tờ báo"] },
-  { "word": "ノート", "kanji": "", "han_viet": "", "meanings": ["vở", "sổ tay", "tập vở"] },
-  { "word": "てちょう", "kanji": "手帳", "han_viet": "THỦ TRƯỚNG", "meanings": ["sổ tay cá nhân", "sổ tay"] },
-  { "word": "めいし", "kanji": "名刺", "han_viet": "DANH THỨ", "meanings": ["danh thiếp"] },
-  { "word": "カード", "kanji": "", "han_viet": "", "meanings": ["thẻ", "card"] },
-  { "word": "えんぴつ", "kanji": "鉛筆", "han_viet": "DUYÊN BÚT", "meanings": ["bút chì"] },
-  { "word": "ボールペン", "kanji": "", "han_viet": "", "meanings": ["bút bi"] },
-  { "word": "シャープペンシル", "kanji": "", "han_viet": "", "meanings": ["bút chì kim", "bút chì bấm"] },
-  { "word": "かぎ", "kanji": "鍵", "han_viet": "", "meanings": ["chìa khóa"] },
-  { "word": "とけい", "kanji": "時計", "han_viet": "THỜI KẾ", "meanings": ["đồng hồ"] },
-  { "word": "かさ", "kanji": "傘", "han_viet": "", "meanings": ["cái ô", "ô", "cái dù", "dù"] },
-  { "word": "かばん", "kanji": "鞄", "han_viet": "", "meanings": ["cặp sách", "túi xách", "ba lô", "cặp"] },
-  { "word": "CD", "kanji": "", "han_viet": "", "meanings": ["đĩa cd", "cd"] },
-  { "word": "テレビ", "kanji": "", "han_viet": "", "meanings": ["tivi", "ti vi", "vô tuyến"] },
-  { "word": "ラジオ", "kanji": "", "han_viet": "", "meanings": ["đài radio", "radio"] },
-  { "word": "カメラ", "kanji": "", "han_viet": "", "meanings": ["máy ảnh", "máy chụp hình"] },
-  { "word": "コンピューター", "kanji": "", "han_viet": "", "meanings": ["máy vi tính", "máy tính"] },
-  { "word": "くるま", "kanji": "車", "han_viet": "XA", "meanings": ["xe hơi", "ô tô", "xe"] },
-  { "word": "つくえ", "kanji": "机", "han_viet": "KỶ", "meanings": ["cái bàn", "bàn"] },
-  { "word": "いす", "kanji": "椅子", "han_viet": "", "meanings": ["cái ghế", "ghế"] },
-  { "word": "チョコレート", "kanji": "", "han_viet": "", "meanings": ["sô-cô-la", "socola", "chocolate"] },
-  { "word": "コーヒー", "kanji": "", "han_viet": "", "meanings": ["cà phê"] },
-  { "word": "おみやげ", "kanji": "お土産", "han_viet": "THỔ SẢN", "meanings": ["quà lưu niệm", "quà đặc sản", "quà"] },
-  { "word": "えいご", "kanji": "英語", "han_viet": "ANH NGỮ", "meanings": ["tiếng anh"] },
-  { "word": "にほんご", "kanji": "日本語", "han_viet": "NHẬT NGỮ", "meanings": ["tiếng nhật"] },
-  { "word": "～ご", "kanji": "～語", "han_viet": "NGỮ", "meanings": ["tiếng", "ngôn ngữ"] },
-  { "word": "なん", "kanji": "何", "han_viet": "HÀ", "meanings": ["cái gì", "gì"] },
-  { "word": "そう", "kanji": "", "han_viet": "", "meanings": ["đúng vậy", "như thế"] },
-  { "word": "ちがいます", "kanji": "違います", "han_viet": "VI", "meanings": ["không phải", "sai rồi"] },
-  { "word": "そうですか", "kanji": "", "han_viet": "", "meanings": ["thế à", "vậy à"] },
-  { "word": "どうぞ", "kanji": "", "han_viet": "", "meanings": ["xin mời"] },
-  { "word": "どうも", "kanji": "", "han_viet": "", "meanings": ["cảm ơn"] },
-  { "word": "ありがとう", "kanji": "", "han_viet": "", "meanings": ["cảm ơn bạn", "cảm ơn"] }
-];
-
-const VOCAB_B3 = [
-  { "word": "ここ", "kanji": "", "han_viet": "", "meanings": ["đây", "chỗ này"] },
-  { "word": "そこ", "kanji": "", "han_viet": "", "meanings": ["đó", "chỗ đó"] },
-  { "word": "あそこ", "kanji": "", "han_viet": "", "meanings": ["kia", "chỗ kia"] },
-  { "word": "どこ", "kanji": "", "han_viet": "", "meanings": ["đâu", "chỗ nào", "ở đâu"] },
-  { "word": "こちら", "kanji": "", "han_viet": "", "meanings": ["phía này", "hướng này", "đây (lịch sự)"] },
-  { "word": "そちら", "kanji": "", "han_viet": "", "meanings": ["phía đó", "hướng đó", "đó (lịch sự)"] },
-  { "word": "あちら", "kanji": "", "han_viet": "", "meanings": ["phía kia", "hướng kia", "kia (lịch sự)"] },
-  { "word": "どちら", "kanji": "", "han_viet": "", "meanings": ["phía nào", "hướng nào", "đâu (lịch sự)"] },
-  { "word": "きょうしつ", "kanji": "教室", "han_viet": "GIÁO THẤT", "meanings": ["lớp học", "phòng học"] },
-  { "word": "しょくどう", "kanji": "食堂", "han_viet": "THỰC ĐƯỜNG", "meanings": ["nhà ăn", "phòng ăn"] },
-  { "word": "じむしょ", "kanji": "事務所", "han_viet": "SỰ VỤ SỞ", "meanings": ["văn phòng"] },
-  { "word": "かいぎしつ", "kanji": "会議室", "han_viet": "HỘI NGHỊ THẤT", "meanings": ["phòng họp"] },
-  { "word": "うけつけ", "kanji": "受付", "han_viet": "THỤ PHÓ", "meanings": ["quầy tiếp tân", "bàn tiếp tân", "lễ tân"] },
-  { "word": "ロビー", "kanji": "", "han_viet": "", "meanings": ["sảnh", "hành lang chờ"] },
-  { "word": "へや", "kanji": "部屋", "han_viet": "BỘ ỐC", "meanings": ["phòng", "căn phòng"] },
-  { "word": "トイレ", "kanji": "", "han_viet": "", "meanings": ["nhà vệ sinh", "toilet"] },
-  { "word": "おてあらい", "kanji": "お手洗い", "han_viet": "THỦ TẨY", "meanings": ["nhà vệ sinh", "phòng vệ sinh"] },
-  { "word": "かいだん", "kanji": "階段", "han_viet": "GIAI ĐOẠN", "meanings": ["cầu thang", "thang bộ"] },
-  { "word": "エレベーター", "kanji": "", "han_viet": "", "meanings": ["thang máy"] },
-  { "word": "エスカレーター", "kanji": "", "han_viet": "", "meanings": ["thang cuốn"] },
-  { "word": "じどうはんばいき", "kanji": "自動販売機", "han_viet": "TỰ ĐỘNG PHÁN MẠI CƠ", "meanings": ["máy bán hàng tự động"] },
-  { "word": "でんわ", "kanji": "電話", "han_viet": "ĐIỆN THOẠI", "meanings": ["điện thoại"] },
-  { "word": "おくに", "kanji": "お国", "han_viet": "QUỐC", "meanings": ["đất nước", "quê hương", "nước bạn"] },
-  { "word": "かいしゃ", "kanji": "会社", "han_viet": "HỘI XÃ", "meanings": ["công ty"] },
-  { "word": "うち", "kanji": "家", "han_viet": "GIA", "meanings": ["nhà", "ngôi nhà"] },
-  { "word": "くつ", "kanji": "靴", "han_viet": "NGOA", "meanings": ["giày", "đôi giày"] },
-  { "word": "ネクタイ", "kanji": "", "han_viet": "", "meanings": ["cà vạt"] },
-  { "word": "ワイン", "kanji": "", "han_viet": "", "meanings": ["rượu vang"] },
-  { "word": "うりば", "kanji": "売り場", "han_viet": "MẠI TRƯỜNG", "meanings": ["quầy bán hàng", "khu bán hàng"] },
-  { "word": "ちか", "kanji": "地下", "han_viet": "ĐỊA HẠ", "meanings": ["tầng hầm", "dưới hầm"] },
-  { "word": "～かい", "kanji": "～階", "han_viet": "GIAI", "meanings": ["tầng", "tầng mấy"] },
-  { "word": "なんがい", "kanji": "何階", "han_viet": "HÀ GIAI", "meanings": ["tầng mấy"] },
-  { "word": "～えん", "kanji": "～円", "han_viet": "YÊN", "meanings": ["yên", "tiền yên nhật"] },
-  { "word": "いくら", "kanji": "", "han_viet": "", "meanings": ["bao nhiêu tiền"] },
-  { "word": "ひゃく", "kanji": "百", "han_viet": "BÁCH", "meanings": ["trăm", "100"] },
-  { "word": "せん", "kanji": "千", "han_viet": "THIÊN", "meanings": ["nghìn", "1000"] },
-  { "word": "まん", "kanji": "万", "han_viet": "VẠN", "meanings": ["vạn", "10000", "mười nghìn"] },
-  { "word": "すみません", "kanji": "", "han_viet": "", "meanings": ["xin lỗi", "cảm ơn"] }
-];
-
-const VOCAB_ALL = [...VOCAB_B1, ...VOCAB_B2, ...VOCAB_B3];
-
-const VOCAB_SETS = {
-  "Bài 1 (41 từ)": VOCAB_B1,
-  "Bài 2 (42 từ)": VOCAB_B2,
-  "Bài 3 (38 từ)": VOCAB_B3,
-  "Tất cả từ vựng (121 từ)": VOCAB_ALL
+// DỮ LIỆU TỪ VỰNG HÁN TỰ N3 MIMIKARA
+let VOCAB_SETS = {
+  "Bài 1 (N3 Mimikara)": [
+    { "kanji": "研究", "han_viet": "Nghiên Cứu", "hiragana": "けんきゅう", "meanings": ["nghiên cứu"], "raw_meaning": "Nghiên cứu" },
+    { "kanji": "人間", "han_viet": "Nhân Gian", "hiragana": "にんげん", "meanings": ["con người", "nhân loại"], "raw_meaning": "Con người, nhân loại" },
+    { "kanji": "祖先", "han_viet": "Tổ Tiên", "hiragana": "そせん", "meanings": ["tổ tiên"], "raw_meaning": "Tổ tiên" },
+    { "kanji": "親戚", "han_viet": "Thân Thích", "hiragana": "しんせき", "meanings": ["họ hàng", "bà con"], "raw_meaning": "Họ hàng, bà con" },
+    { "kanji": "夫婦", "han_viet": "Phu Phụ", "hiragana": "ふうふ", "meanings": ["vợ chồng"], "raw_meaning": "Vợ chồng" },
+    { "kanji": "長男", "han_viet": "Trưởng Nam", "hiragana": "ちょうなん", "meanings": ["con trai trưởng", "con trai cả"], "raw_meaning": "Con trai trưởng" },
+    { "kanji": "主人", "han_viet": "Chủ Nhân", "hiragana": "しゅじん", "meanings": ["chồng", "chủ tiệm", "chủ nhân"], "raw_meaning": "Chồng, chủ nhân" },
+    { "kanji": "双子", "han_viet": "Song Tử", "hiragana": "ふたご", "meanings": ["sinh đôi"], "raw_meaning": "Sinh đôi" },
+    { "kanji": "迷子", "han_viet": "Mê Tử", "hiragana": "まいご", "meanings": ["trẻ lạc", "lạc đường"], "raw_meaning": "Trẻ lạc" },
+    { "kanji": "他人数", "han_viet": "Tha Nhân Số", "hiragana": "たにんずう", "meanings": ["người ngoài", "người khác"], "raw_meaning": "Người ngoài" },
+    { "kanji": "敵", "han_viet": "Địch", "hiragana": "てき", "meanings": ["kẻ thù", "địch"], "raw_meaning": "Kẻ thù" },
+    { "kanji": "味方", "han_viet": "Vị Phương", "hiragana": "みかた", "meanings": ["đồng minh", "người cùng phe", "bạn bè"], "raw_meaning": "Đồng minh, người cùng phe" },
+    { "kanji": "筆者", "han_viet": "Bút Giả", "hiragana": "ひっしゃ", "meanings": ["tác giả", "người viết"], "raw_meaning": "Tác giả, người viết" },
+    { "kanji": "寿命", "han_viet": "Thọ Mệnh", "hiragana": "じゅみょう", "meanings": ["tuổi thọ"], "raw_meaning": "Tuổi thọ" },
+    { "kanji": "将来", "han_viet": "Tương Lai", "hiragana": "しょうらい", "meanings": ["tương lai"], "raw_meaning": "Tương lai" },
+    { "kanji": "才能", "han_viet": "Tài Năng", "hiragana": "さいのう", "meanings": ["tài năng", "năng khiếu"], "raw_meaning": "Tài năng" },
+    { "kanji": "能力", "han_viet": "Năng Lực", "hiragana": "のうりょく", "meanings": ["năng lực", "khả năng"], "raw_meaning": "Năng lực" },
+    { "kanji": "長所", "han_viet": "Trường Sở", "hiragana": "ちょうしょ", "meanings": ["sở trường", "điểm mạnh"], "raw_meaning": "Sở trường, điểm mạnh" },
+    { "kanji": "短所", "han_viet": "Đoản Sở", "hiragana": "たんしょ", "meanings": ["sở đoản", "điểm yếu"], "raw_meaning": "Sở đoản, điểm yếu" },
+    { "kanji": "個性", "han_viet": "Cá Tính", "hiragana": "こせい", "meanings": ["cá tính"], "raw_meaning": "Cá tính" }
+  ],
+  "Bài 2 (N3 Mimikara)": [
+    { "kanji": "動作", "han_viet": "Động Tác", "hiragana": "どうさ", "meanings": ["động tác"], "raw_meaning": "Động tác" },
+    { "kanji": "真似", "han_viet": "Chân Tự", "hiragana": "まね", "meanings": ["bắt chước"], "raw_meaning": "Bắt chước" },
+    { "kanji": "睡眠", "han_viet": "Thụy Miên", "hiragana": "すいみん", "meanings": ["giấc ngủ", "ngủ"], "raw_meaning": "Giấc ngủ" },
+    { "kanji": "食欲", "han_viet": "Thực Dục", "hiragana": "しょくよく", "meanings": ["thèm ăn", "sự thèm ăn"], "raw_meaning": "Thèm ăn" },
+    { "kanji": "家事", "han_viet": "Gia Sự", "hiragana": "かじ", "meanings": ["việc nhà"], "raw_meaning": "Việc nhà" },
+    { "kanji": "誕生", "han_viet": "Đản Sinh", "hiragana": "たんじょう", "meanings": ["sinh ra", "ra đời"], "raw_meaning": "Sinh ra, ra đời" },
+    { "kanji": "再会", "han_viet": "Tái Hội", "hiragana": "さいかい", "meanings": ["gặp lại", "tái ngộ"], "raw_meaning": "Gặp lại" },
+    { "kanji": "遠慮", "han_viet": "Viễn Lự", "hiragana": "えんりょ", "meanings": ["ngại ngùng", "khách khí", "ngại"], "raw_meaning": "Ngại ngùng, khách khí" },
+    { "kanji": "感謝", "han_viet": "Cảm Tạ", "hiragana": "かんしゃ", "meanings": ["cảm ơn", "cảm tạ", "biết ơn"], "raw_meaning": "Cảm ơn, biết ơn" },
+    { "kanji": "礼儀", "han_viet": "Lễ Nghi", "hiragana": "れいぎ", "meanings": ["lễ nghi", "phép lịch sự"], "raw_meaning": "Lễ nghi" }
+  ],
+  "Bài 3 (N3 Mimikara)": [
+    { "kanji": "通勤", "han_viet": "Thông Cần", "hiragana": "つうきん", "meanings": ["đi làm"], "raw_meaning": "Đi làm" },
+    { "kanji": "通学", "han_viet": "Thông Học", "hiragana": "つうがく", "meanings": ["đi học"], "raw_meaning": "Đi học" },
+    { "kanji": "帰国", "han_viet": "Quy Quốc", "hiragana": "きこく", "meanings": ["về nước"], "raw_meaning": "Về nước" },
+    { "kanji": "出世", "han_viet": "Xuất Thế", "hiragana": "しゅっせ", "meanings": ["thăng tiến", "thành đạt"], "raw_meaning": "Thăng tiến" },
+    { "kanji": "地位", "han_viet": "Địa Vị", "hiragana": "ちい", "meanings": ["địa vị", "vị trí"], "raw_meaning": "Địa vị" },
+    { "kanji": "受験", "han_viet": "Thụ Nghiệm", "hiragana": "じゅけん", "meanings": ["dự thi", "thi cử"], "raw_meaning": "Dự thi" },
+    { "kanji": "専攻", "han_viet": "Chuyên Công", "hiragana": "せんこう", "meanings": ["chuyên ngành"], "raw_meaning": "Chuyên ngành" }
+  ]
 };
 
 let currentDatasetName = Object.keys(VOCAB_SETS)[0];
@@ -589,10 +496,68 @@ let currentIdx = 0;
 let attempts = 0;
 let quizAnswerIdx = 0;
 
+function handleExcelUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: 'array' });
+            const sheet = workbook.Sheets[workbook.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+
+            let parsedItems = [];
+            let startRow = (rows.length > 0 && typeof rows[0][0] === 'string' && (rows[0][0].toLowerCase().includes('stt') || rows[0][0].toLowerCase().includes('từ') || rows[0][0].toLowerCase().includes('kanji'))) ? 1 : 0;
+
+            for (let i = startRow; i < rows.length; i++) {
+                let r = rows[i];
+                if (!r || r.length === 0) continue;
+                let cols = r.filter(c => c !== undefined && c !== null && String(c).trim() !== "");
+                if (cols.length === 0) continue;
+                if (typeof cols[0] === 'number' || (String(cols[0]).match(/^\d+$/) && cols.length > 2)) {
+                    cols = cols.slice(1);
+                }
+                if (cols.length < 2) continue;
+
+                let kanji = String(cols[0]).trim();
+                let han_viet = cols.length >= 3 ? String(cols[1]).trim() : "";
+                let hiragana = cols.length >= 4 ? String(cols[2]).trim() : kanji;
+                let meaningRaw = cols.length >= 4 ? String(cols[3]).trim() : String(cols[cols.length - 1]).trim();
+
+                let meanings = meaningRaw.split(/[,;/\n，、]/).map(s => s.trim().toLowerCase()).filter(s => s);
+                if (meanings.length === 0) meanings = [meaningRaw.trim().toLowerCase()];
+
+                parsedItems.push({
+                    kanji: kanji,
+                    han_viet: han_viet,
+                    hiragana: hiragana,
+                    meanings: meanings,
+                    raw_meaning: meaningRaw
+                });
+            }
+
+            if (parsedItems.length > 0) {
+                let setName = file.name.replace(/\.[^/.]+$/, "");
+                VOCAB_SETS[setName] = parsedItems;
+                currentDatasetName = setName;
+                initUI();
+                alert(`🎉 Đã nạp thành công ${parsedItems.length} từ Hán Tự từ file ${file.name}!`);
+            } else {
+                alert("Không tìm thấy dữ liệu từ vựng trong file Excel này.");
+            }
+        } catch (err) {
+            alert("Lỗi đọc file Excel: " + err.message);
+        }
+    };
+    reader.readAsArrayBuffer(file);
+}
+
 function playAudio() {
     if (currentIdx >= vocabList.length) return;
     const word = vocabList[currentIdx];
-    const text = word.word.replace(/[\(\)\[\]\+\/]/g, ' ').trim();
+    const text = (word.hiragana || word.kanji).replace(/[\(\)\[\]\+\/]/g, ' ').trim();
     if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
@@ -610,7 +575,7 @@ function checkMeaning(userInput, validMeanings) {
     let uClean = userInput.toLowerCase().trim().replace(/[^a-z0-9àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ\s]/gi, ' ').replace(/\s+/g, ' ').trim();
     if (!uClean) return false;
 
-    const stopWords = new Set(["là", "nghĩa", "cái", "chiếc", "ông", "bà", "anh", "chị", "vị", "người"]);
+    const stopWords = new Set(["là", "nghĩa", "cái", "chiếc", "ông", "bà", "anh", "chị", "vị", "người", "sự", "việc"]);
     const uTokens = uClean.split(' ');
     const uCore = uTokens.filter(w => !stopWords.has(w));
     const uCoreSet = new Set(uCore.length > 0 ? uCore : uTokens);
@@ -696,9 +661,10 @@ function shuffle(array) {
 
 function loadWord() {
     if (currentIdx >= vocabList.length) {
-        document.getElementById("wordDisplay").innerText = "🎉 Hoàn Thành!";
-        document.getElementById("wordDisplay").className = "word-text";
-        document.getElementById("subDisplay").innerText = "Bạn đã xuất sắc ghi nhớ toàn bộ bài học tiếng Nhật!";
+        document.getElementById("kanjiDisplay").innerText = "🎉 Hoàn Thành!";
+        document.getElementById("hanvietDisplay").innerText = "Chúc mừng bạn đã ghi nhớ toàn bộ Hán Tự N3!";
+        document.getElementById("hiraganaDisplay").innerText = "";
+        document.getElementById("meaningDisplay").innerText = "";
         document.getElementById("inputBar").style.display = "none";
         document.getElementById("quizGrid").style.display = "none";
         document.getElementById("audioBar").style.display = "none";
@@ -718,12 +684,14 @@ function loadWord() {
         document.getElementById("inputBar").style.display = "none";
         document.getElementById("quizGrid").style.display = "grid";
         document.getElementById("audioBar").style.display = "none";
-        document.getElementById("wordDisplay").innerText = word.meanings.slice(0, 2).join(", ");
-        document.getElementById("wordDisplay").className = "word-text quiz-mode";
-        document.getElementById("subDisplay").innerText = "Chọn từ tiếng Nhật chính xác bên dưới:";
+        document.getElementById("kanjiDisplay").innerText = word.meanings.slice(0, 2).join(", ");
+        document.getElementById("kanjiDisplay").className = "kanji-text quiz-mode";
+        document.getElementById("hanvietDisplay").innerText = `Âm Hán-Việt: ${word.han_viet || ''}`;
+        document.getElementById("hiraganaDisplay").innerText = "Chọn Hán Tự chính xác bên dưới:";
+        document.getElementById("meaningDisplay").innerText = "";
 
         let options = [word];
-        let pool = activeDataset.filter(w => w.word !== word.word);
+        let pool = activeDataset.filter(w => w.kanji !== word.kanji);
         shuffle(pool);
         for (let i = 0; i < Math.min(3, pool.length); i++) options.push(pool[i]);
         shuffle(options);
@@ -732,12 +700,14 @@ function loadWord() {
             let btn = document.getElementById(`quiz${i}`);
             if (options[i]) {
                 btn.style.display = "block";
-                let text = options[i].word;
-                if (options[i].kanji) text += ` (${options[i].kanji})`;
+                let text = options[i].kanji;
+                if (options[i].hiragana && options[i].hiragana !== options[i].kanji) {
+                    text += `\n(${options[i].hiragana})`;
+                }
                 btn.innerText = text;
                 btn.className = "quiz-btn";
                 btn.disabled = false;
-                if (options[i].word === word.word) quizAnswerIdx = i;
+                if (options[i].kanji === word.kanji) quizAnswerIdx = i;
             } else {
                 btn.style.display = "none";
             }
@@ -746,12 +716,13 @@ function loadWord() {
         document.getElementById("inputBar").style.display = "flex";
         document.getElementById("quizGrid").style.display = "none";
         document.getElementById("audioBar").style.display = "flex";
-        document.getElementById("wordDisplay").innerText = word.word;
-        document.getElementById("wordDisplay").className = "word-text";
         
-        let sub = word.kanji || "";
-        if (word.han_viet) sub += sub ? ` [${word.han_viet}]` : `[${word.han_viet}]`;
-        document.getElementById("subDisplay").innerText = sub;
+        // HÁN TỰ Ở GIỮA, ÂM HÁN VIỆT & TIẾNG NHẬT Ở DƯỚI
+        document.getElementById("kanjiDisplay").innerText = word.kanji;
+        document.getElementById("kanjiDisplay").className = "kanji-text";
+        document.getElementById("hanvietDisplay").innerText = word.han_viet || "";
+        document.getElementById("hiraganaDisplay").innerText = word.hiragana || "";
+        document.getElementById("meaningDisplay").innerText = "";
 
         const input = document.getElementById("meaningInput");
         input.disabled = false;
@@ -775,6 +746,7 @@ function checkAnswer() {
         const fullMeanings = word.meanings.join(", ");
         statusBox.className = "status-box status-correct";
         statusBox.innerText = `🎉 Chính xác: ${fullMeanings}`;
+        document.getElementById("meaningDisplay").innerText = `Nghĩa: ${fullMeanings}`;
         input.value = fullMeanings;
         input.disabled = true;
         document.getElementById("checkBtn").disabled = true;
@@ -791,7 +763,7 @@ function checkAnswer() {
         setTimeout(() => card.classList.remove("shake"), 400);
 
         if (attempts === 2) {
-            let tip = word.han_viet ? `Âm Hán-Việt: ${word.han_viet}` : (word.kanji ? `Chữ Kanji: ${word.kanji}` : `Ô chữ: [ ${word.meanings[0][0]} _ _ ]`);
+            let tip = word.han_viet ? `Âm Hán-Việt: ${word.han_viet}` : (word.hiragana ? `Cách đọc: ${word.hiragana}` : "");
             const hintBox = document.getElementById("hintBox");
             hintBox.innerHTML = `💡 <b>Gợi ý:</b> ${tip}`;
             hintBox.style.display = "block";
@@ -799,6 +771,7 @@ function checkAnswer() {
             statusBox.innerText = "❌ Chưa đúng! Xem gợi ý ở trên nhé (Còn 1 lần)";
         } else if (attempts >= 3) {
             const fullMeanings = word.meanings.join(", ");
+            document.getElementById("meaningDisplay").innerText = `Nghĩa: ${fullMeanings}`;
             statusBox.className = "status-box status-wrong";
             statusBox.innerText = `Đáp án: ${fullMeanings} (Sẽ lặp lại 5 lần để nhớ sâu)`;
             input.value = fullMeanings;
@@ -823,6 +796,7 @@ function checkQuizAnswer(idx) {
     if (idx === quizAnswerIdx) {
         document.getElementById(`quiz${idx}`).classList.add("correct");
         const fullMeanings = word.meanings.join(", ");
+        document.getElementById("meaningDisplay").innerText = `Nghĩa: ${fullMeanings}`;
         statusBox.className = "status-box status-correct";
         statusBox.innerText = `🎉 Chính xác: ${fullMeanings}`;
         playAudio();
@@ -836,7 +810,7 @@ function checkQuizAnswer(idx) {
         document.getElementById(`quiz${idx}`).classList.add("wrong");
 
         if (attempts === 2) {
-            let tip = word.han_viet ? `Âm Hán-Việt: ${word.han_viet}` : (word.kanji ? `Chữ Kanji: ${word.kanji}` : "");
+            let tip = word.han_viet ? `Âm Hán-Việt: ${word.han_viet}` : (word.hiragana ? `Cách đọc: ${word.hiragana}` : "");
             const hintBox = document.getElementById("hintBox");
             hintBox.innerHTML = `💡 <b>Gợi ý:</b> ${tip}`;
             hintBox.style.display = "block";
