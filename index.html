@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#ffffff">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Noto+Serif+JP:wght@500;700;900&family=Shippori+Mincho:wght@500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Noto+Serif+JP:wght@500;700;900&family=Shippori+Mincho:wght@500;700;900&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <style>
         :root {
@@ -32,7 +32,7 @@
         .app-container { width: 100%; max-width: 750px; display: flex; flex-direction: column; gap: 14px; }
         .app-header { text-align: center; padding: 6px 0; }
         .app-title {
-            font-family: 'Times New Roman', 'Cormorant Garamond', serif;
+            font-family: 'Times New Roman', serif;
             font-size: 26px;
             font-weight: 700;
             color: var(--primary-blue);
@@ -107,11 +107,11 @@
             cursor: pointer;
         }
         .kanji-text {
-            font-family: 'Noto Serif JP', 'Shippori Mincho', 'Yu Mincho', 'MS Mincho', serif;
-            font-size: 110px;
-            font-weight: 900;
+            font-family: 'Klee One', 'UD Digi Kyokasho N-R', 'Yu Kyokasho', 'KaiTi', 'STKaiti', 'DFKai-SB', 'BiauKai', 'Noto Serif JP', serif;
+            font-size: 112px;
+            font-weight: 600;
             color: #000000;
-            line-height: 1.1;
+            line-height: 1.15;
             letter-spacing: 4px;
         }
         .details-wrapper {
@@ -133,10 +133,10 @@
             letter-spacing: 0.5px;
         }
         .hiragana-text {
-            font-family: 'Noto Serif JP', 'Shippori Mincho', 'Yu Mincho', serif;
+            font-family: 'Klee One', 'Yu Kyokasho', 'Noto Serif JP', serif;
             font-size: 30px;
             color: #111827;
-            font-weight: 500;
+            font-weight: 600;
             letter-spacing: 3px;
         }
         .meaning-text {
@@ -260,7 +260,7 @@
             transition: width 0.3s ease;
         }
         @media (max-width: 500px) {
-            .kanji-text { font-size: 85px; }
+            .kanji-text { font-size: 88px; }
             .hanviet-text { font-size: 22px; }
             .hiragana-text { font-size: 24px; }
             .meaning-text { font-size: 20px; }
@@ -322,6 +322,7 @@
 </div>
 
 <script>
+// FULL EMBEDDED TỪ VỰNG TỪ TẤT CẢ FILE EXCEL
 let VOCAB_SETS = {
   "BÀI 1 (120 từ)": [
     {
