@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Flashcard Tiếng Nhật N3 - Luyện Nhớ Hán Tự (Kanji)</title>
+    <title>Flashcard Hán Tự N3 (Tự Động Chuyển Thẻ)</title>
     
     <!-- PWA meta tags -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -26,14 +26,13 @@
             --primary: #1e3a8a;
             --primary-hover: #1e40af;
             --accent: #dc2626;
+            --accent-hover: #b91c1c;
             --bg: #f8fafc;
             --card-bg: #ffffff;
             --text-main: #0f172a;
             --text-sub: #475569;
             --border: #e2e8f0;
             --success: #16a34a;
-            --error: #ef4444;
-            --warning: #d97706;
             --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
         }
 
@@ -57,7 +56,7 @@
 
         .app-container {
             width: 100%;
-            max-width: 650px;
+            max-width: 680px;
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -66,11 +65,11 @@
         /* Header */
         .app-header {
             text-align: center;
-            padding: 4px 0;
+            padding: 2px 0;
         }
 
         .app-title {
-            font-size: 19px;
+            font-size: 20px;
             font-weight: 800;
             color: var(--primary);
             display: flex;
@@ -83,11 +82,11 @@
         .controls-card {
             background: var(--card-bg);
             border-radius: 16px;
-            padding: 12px 14px;
+            padding: 12px 16px;
             border: 1px solid var(--border);
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 10px;
         }
 
         .control-row {
@@ -121,17 +120,6 @@
             font-size: 14px;
         }
 
-        .btn-apply {
-            background: #f1f5f9;
-            color: #334155;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            padding: 6px 12px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
         .file-upload-btn {
             background: #eff6ff;
             color: #1d4ed8;
@@ -146,44 +134,37 @@
             gap: 4px;
         }
 
-        /* Flashcard Core - N3 KANJI DESIGN */
+        /* FLASHCARD N3: HÁN TỰ Ở GIỮA, ÂM HÁN VIỆT, TIẾNG NHẬT, NGHĨA */
         .flashcard {
             background: var(--card-bg);
             border-radius: 24px;
             border: 1px solid var(--border);
             box-shadow: var(--shadow-xl);
-            padding: 30px 20px;
+            padding: 36px 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 270px;
+            min-height: 330px;
             text-align: center;
             user-select: none;
-            gap: 6px;
+            gap: 10px;
+            transition: all 0.25s ease;
         }
 
         /* 1. HÁN TỰ (KANJI) - TO NHẤT Ở GIỮA */
         .kanji-text {
             font-family: 'Noto Serif JP', 'Noto Sans JP', serif;
-            font-size: 72px;
+            font-size: 80px;
             font-weight: 900;
             color: #0f172a;
-            line-height: 1.15;
-            margin-bottom: 2px;
+            line-height: 1.1;
             letter-spacing: 2px;
-        }
-
-        .kanji-text.quiz-mode {
-            font-size: 28px;
-            color: #1e3a8a;
-            font-family: 'Inter', sans-serif;
-            letter-spacing: normal;
         }
 
         /* 2. ÂM HÁN-VIỆT */
         .hanviet-text {
-            font-size: 22px;
+            font-size: 24px;
             color: #334155;
             font-weight: 700;
             letter-spacing: 0.5px;
@@ -192,18 +173,90 @@
         /* 3. CÁCH ĐỌC TIẾNG NHẬT (HIRAGANA) */
         .hiragana-text {
             font-family: 'Noto Sans JP', sans-serif;
-            font-size: 24px;
+            font-size: 26px;
             color: #2563eb;
             font-weight: 700;
             letter-spacing: 1px;
         }
 
-        /* 4. NGHĨA TIẾNG VIỆT */
+        /* 4. Ý NGHĨA TIẾNG VIỆT */
         .meaning-text {
-            font-size: 20px;
+            font-size: 22px;
             color: #16a34a;
             font-weight: 700;
-            min-height: 26px;
+        }
+
+        /* Auto Control & Delay Toolbar */
+        .auto-toolbar {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-nav {
+            background: #f1f5f9;
+            color: #1e293b;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+
+        .btn-nav:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-auto-play {
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 22px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-auto-play.playing {
+            background: #dc2626;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .delay-setting {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .delay-input {
+            width: 60px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
         }
 
         /* Audio & Voice Bar */
@@ -213,7 +266,7 @@
             justify-content: center;
             gap: 8px;
             flex-wrap: wrap;
-            margin-top: 8px;
+            margin-top: 4px;
         }
 
         .btn-audio {
@@ -225,9 +278,6 @@
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
         }
 
         .voice-select {
@@ -238,106 +288,6 @@
             font-weight: 600;
             background: #ffffff;
             color: #0f172a;
-        }
-
-        /* Hint & Feedback Box */
-        .hint-box {
-            display: none;
-            background: #fef3c7;
-            color: #92400e;
-            border: 1.5px solid #fcd34d;
-            border-radius: 14px;
-            padding: 12px 16px;
-            font-size: 14px;
-            font-weight: 600;
-            text-align: center;
-        }
-
-        .status-box {
-            min-height: 26px;
-            text-align: center;
-            font-size: 15px;
-            font-weight: 700;
-        }
-
-        .status-correct { color: var(--success); }
-        .status-wrong { color: var(--error); }
-        .status-warning { color: var(--warning); }
-
-        /* Input Interaction */
-        .input-bar {
-            display: flex;
-            gap: 10px;
-        }
-
-        .input-meaning {
-            flex: 1;
-            border: 2px solid #cbd5e1;
-            border-radius: 14px;
-            padding: 14px 16px;
-            font-size: 16px;
-            font-weight: 700;
-            color: #0f172a;
-            outline: none;
-        }
-
-        .input-meaning:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.15);
-        }
-
-        .btn-check {
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 14px;
-            padding: 14px 22px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .btn-retry {
-            background: #10b981;
-            color: white;
-            border: none;
-            border-radius: 14px;
-            padding: 14px 18px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        /* Quiz Grid Mode */
-        .quiz-grid {
-            display: none;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .quiz-btn {
-            background: white;
-            color: #1e293b;
-            border: 2px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 16px 10px;
-            font-size: 18px;
-            font-weight: 800;
-            font-family: 'Noto Serif JP', sans-serif;
-            cursor: pointer;
-        }
-
-        .quiz-btn.correct {
-            background: #d1fae5 !important;
-            border-color: #10b981 !important;
-            color: #065f46 !important;
-        }
-
-        .quiz-btn.wrong {
-            background: #fee2e2 !important;
-            border-color: #ef4444 !important;
-            color: #991b1b !important;
         }
 
         /* Footer Progress */
@@ -351,66 +301,70 @@
             color: var(--text-sub);
         }
 
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-8px); }
-            40%, 80% { transform: translateX(8px); }
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background-color: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
         }
 
-        .shake {
-            animation: shake 0.4s ease-in-out;
+        .progress-bar-fill {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
         }
 
         @media (max-width: 500px) {
-            .kanji-text { font-size: 56px; }
-            .hanviet-text { font-size: 19px; }
-            .hiragana-text { font-size: 20px; }
-            .meaning-text { font-size: 17px; }
-            .quiz-btn { font-size: 16px; padding: 12px 6px; }
-            .btn-check { padding: 14px 16px; }
+            .kanji-text { font-size: 62px; }
+            .hanviet-text { font-size: 20px; }
+            .hiragana-text { font-size: 22px; }
+            .meaning-text { font-size: 19px; }
+            .btn-nav { padding: 9px 12px; font-size: 13px; }
+            .btn-auto-play { padding: 9px 15px; font-size: 14px; }
         }
     </style>
 </head>
 <body>
 
 <div class="app-container">
+    <!-- Header -->
     <div class="app-header">
-        <h1 class="app-title">🇯🇵 Luyện Nhớ Hán Tự N3 (Kanji Mimikara)</h1>
+        <h1 class="app-title">🇯🇵 Flashcard Hán Tự N3 (Tự Động Chạy)</h1>
     </div>
 
+    <!-- Controls -->
     <div class="controls-card">
         <div class="control-row">
             <span class="control-label">📚 Bài học:</span>
             <select id="datasetSelect" class="select-dataset" onchange="onDatasetChanged()"></select>
             <label class="file-upload-btn">
-                📂 Nạp File Excel
+                📂 Nạp Thêm File Excel
                 <input type="file" id="excelFileInput" accept=".xlsx, .xls" style="display: none;" onchange="handleExcelUpload(event)">
             </label>
         </div>
         <div class="control-row">
-            <span class="control-label">Chế độ:</span>
-            <select id="modeSelect" onchange="onModeChanged()">
-                <option value="typing">Gõ Nghĩa (Mặc định)</option>
-                <option value="quiz">Trắc nghiệm Hán Tự (Đảo ngược)</option>
-            </select>
-            <span class="control-label" style="margin-left:auto;">Từ:</span>
+            <span class="control-label">Khoảng từ:</span>
             <input type="number" id="startRange" min="1" value="1" style="width: 55px;">
             <span class="control-label">đến</span>
             <input type="number" id="endRange" min="1" value="100" style="width: 60px;">
-            <button class="btn-apply" onclick="applyRange()">Áp dụng</button>
+            <button class="btn-nav" onclick="applyRange()" style="padding: 5px 10px;">Áp dụng</button>
+            <button class="btn-nav" onclick="shuffleCurrentSet()" style="padding: 5px 10px; margin-left: auto;">🔀 Xáo trộn</button>
         </div>
     </div>
 
-    <!-- FLASHCARD: HÁN TỰ Ở GIỮA, ÂM HÁN VIỆT & TIẾNG NHẬT Ở DƯỚI -->
-    <div class="flashcard" id="flashcard">
+    <!-- FLASHCARD: HÁN TỰ Ở GIỮA, ÂM HÁN VIỆT, TIẾNG NHẬT, NGHĨA -->
+    <div class="flashcard" id="flashcard" onclick="playAudio()">
         <div class="kanji-text" id="kanjiDisplay">研究</div>
         <div class="hanviet-text" id="hanvietDisplay">Nghiên Cứu</div>
         <div class="hiragana-text" id="hiraganaDisplay">けんきゅう</div>
-        <div class="meaning-text" id="meaningDisplay"></div>
+        <div class="meaning-text" id="meaningDisplay">Nghiên cứu</div>
         
-        <div class="audio-bar" id="audioBar" onclick="event.stopPropagation()">
+        <div class="audio-bar" onclick="event.stopPropagation()">
             <select class="voice-select" id="voiceSelect">
-                <option value="0">👩 Nữ (Nanami - Tokyo)</option>
+                <option value="0">👩 Nữ (Nanami - Tokyo Chuẩn)</option>
                 <option value="1">👨 Nam (Keita - Trẻ trung)</option>
                 <option value="2">👩 Nữ (Aoi - Dịu dàng)</option>
                 <option value="3">👨 Nam (Daichi - Trầm ấm)</option>
@@ -419,30 +373,37 @@
         </div>
     </div>
 
-    <div class="hint-box" id="hintBox"></div>
-    <div class="status-box" id="statusBox"></div>
-
-    <div class="input-bar" id="inputBar">
-        <input type="text" id="meaningInput" class="input-meaning" placeholder="Nhập nghĩa tiếng Việt..." autocomplete="off">
-        <button class="btn-check" id="checkBtn" onclick="checkAnswer()">Kiểm tra</button>
-        <button class="btn-retry" onclick="restartSet()">🔄 Ôn lại</button>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
     </div>
 
-    <div class="quiz-grid" id="quizGrid">
-        <button class="quiz-btn" id="quiz0" onclick="checkQuizAnswer(0)">A</button>
-        <button class="quiz-btn" id="quiz1" onclick="checkQuizAnswer(1)">B</button>
-        <button class="quiz-btn" id="quiz2" onclick="checkQuizAnswer(2)">C</button>
-        <button class="quiz-btn" id="quiz3" onclick="checkQuizAnswer(3)">D</button>
+    <!-- AUTO CONTROL & DELAY TOOLBAR -->
+    <div class="auto-toolbar">
+        <button class="btn-nav" onclick="prevWord()">◀ Trước</button>
+        
+        <button class="btn-auto-play" id="autoBtn" onclick="toggleAutoPlay()">
+            <span id="autoBtnIcon">▶</span> <span id="autoBtnText">Tự Động Chạy</span>
+        </button>
+
+        <div class="delay-setting">
+            <span>⏱ Delay:</span>
+            <input type="number" id="delayInput" class="delay-input" min="1" max="60" value="3" onchange="onDelayChanged()">
+            <span>giây</span>
+        </div>
+
+        <button class="btn-nav" onclick="nextWord()">Tiếp ▶</button>
     </div>
 
+    <!-- Footer -->
     <div class="footer-bar">
         <span id="progressText">Tiến trình: 1 / 100</span>
-        <span style="color: #dc2626; font-weight: 700;">🔄 Lặp lại sâu 5 lần khi sai</span>
+        <span style="color: #16a34a; font-weight: 700;">Nhấn phím Cách (Space) để Tạm dừng / Chạy</span>
     </div>
 </div>
 
 <script>
-// DỮ LIỆU TỪ VỰNG HÁN TỰ N3 MIMIKARA
+// DỮ LIỆU TỪ VỰNG HÁN TỰ N3
 let VOCAB_SETS = {
   "Bài 1 (N3 Mimikara)": [
     { "kanji": "研究", "han_viet": "Nghiên Cứu", "hiragana": "けんきゅう", "meanings": ["nghiên cứu"], "raw_meaning": "Nghiên cứu" },
@@ -493,8 +454,8 @@ let currentDatasetName = Object.keys(VOCAB_SETS)[0];
 let activeDataset = VOCAB_SETS[currentDatasetName];
 let vocabList = [];
 let currentIdx = 0;
-let attempts = 0;
-let quizAnswerIdx = 0;
+let isAutoPlaying = false;
+let autoTimer = null;
 
 function handleExcelUpload(event) {
     const file = event.target.files[0];
@@ -570,38 +531,6 @@ function playAudio() {
     }
 }
 
-function checkMeaning(userInput, validMeanings) {
-    if (!userInput) return false;
-    let uClean = userInput.toLowerCase().trim().replace(/[^a-z0-9àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ\s]/gi, ' ').replace(/\s+/g, ' ').trim();
-    if (!uClean) return false;
-
-    const stopWords = new Set(["là", "nghĩa", "cái", "chiếc", "ông", "bà", "anh", "chị", "vị", "người", "sự", "việc"]);
-    const uTokens = uClean.split(' ');
-    const uCore = uTokens.filter(w => !stopWords.has(w));
-    const uCoreSet = new Set(uCore.length > 0 ? uCore : uTokens);
-
-    for (let m of validMeanings) {
-        let mClean = m.toLowerCase().trim().replace(/[^a-z0-9àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ\s]/gi, ' ').replace(/\s+/g, ' ').trim();
-        let mTokens = mClean.split(' ');
-        if (mTokens.length === 0) continue;
-
-        if (uClean === mClean) return true;
-
-        let mCore = mTokens.filter(w => !stopWords.has(w));
-        let mCoreSet = new Set(mCore.length > 0 ? mCore : mTokens);
-
-        if (areSetsEqual(uCoreSet, mCoreSet)) return true;
-        if (mTokens.length > 1 && uClean.includes(mClean) && uTokens.length <= mTokens.length + 1) return true;
-    }
-    return false;
-}
-
-function areSetsEqual(a, b) {
-    if (a.size !== b.size) return false;
-    for (let item of a) if (!b.has(item)) return false;
-    return true;
-}
-
 function initUI() {
     const select = document.getElementById("datasetSelect");
     select.innerHTML = "";
@@ -616,6 +545,7 @@ function initUI() {
 }
 
 function onDatasetChanged() {
+    stopAutoPlay();
     currentDatasetName = document.getElementById("datasetSelect").value;
     activeDataset = VOCAB_SETS[currentDatasetName];
     document.getElementById("startRange").value = 1;
@@ -623,9 +553,8 @@ function onDatasetChanged() {
     restartSet();
 }
 
-function onModeChanged() { loadWord(); }
-
 function applyRange() {
+    stopAutoPlay();
     let start = parseInt(document.getElementById("startRange").value) - 1;
     let end = parseInt(document.getElementById("endRange").value);
     if (start < end && start >= 0 && end <= activeDataset.length) {
@@ -633,22 +562,25 @@ function applyRange() {
     } else {
         vocabList = [...activeDataset];
     }
+    currentIdx = 0;
+    loadWord();
+}
+
+function shuffleCurrentSet() {
     shuffle(vocabList);
     currentIdx = 0;
-    attempts = 0;
     loadWord();
 }
 
 function restartSet() {
+    stopAutoPlay();
     activeDataset = VOCAB_SETS[currentDatasetName];
     document.getElementById("startRange").max = activeDataset.length;
     document.getElementById("endRange").max = activeDataset.length;
     document.getElementById("startRange").value = 1;
     document.getElementById("endRange").value = activeDataset.length;
     vocabList = [...activeDataset];
-    shuffle(vocabList);
     currentIdx = 0;
-    attempts = 0;
     loadWord();
 }
 
@@ -660,206 +592,106 @@ function shuffle(array) {
 }
 
 function loadWord() {
+    if (vocabList.length === 0) return;
     if (currentIdx >= vocabList.length) {
-        document.getElementById("kanjiDisplay").innerText = "🎉 Hoàn Thành!";
-        document.getElementById("hanvietDisplay").innerText = "Chúc mừng bạn đã ghi nhớ toàn bộ Hán Tự N3!";
-        document.getElementById("hiraganaDisplay").innerText = "";
-        document.getElementById("meaningDisplay").innerText = "";
-        document.getElementById("inputBar").style.display = "none";
-        document.getElementById("quizGrid").style.display = "none";
-        document.getElementById("audioBar").style.display = "none";
-        document.getElementById("statusBox").innerHTML = "<button class='btn-retry' onclick='restartSet()'>🔄 Luyện Tập Lại</button>";
-        return;
+        currentIdx = 0; // Lặp lại từ đầu khi hết
+    }
+    if (currentIdx < 0) {
+        currentIdx = vocabList.length - 1;
     }
 
     const word = vocabList[currentIdx];
-    const mode = document.getElementById("modeSelect").value;
-    attempts = 0;
-    document.getElementById("hintBox").style.display = "none";
-    document.getElementById("statusBox").innerText = "";
-    document.getElementById("statusBox").className = "status-box";
+    
+    // HIỂN THỊ ĐẦY ĐỦ 4 THÔNG TIN NHƯ ẢNH LAPTOP
+    document.getElementById("kanjiDisplay").innerText = word.kanji;
+    document.getElementById("hanvietDisplay").innerText = word.han_viet || "";
+    document.getElementById("hiraganaDisplay").innerText = word.hiragana || "";
+    document.getElementById("meaningDisplay").innerText = word.raw_meaning || word.meanings.join(", ");
+
     document.getElementById("progressText").innerText = `Tiến trình: ${currentIdx + 1} / ${vocabList.length}`;
+    
+    let percent = ((currentIdx + 1) / vocabList.length) * 100;
+    document.getElementById("progressBarFill").style.width = percent + "%";
 
-    if (mode === "quiz") {
-        document.getElementById("inputBar").style.display = "none";
-        document.getElementById("quizGrid").style.display = "grid";
-        document.getElementById("audioBar").style.display = "none";
-        document.getElementById("kanjiDisplay").innerText = word.meanings.slice(0, 2).join(", ");
-        document.getElementById("kanjiDisplay").className = "kanji-text quiz-mode";
-        document.getElementById("hanvietDisplay").innerText = `Âm Hán-Việt: ${word.han_viet || ''}`;
-        document.getElementById("hiraganaDisplay").innerText = "Chọn Hán Tự chính xác bên dưới:";
-        document.getElementById("meaningDisplay").innerText = "";
+    // Tự động phát âm khi hiện từ mới
+    playAudio();
 
-        let options = [word];
-        let pool = activeDataset.filter(w => w.kanji !== word.kanji);
-        shuffle(pool);
-        for (let i = 0; i < Math.min(3, pool.length); i++) options.push(pool[i]);
-        shuffle(options);
+    // Nếu đang bật Auto Play thì lên lịch chuyển từ tiếp theo
+    if (isAutoPlaying) {
+        scheduleNextAuto();
+    }
+}
 
-        for (let i = 0; i < 4; i++) {
-            let btn = document.getElementById(`quiz${i}`);
-            if (options[i]) {
-                btn.style.display = "block";
-                let text = options[i].kanji;
-                if (options[i].hiragana && options[i].hiragana !== options[i].kanji) {
-                    text += `\n(${options[i].hiragana})`;
-                }
-                btn.innerText = text;
-                btn.className = "quiz-btn";
-                btn.disabled = false;
-                if (options[i].kanji === word.kanji) quizAnswerIdx = i;
-            } else {
-                btn.style.display = "none";
-            }
-        }
+function nextWord() {
+    currentIdx++;
+    if (currentIdx >= vocabList.length) currentIdx = 0;
+    loadWord();
+}
+
+function prevWord() {
+    currentIdx--;
+    if (currentIdx < 0) currentIdx = vocabList.length - 1;
+    loadWord();
+}
+
+function toggleAutoPlay() {
+    if (isAutoPlaying) {
+        stopAutoPlay();
     } else {
-        document.getElementById("inputBar").style.display = "flex";
-        document.getElementById("quizGrid").style.display = "none";
-        document.getElementById("audioBar").style.display = "flex";
-        
-        // HÁN TỰ Ở GIỮA, ÂM HÁN VIỆT & TIẾNG NHẬT Ở DƯỚI
-        document.getElementById("kanjiDisplay").innerText = word.kanji;
-        document.getElementById("kanjiDisplay").className = "kanji-text";
-        document.getElementById("hanvietDisplay").innerText = word.han_viet || "";
-        document.getElementById("hiraganaDisplay").innerText = word.hiragana || "";
-        document.getElementById("meaningDisplay").innerText = "";
-
-        const input = document.getElementById("meaningInput");
-        input.disabled = false;
-        input.value = "";
-        input.focus();
-        document.getElementById("checkBtn").disabled = false;
+        startAutoPlay();
     }
 }
 
-function checkAnswer() {
-    if (currentIdx >= vocabList.length) return;
-    const input = document.getElementById("meaningInput");
-    const userVal = input.value.trim();
-    if (!userVal) return;
+function startAutoPlay() {
+    isAutoPlaying = true;
+    const btn = document.getElementById("autoBtn");
+    btn.classList.add("playing");
+    document.getElementById("autoBtnIcon").innerText = "⏸";
+    document.getElementById("autoBtnText").innerText = "Đang Chạy Tự Động";
+    scheduleNextAuto();
+}
 
-    const word = vocabList[currentIdx];
-    const isCorrect = checkMeaning(userVal, word.meanings);
-    const statusBox = document.getElementById("statusBox");
-
-    if (isCorrect) {
-        const fullMeanings = word.meanings.join(", ");
-        statusBox.className = "status-box status-correct";
-        statusBox.innerText = `🎉 Chính xác: ${fullMeanings}`;
-        document.getElementById("meaningDisplay").innerText = `Nghĩa: ${fullMeanings}`;
-        input.value = fullMeanings;
-        input.disabled = true;
-        document.getElementById("checkBtn").disabled = true;
-        playAudio();
-        setTimeout(proceedNext, 1800);
-    } else {
-        attempts++;
-        if (attempts === 1) {
-            vocabList.push(word);
-            document.getElementById("progressText").innerText = `Tiến trình: ${currentIdx + 1} / ${vocabList.length}`;
-        }
-        const card = document.getElementById("flashcard");
-        card.classList.add("shake");
-        setTimeout(() => card.classList.remove("shake"), 400);
-
-        if (attempts === 2) {
-            let tip = word.han_viet ? `Âm Hán-Việt: ${word.han_viet}` : (word.hiragana ? `Cách đọc: ${word.hiragana}` : "");
-            const hintBox = document.getElementById("hintBox");
-            hintBox.innerHTML = `💡 <b>Gợi ý:</b> ${tip}`;
-            hintBox.style.display = "block";
-            statusBox.className = "status-box status-warning";
-            statusBox.innerText = "❌ Chưa đúng! Xem gợi ý ở trên nhé (Còn 1 lần)";
-        } else if (attempts >= 3) {
-            const fullMeanings = word.meanings.join(", ");
-            document.getElementById("meaningDisplay").innerText = `Nghĩa: ${fullMeanings}`;
-            statusBox.className = "status-box status-wrong";
-            statusBox.innerText = `Đáp án: ${fullMeanings} (Sẽ lặp lại 5 lần để nhớ sâu)`;
-            input.value = fullMeanings;
-            input.disabled = true;
-            document.getElementById("checkBtn").disabled = true;
-            scheduleDrill(word, 5); // 5 LẦN THEO YÊU CẦU
-            setTimeout(proceedNext, 2500);
-        } else {
-            statusBox.className = "status-box status-wrong";
-            statusBox.innerText = `❌ Sai rồi, thử lại nhé (Còn ${3 - attempts} lần)`;
-        }
+function stopAutoPlay() {
+    isAutoPlaying = false;
+    if (autoTimer) {
+        clearTimeout(autoTimer);
+        autoTimer = null;
+    }
+    const btn = document.getElementById("autoBtn");
+    if (btn) {
+        btn.classList.remove("playing");
+        document.getElementById("autoBtnIcon").innerText = "▶";
+        document.getElementById("autoBtnText").innerText = "Tự Động Chạy";
     }
 }
 
-function checkQuizAnswer(idx) {
-    if (currentIdx >= vocabList.length) return;
-    const word = vocabList[currentIdx];
-    const statusBox = document.getElementById("statusBox");
-
-    for (let i = 0; i < 4; i++) document.getElementById(`quiz${i}`).disabled = true;
-
-    if (idx === quizAnswerIdx) {
-        document.getElementById(`quiz${idx}`).classList.add("correct");
-        const fullMeanings = word.meanings.join(", ");
-        document.getElementById("meaningDisplay").innerText = `Nghĩa: ${fullMeanings}`;
-        statusBox.className = "status-box status-correct";
-        statusBox.innerText = `🎉 Chính xác: ${fullMeanings}`;
-        playAudio();
-        setTimeout(proceedNext, 1800);
-    } else {
-        attempts++;
-        if (attempts === 1) {
-            vocabList.push(word);
-            document.getElementById("progressText").innerText = `Tiến trình: ${currentIdx + 1} / ${vocabList.length}`;
+function scheduleNextAuto() {
+    if (autoTimer) clearTimeout(autoTimer);
+    let delaySec = parseFloat(document.getElementById("delayInput").value) || 3;
+    if (delaySec < 1) delaySec = 1;
+    
+    autoTimer = setTimeout(() => {
+        if (isAutoPlaying) {
+            nextWord();
         }
-        document.getElementById(`quiz${idx}`).classList.add("wrong");
+    }, delaySec * 1000);
+}
 
-        if (attempts === 2) {
-            let tip = word.han_viet ? `Âm Hán-Việt: ${word.han_viet}` : (word.hiragana ? `Cách đọc: ${word.hiragana}` : "");
-            const hintBox = document.getElementById("hintBox");
-            hintBox.innerHTML = `💡 <b>Gợi ý:</b> ${tip}`;
-            hintBox.style.display = "block";
-            statusBox.className = "status-box status-warning";
-            statusBox.innerText = "❌ Chưa đúng! Xem gợi ý ở trên nhé (Còn 1 lần)";
-            for (let i = 0; i < 4; i++) if (i !== idx) document.getElementById(`quiz${i}`).disabled = false;
-        } else if (attempts >= 3) {
-            document.getElementById(`quiz${quizAnswerIdx}`).classList.add("correct");
-            statusBox.className = "status-box status-wrong";
-            statusBox.innerText = "Sai rồi! Đáp án màu xanh (Sẽ lặp lại 5 lần để nhớ)";
-            scheduleDrill(word, 5); // 5 LẦN THEO YÊU CẦU
-            setTimeout(proceedNext, 2500);
-        } else {
-            statusBox.className = "status-box status-wrong";
-            statusBox.innerText = `❌ Sai rồi, thử lại nhé (Còn ${3 - attempts} lần)`;
-            for (let i = 0; i < 4; i++) if (i !== idx) document.getElementById(`quiz${i}`).disabled = false;
-        }
+function onDelayChanged() {
+    if (isAutoPlaying) {
+        scheduleNextAuto();
     }
 }
 
-function proceedNext() { currentIdx++; loadWord(); }
-
-function scheduleDrill(word, count) {
-    let curr = currentIdx;
-    let remaining = vocabList.slice(curr + 1);
-    let newTail = [];
-    let interval = 2;
-    let remIdx = 0;
-    let inserted = 0;
-
-    while (inserted < count) {
-        for (let j = 0; j < interval; j++) {
-            if (remIdx < remaining.length) newTail.push(remaining[remIdx++]);
-        }
-        newTail.push(word);
-        inserted++;
-    }
-    while (remIdx < remaining.length) newTail.push(remaining[remIdx++]);
-    vocabList = vocabList.slice(0, curr + 1).concat(newTail);
-}
-
+// Phím tắt bàn phím: Space (Tạm dừng/Chạy), Mũi tên Trái/Phải
 document.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-        if (document.getElementById("inputBar").style.display !== "none") checkAnswer();
-    } else if (["1", "2", "3", "4"].includes(e.key)) {
-        if (document.getElementById("quizGrid").style.display !== "none") {
-            let idx = parseInt(e.key) - 1;
-            checkQuizAnswer(idx);
-        }
+    if (e.key === " " || e.code === "Space") {
+        e.preventDefault();
+        toggleAutoPlay();
+    } else if (e.key === "ArrowRight") {
+        nextWord();
+    } else if (e.key === "ArrowLeft") {
+        prevWord();
     }
 });
 
